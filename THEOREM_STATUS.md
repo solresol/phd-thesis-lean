@@ -3530,3 +3530,80 @@ schedule changes. Successful evidence is retained in the 28 November projectless
 `final-axiom-audit.log`, `AffineExamples.lean`, `examples-final2.log`,
 `machine-examples.log`, and source/dependency audits. Failed intermediate
 diagnostics are excluded from verification evidence.
+
+### 29 November 2026: exact sparse-to-dense hardness conversion and output size
+
+`RationalDenseReduction.lean` closes the semantic and encoded-size obligations
+of the remaining hardness bridge. For an instance x of the existing unary-index
+integral-row language, let L be its actual encoded length (over its four-symbol
+alphabet), including the final natural-threshold clause. The conversion has
+exactly L dense columns. `label_lt_source`, `source_bounds` and `entry_bound`
+charge coordinate labels, row count, threshold and signed integer entries to L.
+No expansion of arbitrarily large binary labels is assumed polynomial.
+
+`ordinary_loss` proves exact ordinary loss preservation under coordinate
+restriction; `restrict_extend` provides the inverse witness translation.
+`affine_loss` proves exact affine loss preservation for every nonempty row list,
+retaining the original intercept. Every original row and its multiplicity is
+retained, including the zero rows used by the existing affine hardness proof.
+Only an empty row list is replaced by one zero row. This preserves ordinary
+loss. In the affine case it preserves threshold acceptance because the source
+threshold is natural and the zero intercept realizes loss zero; it does **not**
+preserve loss at every nonzero intercept.
+
+The endpoints `ordinary_correct` and `affine_correct` prove acceptance
+biconditionals from `PadicRegressionLanguage.encodedUnaryRegression p` and
+`encodedUnaryAffineRegression p` to the exact `RationalRegressionNP.problem p`
+and `RationalAffineNP.problem p` languages, at every fixed prime. Both use the
+same prime-independent `convert`. Its output always has positive rows and
+columns. Signed/repeated/cancelling terms and repeated/conflicting observations
+are permitted; all rational coefficients produced here are integral.
+
+`convert_length` proves the **actual complete binary output word** has length
+at most `2L³+9L²+13L+8`. Both dimensions, every dense zero, signed numerators,
+denominators, framing, list count, threshold and empty-source padding are
+included. There are at most L(L+1) data fields; each rational integer field has
+at most 2L+5 bits, with the counted-list overhead included separately.
+This is a size theorem, **not a machine runtime theorem**. Next construct
+`TM2ComputableInPolyTime PadicRegressionLanguage.unaryEncoding
+RationalRegressionNP.encoding RationalDenseReduction.convert`, charging all
+scans, counters, signed accumulation and binary serialization. That one machine
+will compose both existing unary hardness results with the already complete
+NP memberships. Neither dense-language NP-hardness nor NP-completeness is yet
+claimed. Later counting circuits, conditional transfers, sampling and compiler
+applications remain open; no external SAT-counter hypothesis was used.
+
+Thesis correspondence: this is a completed part of the hardness-composition
+step of `complexity-regimes/eth-addendum.tex`, `prop:regression-np-complete`,
+using the prior `thm:fixed-prime-hardness` and `cor:affine-hardness` languages.
+The full proposition remains partial until machine serialization is proved.
+The thesis remains clean at `3ed947f5c3f82710ab2e253d235e604e3a9e97de`;
+agenda SHA-256 `9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`
+and addendum SHA-256
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6` are unchanged.
+No mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,384 jobs). Independent import/type/axiom audit
+of all 37 new explicit public declarations and seven earlier endpoints yields
+40 reports using only `propext`, `Classical.choice`, `Quot.sound`, and four
+axiom-free reports. Full build: 1,664 standard-only and 42 axiom-free reports,
+551 existing warnings and none in the new module. All 254 project/adapter Lean
+sources pass the comment/string-aware prohibited-token scan; all ten dependency
+pins and tracked sources are unchanged and clean. Thirteen kernel examples
+and 5,683 executable conversions pass: independent positive/negative occurrence
+counts, rational residual evaluation and full binary-output oracles, plus the
+size bound. Cases include empty/repeated rows, cancelling terms, label 1,000
+and threshold 1,024. These are data-conversion evaluations, **not TM2 runs**.
+
+Started clean at `a602e52`; fetched origin and confirmed no incoming change.
+Previous affine NP CI `46064547699` passed. Reused the repository's 13 November
+literature checkpoint (now sixteen days old) and the Smith plan's dated
+21 November review/22 November source-check record. Those concern a different
+Smith obligation; no new relevant literature search or artifact replay is
+asserted. No sibling, thesis, dependency, adapter, toolchain or schedule change.
+Successful evidence is in the 29 November projectless `work/` directory:
+`dense-build.log`, `full-build.log`, `DenseAudit.lean`, `final-axiom-audit.log`,
+`DenseExamples.lean`, `examples-final2.log`, `source-scan.log`,
+`dependency-audit.log` and `validation-summary.log`. Failed intermediate
+elaborations are excluded from verification evidence.

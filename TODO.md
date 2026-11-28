@@ -469,26 +469,36 @@ source hash and separate semantic, size and machine milestones.
   The actual unit-column insertion pass, original parsing, arbitrary-certificate
   validation, arithmetic and transfers have checked polynomial machine time.
   The certificate bound is `28(L+1)³+9(L+1)+1` in original instance bits.
-- [ ] Connect both existing hardness languages by checked binary-rational
-  encoding reductions before concluding the full NP-completeness claim.
+- [x] Prove the sparse-to-dense hardness conversion's semantic correctness and
+  actual output-size bound (`RationalDenseReduction`). From the existing
+  unary-index source of length L, the same conversion preserves ordinary and
+  affine threshold acceptance and emits at most 2L³+9L²+13L+8 binary bits.
+  It retains all nonempty source rows, including affine intercept-pinning
+  zeros; only empty row lists receive one zero row, handled separately.
+- [ ] Execute that conversion on a finite machine with a polynomial runtime,
+  then compose both hardness reductions and the existing NP memberships.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
   population-count circuit; transfer an explicit fixed-width counting
   hypothesis to optimisation/counting/recovery, with time and space bounds.
 - [ ] Prove the uniform-sampling approximation theorem and all three compiler
   applications, retaining multiplicities and the distinct counting notions.
 
-Next obligation: prove the checked binary-rational encoding reduction from the
-existing integral-row/natural-bound hardness language to `RationalRegressionNP.problem`,
-including positive-row handling and actual finite-machine serialization cost.
-Binary variable labels cannot be expanded directly to a dense matrix of width
-one plus their maximum: this can be exponential in the source bits. Compact
-the occurring labels, or start from the already hard unary-index language and
-prove its polynomial dense conversion. Handle an empty row list explicitly.
-Carry the same dense conversion through the affine hardness theorem, retaining
-its intercept-pinning zero rows. Ordinary and affine NP memberships are complete:
-do not repeat unit-column insertion, arbitrary-certificate soundness, pair packing,
-the original parser, compatibility, field reordering, rejection dispatch, or
-whole loss-checker composition.
+Next obligation: construct
+`TM2ComputableInPolyTime PadicRegressionLanguage.unaryEncoding
+RationalRegressionNP.encoding RationalDenseReduction.convert`.
+Its source is an already hard typed unary-index language, so the machine needs
+correctness on valid source encodings. It must physically count the original
+source length L, retain the rows and final natural threshold, expand to exactly
+L columns, accumulate signed unit occurrences, and emit canonical framed binary
+integer numerators with denominator one, both dimensions, the data count and
+rational threshold. Charge scans, counters, all output and composition transfers.
+The same prime-independent machine serves both ordinary and affine models.
+`ordinary_correct`, `affine_correct` and `convert_length` already establish
+acceptance and size; a polynomial-size output alone does not establish runtime.
+Preserve every row of nonempty sources, including zero rows. For an empty source,
+the chosen one-zero-row output preserves acceptance (natural threshold), but
+not the loss at each nonzero affine intercept. Both NP memberships are complete;
+do not repeat their parsers, verifier, insertion or certificate arguments.
 Later linear counting circuits, conditional transfers, sampling and applications
 remain open. The external SAT counter remains an explicit hypothesis for those
 later conditional results; none is used here.

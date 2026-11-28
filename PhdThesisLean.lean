@@ -207,3 +207,4 @@ import PhdThesisLean.RationalCertificateSoundness
 import PhdThesisLean.RationalRegressionNP
 import PhdThesisLean.RationalAffineData
 import PhdThesisLean.RationalAffineNP
+import PhdThesisLean.RationalDenseReduction

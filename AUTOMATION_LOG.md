@@ -10260,3 +10260,33 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
   complete; NP-completeness and later conditional milestones remain open.
   No external SAT-counter assumption, sibling, thesis, dependency, adapter,
   toolchain or schedule changes. Evidence is in dated projectless `work/`.
+
+### 29 November 2026 — sparse-to-dense hardness conversion and bit bound
+
+- Started clean at `a602e52`; fetched origin with no incoming change. Read
+  instructions, current declarations/status/changes, thesis and dated literature
+  records. Prior affine NP CI `46064547699` is confirmed successful.
+- Added default-imported `RationalDenseReduction`. Its single conversion from
+  the already hard unary-index source preserves ordinary and affine acceptance.
+  It uses exactly L dense columns, retains every nonempty source row, and handles
+  empty row lists separately. In particular, affine intercept-pinning zero rows
+  are retained; empty-input padding preserves acceptance, not every affine loss.
+- Proved a complete binary-output bound `2L³+9L²+13L+8`, in actual source symbols,
+  covering dimensions, signs, denominators, framing, zeros and threshold. This
+  closes semantic/size obligations; no serializer runtime or NP-completeness
+  claim is made. Next build the finite-machine witness for this exact `convert`
+  and compose both hardness results with their existing NP memberships.
+- Targeted/full build passed (9,384 jobs). Independent audit of 37 new public
+  declarations plus seven prior endpoints: 40 standard-only and four axiom-free.
+  Full build: 1,664 standard-only/42 axiom-free reports, 551 existing warnings,
+  none new. Thirteen kernel examples and 5,683 independent count/residual/bit-word
+  oracle cases passed; these evaluations are not machine execution evidence.
+  All 254 project/adapter sources and ten dependency pins/tracked sources passed
+  their audits. Failed intermediate elaborations are excluded.
+- Compared with the hardness-composition step of `prop:regression-np-complete`;
+  thesis `3ed947f5` and agenda/addendum hashes unchanged. No discrepancy or thesis
+  edit. Reused dated 13/21/22 November literature records without a fresh search
+  or artifact replay. No external SAT hypothesis, sibling, dependency, adapter,
+  toolchain or schedule changes. Exact next obligation recorded in TODO.
+- Evidence: dated projectless `work/`, including full build, independent axiom
+  audit, `DenseExamples.lean`, `examples-final2.log`, and source/dependency scans.
