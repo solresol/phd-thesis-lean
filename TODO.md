@@ -476,6 +476,13 @@ source hash and separate semantic, size and machine milestones.
   affine threshold acceptance and emits at most 2L³+9L²+13L+8 binary bits.
   It retains all nonempty source rows, including affine intercept-pinning
   zeros; only empty row lists receive one zero row, handled separately.
+- [x] Execute a runtime coordinate query on a sparse signed row and serialize
+  its coefficient as the exact canonical binary rational field
+  (`RationalDenseCoefficientBinary.computableInPolyTime`). The scan uses at most
+  3S transitions and the composed binary output at most `100(S+1)²+7S+4`, where
+  S is the actual query/row encoding length. Repeated/opposite literals,
+  coordinate zero, missing labels and empty rows are included. Query generation
+  from the original instance and the enclosing matrix traversal remain open.
 - [ ] Execute that conversion on a finite machine with a polynomial runtime,
   then compose both hardness reductions and the existing NP memberships.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
@@ -490,9 +497,16 @@ RationalRegressionNP.encoding RationalDenseReduction.convert`.
 Its source is an already hard typed unary-index language, so the machine needs
 correctness on valid source encodings. It must physically count the original
 source length L, retain the rows and final natural threshold, expand to exactly
-L columns, accumulate signed unit occurrences, and emit canonical framed binary
-integer numerators with denominator one, both dimensions, the data count and
-rational threshold. Charge scans, counters, all output and composition transfers.
+L columns, and prepare/execute the coefficient queries for coordinates 0..L.
+Reuse `RationalDenseCoefficientBinary.computableInPolyTime` for signed
+accumulation and canonical binary rational field output; do not repeat that
+machine. Its input is `Unary.encode [[positive k], row]` and its output is the
+literal `encodeRat (rowEntry row k : ℚ)` word. `query_length` bounds this input
+by `2L+2` for each padded source row and k≤L; it does not construct those queries.
+The controller must retain/copy rows, traverse all coordinates, accumulate the
+fields in response-first row order, and emit both dimensions, the data count
+and rational threshold. Charge query preparation, scans, counters, all output
+and composition transfers; summing isolated field clocks is not yet a run proof.
 The same prime-independent machine serves both ordinary and affine models.
 `ordinary_correct`, `affine_correct` and `convert_length` already establish
 acceptance and size; a polynomial-size output alone does not establish runtime.

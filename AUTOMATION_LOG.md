@@ -10290,3 +10290,38 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
   toolchain or schedule changes. Exact next obligation recorded in TODO.
 - Evidence: dated projectless `work/`, including full build, independent axiom
   audit, `DenseExamples.lean`, `examples-final2.log`, and source/dependency scans.
+
+### 30 November 2026 — finite sparse coefficient and binary field machines
+
+- Started clean at `5f2f6ce`; fetched/fast-forwarded `05bdee8`, preserving the
+  two-row Smith numerator result. Read guidance, status, changes, declarations,
+  thesis and dated literature records. Prior size/Smith CI runs passed.
+- Added default-imported `RationalDenseCoefficient` and
+  `RationalDenseCoefficientBinary`. A six-stack finite TM2 computes a runtime
+  coordinate's signed coefficient in 3S transitions, with all matching repeated
+  literals and cancellation retained. Its full run resets control and clears
+  private stacks. A second finite machine emits the exact original binary
+  rational field, including sign, framing and denominator one.
+- The composed endpoint has the explicit clock `100(S+1)²+7S+4`, including the
+  physical intermediate transfer. `query_length` charges S≤2L+2 to the full
+  unary source length for padded rows and coordinates 0..L. This does not
+  execute query generation or the outer dense matrix traversal. Those plus
+  dimension/count/threshold assembly remain before both hardness compositions
+  and NP-completeness; the checked per-field machine must be reused.
+- Targeted/full build passed (9,386 jobs). Independent audit of all 68 new
+  explicit declarations plus seven prior endpoints: 58 standard-only and
+  17 axiom-free. Full build: 1,676 standard-only/42 axiom-free, 551 existing
+  warnings and none new. All 256 project/adapter sources and all ten dependency
+  pins/tracked sources passed their audits.
+- Sixteen kernel examples and 33,296 concrete component executions passed.
+  Scans use an independent signed-occurrence oracle and check exact time,
+  reset and all stacks; binary serializers use independent binary framing and
+  check the clock, halting and all stacks. Serializer state reset and composed
+  transfer follow from the universal proofs. Failed diagnostics are excluded.
+- Compared the precise component with the hardness step of
+  `prop:regression-np-complete`; thesis commit and agenda/addendum hashes are
+  unchanged. No thesis correction, SAT-counter assumption, sibling, dependency,
+  adapter, toolchain or schedule change. Reused stale 13 November and dated
+  21/22 November literature records without a fresh search or artifact replay.
+- Evidence: dated projectless `work/`, including full build, independent axiom
+  audit, `CoefficientExamples.lean`, `examples.log` and source/dependency scans.

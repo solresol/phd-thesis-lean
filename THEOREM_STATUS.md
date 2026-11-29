@@ -3615,3 +3615,84 @@ Successful evidence is in the 29 November projectless `work/` directory:
 `DenseExamples.lean`, `examples-final2.log`, `source-scan.log`,
 `dependency-audit.log` and `validation-summary.log`. Failed intermediate
 elaborations are excluded from verification evidence.
+
+### 30 November 2026: executed sparse coefficient and binary rational field
+
+`RationalDenseCoefficient` and `RationalDenseCoefficientBinary` close the
+coefficient-computation and per-field serialization obligations inside the
+remaining dense hardness bridge. The input is the actual four-symbol word
+`Unary.encode [[positive k], row]`, with a runtime unary coordinate k and one
+source row. The final output is exactly
+`RationalWitnessEncoding.encodeRat (RationalDenseReduction.rowEntry row k : ℚ)`.
+It includes the canonical sign, framed binary magnitude and denominator one.
+Coordinate zero supplies the response; positive coordinates supply the design.
+
+`Machine.run` checks a finite six-stack TM2 execution. It compares each label
+with k by consuming/restoring query marks, counts matching positive and negative
+occurrences separately, cancels their counts, and emits the canonical signed
+unary result. `Machine.time_le` bounds the complete execution by 3S transitions
+in the actual query word length S. `counts_value` identifies the result with the
+previous dense coefficient definition. Empty rows, absent coordinates, k=0,
+repeated literals and cancellation are included. There is no fixed-coordinate
+or bounded-label premise; large queries are charged to their unary length.
+
+The second finite machine executes sign extraction, mark collection, the pinned
+unary-to-framed-binary routine, denominator emission and output restoration.
+`serializer_exits` and `outputsInTime` prove its complete output and a quadratic
+clock. `coefficientOutputsInTime` composes both machines with the physical
+transfer of the signed unary result, proving the explicit bound
+`100(S+1)²+7S+4`. `computableInPolyTime` packages that exact clock. The proofs
+end in canonical halting configurations with reset control and empty private
+stacks. No unit-cost arithmetic or decoding oracle is used for these runs.
+
+`query_length` bounds S by 2L+2 for a padded source row and coordinate k≤L,
+where L is the complete original unary instance length. This is a query-size
+bound, not an executed query generator. The open obligation remains
+`TM2ComputableInPolyTime PadicRegressionLanguage.unaryEncoding
+RationalRegressionNP.encoding RationalDenseReduction.convert`:
+physically retain/copy rows, generate and traverse queries for coordinates 0..L,
+assemble their fields in response-first order, and emit dimensions, counted-list
+framing and threshold. Preserve the existing empty-input treatment and affine
+intercept-pinning rows. The new component does not yet establish either dense
+NP-hardness theorem or NP-completeness. Both NP memberships remain complete;
+later linear counting circuits, conditional transfers, sampling and compiler
+applications remain open. No external SAT-counter hypothesis is used here.
+
+Thesis correspondence: a completed machine component of the hardness-composition
+step in `complexity-regimes/eth-addendum.tex`, `prop:regression-np-complete`.
+The thesis remains clean at `3ed947f5c3f82710ab2e253d235e604e3a9e97de`;
+agenda SHA-256 `9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`
+and addendum SHA-256
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6` are unchanged.
+The exact field agrees with the prior conversion for arbitrary signed source
+rows. No discrepancy or mathematical thesis edit was needed.
+
+Validation: targeted builds and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,386 jobs). Independent import/type/axiom audit
+covers all 68 new explicit definitions/theorems/abbreviations and seven earlier
+endpoints: 58 reports use only `propext`, `Classical.choice`, `Quot.sound`, and
+17 are axiom-free. The full build has 1,676 standard-only and 42 axiom-free
+reports, with 551 existing warnings and none in the new modules. All 256
+project/adapter sources pass the prohibited-token scan; all ten dependency pins
+and tracked sources are unchanged and clean.
+
+Sixteen kernel-checked examples cover ten actual scanner executions, five
+binary-field oracle equalities and the composed machine's exact type. Further
+execution checks pass 32,773 complete scans and 523 complete binary serializer
+runs against independent occurrence-count and binary-framing oracles. Scans
+check exact transition counts, reset control and every stack; serializer checks
+verify its clock, halting control and all fifteen stacks (state reset follows
+from the universal proof). Boundaries include unary label 1,000, 1,000 repeated
+terms, complete cancellation and signed magnitudes through 4,096. These execute
+the two concrete component machines; the composed transfer is justified by its
+universal proof. Failed intermediate diagnostics are excluded from evidence.
+
+Started clean at `5f2f6ce`, fetched and fast-forwarded `05bdee8`, preserving the
+two-row Smith numerator result. Previous coefficient-size CI `46186553429` and
+Smith CI `46298193113` passed. Reused the 13 November literature checkpoint
+(now seventeen days old) and the Smith plan's dated 21/22 November review/source
+record. No newer weekly report was present there; no fresh search or external
+artifact replay is asserted. No sibling, thesis, dependency, adapter, toolchain
+or schedule change. Successful evidence is in the 30 November projectless
+`work/`: `full-build.log`, `CoefficientAudit.lean`, `final-axiom-audit.log`,
+`CoefficientExamples.lean`, `examples.log` and source/dependency audit logs.
