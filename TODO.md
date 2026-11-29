@@ -199,6 +199,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Telescope the pivot-width credit through all passes of one isolation (`SmithMultiplierBudget.isolate_budget_credit`).
 - [x] Show that even the first perpendicular arm can expose quadratically many magnitude bits in the original wire length (`SmithExposureLower.no_linear_turn_bound`).
 - [x] Determine the actual first-cross multiplier cost on the two-row family and the exact charge of a sweep of distinct divisible targets (`first_cross_budget`, `divisible_sweep_budget`).
+- [x] Recover each two-row bottom-entry numerator from the input at the first column midpoint, and after an exact perpendicular sweep (`SmithMinorFamily.twoRow_cross_numerator`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

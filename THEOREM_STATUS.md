@@ -17,6 +17,14 @@ The checked rectangular counterexample in `SmithOriginalMinorObstruction` has ev
 
 For one sweep down a column, `SmithMultiplierBudget.sweepRows_budget` bounds the actual multiplier charges plus the final pivot width by the starting pivot width plus the sum of 17 times each listed incoming target width plus one per visit. For a column sweep from the original dense matrix, `initial_column_budget` charges at most 18L for L input bits. At the turn, `initial_turn_width` bounds the sum of the active target widths in any row by the number of targets times (19L+1). Across all passes of one isolation, `isolate_budget_credit` charges the starting pivot once and retains the final pivot credit. The cumulative widths of the transformed nonpivot targets and transfers between diagonal stages still need original-input bounds. On a two-row family of wire length 9n+17 the first turn exposes exactly n(n+1) magnitude bits. `SmithExposureLower.no_linear_turn_bound` rules out a linear allowance for these exposures. On the same family, `SmithExposureLower.first_cross_budget` gives the exact multiplier charge n²+3n+17. The perpendicular sweep contributes n(n+2), so a linear allowance also fails for the actual emitted multiplier bits.
 
+For two rows and at least one column, `SmithMinorFamily.twoRow_column_numerator`
+identifies pivot times bottom entry with the original two-column determinant
+even when the first reducer uses Euclidean steps. If the midpoint pivot divides
+its whole row, `twoRow_cross_numerator` preserves the same identity through
+the perpendicular sweep. These signed identities include zero pivots without
+division. The global encoded-bit bound for `thm:max-polytime` remains open.
+
+
 `thm:max-polytime` remains **Partial**: the optimizer formula still receives an
 integer decomposition and inverse identities as hypotheses. The active plan is
 [polynomial-bit-complexity Smith decomposition](docs/smith-complexity-plan.md).

@@ -262,6 +262,41 @@ theorem dense_rowTrace_prefix_minor_bits (A : Dense) (k t : ℕ)
       det_zero_of_not_injective _ g f hg]
     simp
 
+/-- In two rows even a nonexact first reducer preserves the signed numerator
+of every bottom entry at the column midpoint. -/
+theorem twoRow_column_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1)) :
+    (SmithSweep.clearActiveColumn Q 0).S 0 0 * (SmithSweep.clearActiveColumn Q 0).S 1 l =
+      Q.S 0 0 * Q.S 1 l - Q.S 0 l * Q.S 1 0 := by
+  let g : Fin 2 → Fin (n+1) := ![0,l]
+  have h := run_minor_closed Q 0 1 (by decide) _
+    (reducer_rowPair Q 0 1 (by decide) 0) id g Function.injective_id
+    (by simp)
+  have hmid : SmithSweep.clearActiveColumn Q 0 = reduceRows Q 0 1 (by decide) 0 := by
+    simp [SmithSweep.clearActiveColumn, activeRows, List.finRange_succ, List.finRange_zero,
+      SmithSweep.sweepRows]
+  rw [reduceRowsTrace_run, ← hmid] at h
+  have hz := SmithSweep.clearActiveColumn_clears Q 0 (by decide) (by omega) 1 (by decide)
+  change (SmithSweep.clearActiveColumn Q 0).S 1 0 = 0 at hz
+  simpa [Matrix.det_fin_two, g, hz] using h
+
+/-- Exact divisibility is needed only on the midpoint row. The perpendicular
+sweep then leaves the bottom entries unchanged, preserving their numerators. -/
+theorem twoRow_cross_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1))
+    (hd : ∀ j, (SmithSweep.clearActiveColumn Q 0).S 0 0 ∣
+      (SmithSweep.clearActiveColumn Q 0).S 0 j) :
+    (SmithSweep.clearActiveColumn Q 0).S 0 0 * (SmithSweep.cross Q 0).S 1 l =
+      Q.S 0 0 * Q.S 1 l - Q.S 0 l * Q.S 1 0 := by
+  rw [← twoRow_column_numerator Q l]
+  congr 1
+  have hz := SmithSweep.clearActiveColumn_clears Q 0 (by decide) (by omega) 1 (by decide)
+  change (SmithSweep.clearActiveColumn Q 0).S 1 0 = 0 at hz
+  change (SmithSweep.clearActiveColumn (transposeState (SmithSweep.clearActiveColumn Q 0)) 0).S l 1 = _
+  rw [SmithSweep.clearActiveColumn, dite_eq_left (by omega), dite_eq_left (by decide)]
+  rw [SmithExactDivision.sweepRows_entry_of_dvd _ _ _ _ hd]
+  simp [transposeState, hz]
+
+#print axioms twoRow_column_numerator
+#print axioms twoRow_cross_numerator
 #print axioms MinorBound
 #print axioms MinorBound.mono
 #print axioms MinorBound.rowMinor

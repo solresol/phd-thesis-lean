@@ -2692,3 +2692,38 @@ and the transfer to later stages. The 21 November Sydney review recorded
 above and its source check on 22 November concern a nonsingular square
 algorithm with arithmetic costs. This rectangular trace calculation uses
 the project's own definitions. [Ji v2](https://arxiv.org/html/2607.22524v2)
+
+### Two-row transfer at the first pivot (29 November 2026 UTC)
+
+The open isolation estimate asks for a fixed P in ℕ[X] bounding
+`exposedCharge (initial A.toMatrix) k hr hc (isolationPasses (initial A.toMatrix) k)`
+by `P.eval (SmithEncoding.encode A).length` for every dense A and valid k.
+L counts the dimension headers and all framed signed binary entries. The
+missing invariant must pay for repeated transformed targets in those original
+bits and carry across successive pivots.
+
+For any two-row state Q with at least one column let B be the first column
+midpoint and p = B[0,0]. For every column j, Lean proves
+p B[1,j] = Q.S[0,0] Q.S[1,j] − Q.S[0,j] Q.S[1,0].
+The full row selection contains both rows of every emitted addition, so
+`run_minor_closed` applies even in the Euclidean branch. Expanding the
+determinant uses B[1,0] = 0. When p divides every B[0,j], the existing
+exact sweep entry formula leaves B[1,j] unchanged because B[1,0] = 0.
+The second identity therefore holds at the cross endpoint. The zero-pivot
+identity uses no cancellation. A zero-column matrix has no pivot to query.
+The earlier nondivisible counterexample still excludes unrestricted transfer.
+
+Commands: runtime check.py, guarded lake build PhdThesisLean.SmithMinorFamily,
+guarded lake build, git diff --check, and a prohibited-token scan. The module
+audits twoRow_column_numerator and twoRow_cross_numerator with #print axioms.
+The next restricted estimate would sum original determinant widths for the
+one-row trailing block using the sweep credit. Neither the general multiplier
+budget, binary lengths of all five output matrices nor a uniform machine
+runtime follows from the identities. The pinned MachineCompositionRuntime
+API still requires bounded component runs.
+
+No 28 November weekly report was located in the checkout or its linked review
+notes. Consulted the recorded 21 November human review and 22 November Sydney
+source check. Ji v2 treats a nonsingular square algorithm with arithmetic
+costs. This proof uses only the existing rectangular controller's row and
+column operations. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
