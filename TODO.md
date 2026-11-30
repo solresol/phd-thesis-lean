@@ -482,8 +482,16 @@ source hash and separate semantic, size and machine milestones.
   (`RationalDenseCoefficientBinary.computableInPolyTime`). The scan uses at most
   3S transitions and the composed binary output at most `100(S+1)²+7S+4`, where
   S is the actual query/row encoding length. Repeated/opposite literals,
-  coordinate zero, missing labels and empty rows are included. Query generation
-  from the original instance and the enclosing matrix traversal remain open.
+  coordinate zero, missing labels and empty rows are included.
+- [x] Execute the complete sparse-to-dense row conversion
+  (`RationalDenseRow.computableInPolyTime`). From a runtime unary dimension d
+  and one sparse row, generate every coordinate query 0..d, physically traverse
+  the coefficient machine, and emit exactly the response-first binary fields.
+  The complete clock is `200(S+1)³` in that row/dimension word's length S,
+  including copying, embedded calls, transfer, collection, reversal and cleanup.
+  `bits_dense_row` proves literal equality with the prior dense conversion.
+  Preparing these row inputs from the original instance and traversing all
+  rows with the record headers remain open.
 - [ ] Execute that conversion on a finite machine with a polynomial runtime,
   then compose both hardness reductions and the existing NP memberships.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
@@ -497,17 +505,19 @@ Next obligation: construct
 RationalRegressionNP.encoding RationalDenseReduction.convert`.
 Its source is an already hard typed unary-index language, so the machine needs
 correctness on valid source encodings. It must physically count the original
-source length L, retain the rows and final natural threshold, expand to exactly
-L columns, and prepare/execute the coefficient queries for coordinates 0..L.
-Reuse `RationalDenseCoefficientBinary.computableInPolyTime` for signed
-accumulation and canonical binary rational field output; do not repeat that
-machine. Its input is `Unary.encode [[positive k], row]` and its output is the
-literal `encodeRat (rowEntry row k : ℚ)` word. `query_length` bounds this input
-by `2L+2` for each padded source row and k≤L; it does not construct those queries.
-The controller must retain/copy rows, traverse all coordinates, accumulate the
-fields in response-first row order, and emit both dimensions, the data count
-and rational threshold. Charge query preparation, scans, counters, all output
-and composition transfers; summing isolated field clocks is not yet a run proof.
+source length L, retain all rows and the final natural threshold, and prepare
+`Unary.encode [[positive L], row]` for every padded source row.
+Reuse `RationalDenseRow.computableInPolyTime`: it already executes all coordinate
+queries 0..L and returns the exact response-first concatenation of canonical
+binary rational fields. `bits_dense_row` identifies each output with
+`targets x i :: List.ofFn (design x i)`. Its clock is `200(S+1)³`, or
+`200(2L+3)³` after the proved query-size substitution; the latter assumes that
+the row input has been physically prepared. Do not repeat query generation,
+coefficient traversal, row restoration, binary field emission or per-row output
+reversal. The original-source controller must traverse all rows, preserve the
+counters, concatenate their output, and emit both dimensions, the data count
+and rational threshold. Charge source preparation, row-list traversal, count
+arithmetic, header serialization, every copy and every composition transfer.
 The same prime-independent machine serves both ordinary and affine models.
 `ordinary_correct`, `affine_correct` and `convert_length` already establish
 acceptance and size; a polynomial-size output alone does not establish runtime.

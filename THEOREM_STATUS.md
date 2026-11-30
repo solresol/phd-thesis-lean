@@ -3701,3 +3701,87 @@ artifact replay is asserted. No sibling, thesis, dependency, adapter, toolchain
 or schedule change. Successful evidence is in the 30 November projectless
 `work/`: `full-build.log`, `CoefficientAudit.lean`, `final-axiom-audit.log`,
 `CoefficientExamples.lean`, `examples.log` and source/dependency audit logs.
+
+### 1 December 2026: executed complete sparse-to-dense row conversion
+
+`RationalDenseQueries`, `RationalDenseTraversal` and `RationalDenseRow` close
+query generation and complete coefficient traversal for one runtime-dimension
+row of the remaining dense hardness bridge. The input is the existing word
+`Unary.encode [[positive d], row]`, where d is supplied in unary. The output
+is exactly the canonical binary rational fields for the response, then all d
+design coefficients, including absent coordinates and coefficients that cancel.
+
+`RationalDenseQueries.Machine.all_run` proves the execution of a finite five-stack
+query generator. It reads the row once, copies/restores it for every coordinate,
+descends through the physical dimension counter and prepends each query so that
+the final stream has increasing coordinates 0..d. `Machine.outputsInTime`
+charges all copies, restoration, framing and cleanup in `10(S+1)²` transitions,
+where S is the actual input word length. `queries_wire_length` separately bounds
+the generated stream by `(S+1)²` symbols. The codec has a checked round trip.
+
+`RationalDenseTraversal.body_run` lifts every transition of the existing
+coefficient machine while retaining the unread queries and reversed output.
+`iteration_cycle` charges loading, coefficient computation and collection.
+`run_bounded` then proves the complete traversal and final output reversal;
+it does not infer runtime from a sum of standalone arithmetic estimates.
+Every result is appended without an extra delimiter, giving the original
+binary rational field format. The empty query list is supported as well.
+
+`RationalDenseRow.outputsInTime` and `computableInPolyTime` compose those actual
+machines, including their physical transfer, with the explicit cubic clock
+`200(S+1)³`. `bits_eq` proves exact response-first order and `bits_dense_row`
+proves literal equality with a row of `RationalDenseReduction.convert`.
+`sourceRowOutputsInTime` substitutes the existing query bound to obtain
+`200(2L+3)³` in complete original unary instance length L, **provided the
+row/dimension input has already been prepared**. No preparation cost is hidden
+in that corollary. Dimension zero, empty rows, missing coordinates, repeated
+and opposite literals, signs and zero coefficients are included. These
+machines are independent of the prime.
+
+The whole original-instance conversion remains open. It must count L, preserve
+all source rows and the final threshold, prepare each row/dimension input,
+traverse the row list, and serialize both dimensions, the data count and the
+rational threshold. Reuse the complete row converter rather than repeating its
+queries or coefficient traversal. Preserve all zero rows in a nonempty affine
+source; the previous one-zero-row treatment of empty sources remains required.
+Both NP memberships are complete, but the dense NP-hardness and NP-completeness
+claims are still pending. Later linear counting circuits, conditional counting
+transfers, sampling and applications remain open. No external SAT-counter
+hypothesis is used by this increment.
+
+Thesis correspondence: this is a completed machine component of the
+hardness-composition step in `complexity-regimes/eth-addendum.tex`,
+`prop:regression-np-complete`, not a completion of that proposition. Checked
+against unchanged thesis commit `3ed947f5c3f82710ab2e253d235e604e3a9e97de`.
+Agenda SHA-256 remains
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`;
+addendum SHA-256 remains
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+Exact row serialization agrees with the existing semantic conversion. No
+mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,389 jobs). Independent type/axiom audit of
+all 87 new explicit declarations and seven prior endpoints gives 81 reports
+using only `propext`, `Classical.choice`, `Quot.sound`, and 13 axiom-free reports.
+The full build gives 1,689 standard-only and 42 axiom-free reports, with 551
+existing warnings and none in the new modules. All 259 project/adapter sources
+pass the prohibited-token scan; all ten dependency pins and tracked sources
+remain unchanged and clean.
+
+Ten kernel examples and two universal endpoint examples pass. Independent
+oracles check 5,272 complete query-generator runs, including output order,
+transition bound, reset control and all five stacks, and 5,272 semantic dense-row
+binary words. Boundaries include d=0, d=100, unary labels 1,000, 1,000 repeated
+terms and complete cancellation. The composed coefficient traversal is supported
+by its universal run proof, not by those concrete generator/serialization tests.
+Failed intermediate diagnostics are excluded from validation evidence.
+
+Started clean at `3516ea5`, fetched and fast-forwarded `e95af3b`, preserving the
+second Smith pivot charge work. Both exact-commit predecessor CI runs passed.
+No sibling, thesis, dependency, adapter, toolchain or schedule changes. This run
+used local pinned declarations; no new literature search or external SAT artifact
+compatibility check is claimed. Successful evidence is in the 1 December
+projectless `work/`: `dense-row-build.log`, `full-build.log`, `DenseRowAudit.lean`,
+`final-axiom-audit.log`, `DenseRowExamples.lean`, `examples-checked.log`,
+`source-scan.log`, `dependency-audit.log` and `validation-summary.json`.

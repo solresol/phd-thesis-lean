@@ -10347,3 +10347,31 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
 - Next investigate the first nonexact perpendicular sweep. Its column mixing
   breaks the numerator identity used here. Uniform runtime and optimizer
   composition for `thm:max-polytime` remain open.
+
+## 2026-12-01: Complete sparse-to-dense row machine
+
+- Read the automation record, repository guidance/status/current declarations,
+  clean working tree and thesis specification. Fast-forwarded `3516ea5` to
+  `e95af3b`, preserving concurrent Smith work; predecessor CI runs passed.
+- Closed executed query generation and complete coefficient traversal for a
+  runtime unary dimension and sparse row. `RationalDenseRow.outputsInTime`
+  proves the actual composed clock `200(S+1)³`, including every copy, embedded
+  coefficient call, transfer, collection, reversal and cleanup. Exact output
+  equals the original dense conversion's response-first row (`bits_dense_row`).
+- Original-source row preparation, the outer row traversal, dimension/data-count
+  headers and threshold serialization remain open. Do not repeat the complete
+  row converter. NP membership remains complete for both models; dense hardness
+  and NP-completeness are still pending. No SAT-counter hypothesis is used.
+- Full build passed (9,389 jobs); all 87 new declarations and seven prior
+  endpoints independently audited, 81 standard-only and 13 axiom-free reports.
+  Full build has 1,689 standard-only/42 axiom-free reports and 551 existing
+  warnings, none new. All 259 project/adapter sources and ten dependency pins
+  passed their audits. Ten kernel examples, two universal endpoint examples,
+  5,272 concrete generator runs and 5,272 independent binary-word checks passed.
+  Concrete tests do not simulate the composed traversal; its run is proved.
+- Compared with the hardness-composition step of `prop:regression-np-complete`;
+  thesis commit and agenda/addendum hashes unchanged. No discrepancy or thesis
+  correction. No sibling, dependency, adapter, toolchain or schedule changes.
+- Evidence: 1 December projectless `work/`, including full build, independent
+  axiom audit, `DenseRowExamples.lean`, `examples-checked.log`, source/dependency
+  scans and `validation-summary.json`. Failed intermediate logs are excluded.

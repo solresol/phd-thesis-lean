@@ -210,3 +210,6 @@ import PhdThesisLean.RationalAffineNP
 import PhdThesisLean.RationalDenseReduction
 import PhdThesisLean.RationalDenseCoefficient
 import PhdThesisLean.RationalDenseCoefficientBinary
+import PhdThesisLean.RationalDenseQueries
+import PhdThesisLean.RationalDenseTraversal
+import PhdThesisLean.RationalDenseRow
