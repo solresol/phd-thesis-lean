@@ -10325,3 +10325,25 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
   21/22 November literature records without a fresh search or artifact replay.
 - Evidence: dated projectless `work/`, including full build, independent axiom
   audit, `CoefficientExamples.lean`, `examples.log` and source/dependency scans.
+
+## 30 November 2026 UTC — second Smith pivot on two rows
+
+- Question: can the original entry widths pay for the whole second isolator
+  when the first midpoint pivot is nonzero and divides its row?
+- Used the signed two-column numerator to bound each bottom width and then
+  summed. Proved that already-isolated zero additions preserve all five state
+  matrices, and followed the executable branch count to charge the extra pass.
+  For N ≥ 2 the result is 18[(N−1)(1+h₀)+H−h₀]+2N multiplier-charge units.
+- Checked declarations in `SmithMinorFamily`: `twoRow_cross_trailing_width`,
+  `twoRow_last_isolate_budget`, `twoRow_second_isolate_budget`. All three
+  `#print axioms` reports list only propext, Classical.choice and Quot.sound.
+  Ran shared `check.py`, guarded `lake build PhdThesisLean.SmithMinorFamily`,
+  full guarded `lake build`, and a prohibited-token scan of all 256 tracked Lean
+  files. Both builds passed. The sole match
+  is the word “axiom” in an existing documentation comment.
+- Used the recorded 21 November human review and 22 November targeted source
+  reading; no newer weekly review was located in this checkout. The computed
+  lower-bound family was unnecessary for the upper bound and remains unproved.
+- Next investigate the first nonexact perpendicular sweep. Its column mixing
+  breaks the numerator identity used here. Uniform runtime and optimizer
+  composition for `thm:max-polytime` remain open.

@@ -1,5 +1,6 @@
 import PhdThesisLean.SmithPivotMinorTransport
 import PhdThesisLean.SmithExactStages
+import PhdThesisLean.SmithMultiplierBudget
 
 /-!
 # A closed family of minors through a complete computed sweep
@@ -295,6 +296,169 @@ theorem twoRow_cross_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1))
   rw [SmithExactDivision.sweepRows_entry_of_dvd _ _ _ _ hd]
   simp [transposeState, hz]
 
+/-- Binary width of a product is at most the sum of operand widths. -/
+private theorem abs_mul_lt_width (a b : ℤ) :
+    (a*b).natAbs < 2 ^ (a.natAbs.size + b.natAbs.size) := by
+  rw [Int.natAbs_mul, pow_add]
+  exact Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self _) (Nat.lt_size_self _)
+
+/-- With a nonzero midpoint pivot dividing its row, the first-column widths
+are paid once per trailing column, and each other entry width only once. -/
+theorem twoRow_cross_trailing_width {n : ℕ} (Q : State 2 (n+1))
+    (hp : (SmithSweep.clearActiveColumn Q 0).S 0 0 ≠ 0)
+    (hd : ∀ j, (SmithSweep.clearActiveColumn Q 0).S 0 0 ∣
+      (SmithSweep.clearActiveColumn Q 0).S 0 j) :
+    (∑ j : Fin n, ((SmithSweep.cross Q 0).S 1 j.succ).natAbs.size) ≤
+      n * (1 + (Q.S 0 0).natAbs.size + (Q.S 1 0).natAbs.size) +
+      ∑ j : Fin n, ((Q.S 0 j.succ).natAbs.size + (Q.S 1 j.succ).natAbs.size) := by
+  have hsum (c : ℕ) : n * c = ∑ _j : Fin n, c := by simp
+  rw [hsum, ← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro j _
+  let w := (Q.S 0 0).natAbs.size + (Q.S 1 0).natAbs.size +
+    ((Q.S 0 j.succ).natAbs.size + (Q.S 1 j.succ).natAbs.size)
+  have h₁ := (abs_mul_lt_width (Q.S 0 0) (Q.S 1 j.succ)).trans_le
+    (Nat.pow_le_pow_right (by decide : 0 < 2) (show _ ≤ w by dsimp [w]; omega))
+  have h₂ := (abs_mul_lt_width (Q.S 0 j.succ) (Q.S 1 0)).trans_le
+    (Nat.pow_le_pow_right (by decide : 0 < 2) (show _ ≤ w by dsimp [w]; omega))
+  have hb := Int.natAbs_sub_le (Q.S 0 0 * Q.S 1 j.succ) (Q.S 0 j.succ * Q.S 1 0)
+  rw [← twoRow_cross_numerator Q j.succ hd, Int.natAbs_mul] at hb
+  have hmin := Nat.mul_le_mul_right ((SmithSweep.cross Q 0).S 1 j.succ).natAbs
+    (show 1 ≤ ((SmithSweep.clearActiveColumn Q 0).S 0 0).natAbs from Int.natAbs_pos.mpr hp)
+  rw [one_mul] at hmin
+  apply Nat.size_le.mpr
+  have hex : 1 + (Q.S 0 0).natAbs.size + (Q.S 1 0).natAbs.size +
+      ((Q.S 0 j.succ).natAbs.size + (Q.S 1 j.succ).natAbs.size) = w+1 := by dsimp [w]; omega
+  rw [hex, pow_succ]
+  omega
+
+open SmithSweep SmithIsolation SmithIsolationCount SmithMultiplierBudget SmithTraceCount
+
+private theorem lastColumn_idle {n : ℕ} (T : State 2 (n+2)) :
+    clearActiveColumn T 1 = T := by
+  simp [clearActiveColumn, activeRows, List.finRange_succ, List.finRange_zero, sweepRows]
+
+private theorem lastCross_isolated {n : ℕ} (T : State 2 (n+2)) :
+    Isolated (cross T 1) 1 (by decide) (by omega) := by
+  constructor
+  · intro i hi
+    omega
+  · exact clearActiveRow_clears _ 1 (by decide) (by omega)
+
+/-- At the last row the controller takes its seeding pass and, for a
+nonzero seed, one additional pass over the newly cleared targets. -/
+theorem twoRow_last_isolate_budget {n : ℕ} (T : State 2 (n+2)) :
+    budget (isolateTrace T 1) ≤ (T.S 1 1).natAbs.size +
+      columnCharge (transposeState T) 1 1 + (activeRows (n+2) 1).length := by
+  have charge (X : State 2 (n+2)) (j : Fin (n+2)) : columnCharge X 1 j = 0 := by
+    rw [columnCharge, show activeRows 2 1 = [] from by decide]
+    rfl
+  have second : columnCharge (transposeState (cross T 1)) 1 1 =
+      (activeRows (n+2) 1).length := by
+    unfold columnCharge
+    have he : ((activeRows (n+2) 1).map fun i =>
+        17 * ((transposeState (cross T 1)).S i 1).natAbs.size + 1) =
+        (activeRows (n+2) 1).map (fun _ => 1) := by
+      apply List.map_congr_left
+      intro i hi
+      have hz := (lastCross_isolated T).2 i ((mem_activeRows i 1).mp hi)
+      change (cross T 1).S 1 i = 0 at hz
+      simp [transposeState, hz]
+    rw [he]
+    simp
+  have h := isolate_budget_credit T 1 (by decide) (by omega)
+  have hp : isolationPasses T 1 = 1 ∨ isolationPasses T 1 = 2 := by
+    unfold isolationPasses
+    simp only [dite_eq_left (by decide : 1 < 2), dite_eq_left (by omega : 1 < n+2)]
+    split
+    · exact Or.inl rfl
+    · right
+      rw [nonzeroPasses, dite_eq_left (lastCross_isolated (cross T 1))]
+  rcases hp with hp | hp <;>
+    simp only [hp, exposedCharge, charge, lastColumn_idle, Nat.zero_add, Nat.add_zero] at h
+  · change _ + _ ≤ (T.S 1 1).natAbs.size + columnCharge (transposeState T) 1 1 at h
+    omega
+  · change _ + _ ≤ (T.S 1 1).natAbs.size + (columnCharge (transposeState T) 1 1 +
+        columnCharge (transposeState (cross T 1)) 1 1) at h
+    rw [second] at h
+    omega
+
+private theorem sweep_idle (T : State m n) (r : Fin m) (j : Fin n) (rows : List (Fin m))
+    (hz : ∀ i ∈ rows, T.S i j = 0) : sweepRows T r j rows = T := by
+  induction rows with
+  | nil => rfl
+  | cons i rows ih =>
+    have ht := ih (fun a ha => hz a (List.mem_cons_of_mem _ ha))
+    rw [sweepRows]
+    split_ifs with he
+    · exact ht
+    · have hrow (A : Matrix (Fin m) (Fin n) ℤ) : rowAdd A i r 0 = A := by
+        funext a b; simp [rowAdd]
+      have hu : rowAdd T.U i r 0 = T.U := by funext a b; simp [rowAdd]
+      have hv : colAdd T.Uinv r i 0 = T.Uinv := by funext a b; simp [colAdd]
+      simpa [reduceRows, hz i (by simp), step, hrow, hu, hv] using ht
+
+private theorem cross_idle_of_isolated (T : State m n) (k : ℕ) (hr : k<m) (hc : k<n)
+    (hi : Isolated T k hr hc) : cross T k = T := by
+  have hcol : clearActiveColumn T k = T := by
+    simp only [clearActiveColumn, dite_eq_left hr, dite_eq_left hc]
+    exact sweep_idle _ _ _ _ (fun i hi' => hi.1 i ((mem_activeRows i k).mp hi'))
+  rw [cross, hcol, clearActiveRow, clearActiveColumn, dite_eq_left hc, dite_eq_left hr,
+    sweep_idle, transposeState_twice]
+  exact fun i hi' => hi.2 i ((mem_activeRows i k).mp hi')
+
+/-- Original-input magnitude widths bound the entire second isolator trace,
+including its possible final sweep over zeros. -/
+theorem twoRow_second_isolate_budget {n : ℕ} (Q : State 2 (n+2))
+    (hp : (clearActiveColumn Q 0).S 0 0 ≠ 0)
+    (hd : ∀ j, (clearActiveColumn Q 0).S 0 0 ∣ (clearActiveColumn Q 0).S 0 j) :
+    budget (isolateTrace (isolate Q 0) 1) ≤
+      18 * ((n+1) * (1 + (Q.S 0 0).natAbs.size + (Q.S 1 0).natAbs.size) +
+        ∑ j : Fin (n+1), ((Q.S 0 j.succ).natAbs.size + (Q.S 1 j.succ).natAbs.size)) +
+      2 * (n+2) := by
+  let T := cross Q 0
+  have hz : T.S 1 0 = 0 := by
+    have e := twoRow_cross_numerator Q 0 hd
+    rw [sub_self, mul_eq_zero] at e
+    exact e.resolve_left hp
+  have hi : Isolated T 0 (by decide) (by omega) := by
+    constructor
+    · intro i h
+      have : i = 1 := Fin.ext (by change i.val = 1; omega)
+      simpa [this] using hz
+    · exact clearActiveRow_clears _ 0 (by decide) (by omega)
+  have he : isolate Q 0 = T := by
+    simp only [isolate, dite_eq_left (by decide : 0 < 2), dite_eq_left (by omega : 0 < n+2)]
+    split
+    · rfl
+    · change isolateNonzero T 0 _ _ _ = T
+      have hf := cross_idle_of_isolated T 0 (by decide) (by omega) hi
+      have hi' : Isolated (cross T 0) 0 (by decide) (by omega) := by rw [hf]; exact hi
+      rw [isolateNonzero, dite_eq_left hi', hf]
+  rw [he]
+  let w (j : Fin (n+2)) := (T.S 1 j).natAbs.size
+  let S := ∑ j : Fin (n+1), w j.succ
+  have hsum : ∑ j, w j = S := by rw [Fin.sum_univ_succ]; simp [w, S, hz]
+  have hfirst : w 1 ≤ S := by
+    rw [← hsum]
+    exact Finset.single_le_sum (f := w) (fun _ _ => Nat.zero_le _) (Finset.mem_univ 1)
+  have hcharge : columnCharge (transposeState T) 1 1 ≤ 17*S + (n+2) := by
+    let c (i : Fin (n+2)) := 17 * w i + 1
+    have hsub := ((List.filter_sublist (l := List.finRange (n+2))
+      (p := fun i => decide (1 < i.val))).map c).sum_le_sum (fun _ _ => Nat.zero_le _)
+    rw [← Fin.sum_univ_def] at hsub
+    change _ ≤ ∑ i, (17 * w i + 1) at hsub
+    apply le_trans hsub
+    simp [Finset.sum_add_distrib, ← Finset.mul_sum, hsum]
+  have h := twoRow_last_isolate_budget T
+  change _ ≤ w 1 + _ + _ at h
+  have hl := activeRows_length_le (n+2) 1
+  have hw : S ≤ _ := twoRow_cross_trailing_width Q hp hd
+  omega
+
+#print axioms twoRow_second_isolate_budget
+#print axioms twoRow_last_isolate_budget
+#print axioms twoRow_cross_trailing_width
 #print axioms twoRow_column_numerator
 #print axioms twoRow_cross_numerator
 #print axioms MinorBound

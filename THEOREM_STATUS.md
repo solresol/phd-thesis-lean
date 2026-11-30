@@ -22,7 +22,12 @@ identifies pivot times bottom entry with the original two-column determinant
 even when the first reducer uses Euclidean steps. If the midpoint pivot divides
 its whole row, `twoRow_cross_numerator` preserves the same identity through
 the perpendicular sweep. These signed identities include zero pivots without
-division. The global encoded-bit bound for `thm:max-polytime` remains open.
+division. With a nonzero midpoint pivot, `twoRow_cross_trailing_width` bounds the total
+bottom-tail width by B = (N−1)(1+h₀) + H−h₀, where N is the column count,
+H is the sum of all original magnitude widths, and h₀ is the first-column
+contribution. Under the same row divisibility assumption and N ≥ 2,
+`twoRow_second_isolate_budget` bounds the second isolator's computed multiplier
+charge by 18B + 2N. The global encoded-bit bound for `thm:max-polytime` remains open.
 
 
 `thm:max-polytime` remains **Partial**: the optimizer formula still receives an

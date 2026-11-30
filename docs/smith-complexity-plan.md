@@ -2727,3 +2727,42 @@ notes. Consulted the recorded 21 November human review and 22 November Sydney
 source check. Ji v2 treats a nonsingular square algorithm with arithmetic
 costs. This proof uses only the existing rectangular controller's row and
 column operations. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
+
+### Two-row transfer through the second isolator (30 November 2026 UTC)
+
+The first open growth obligation is a fixed `P : Polynomial ℕ` such that for
+every dense input A, `budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The wire contains terminated unary dimensions and framed signed binary entries.
+The full algorithm must also pay to emit all five matrices. The trace budget
+counts one plus the multiplier magnitude width per operation.
+
+Suppose the first column sweep of a two-row, N-column state leaves a nonzero
+pivot dividing every entry in its midpoint row. Let h₀ be the sum of the
+two original first-column widths, H the sum of all original magnitude widths,
+and B = (N−1)(1+h₀) + H−h₀. The checked
+`SmithMinorFamily.twoRow_cross_trailing_width` bounds the sum of bottom widths
+strictly past column zero by B, including N = 1. Each determinant is the
+difference of two products, each strictly below the same power of two in
+magnitude. Subtraction costs at most one more bit, and division by an exact
+nonzero integer cannot increase the magnitude.
+
+For N ≥ 2, `twoRow_second_isolate_budget` bounds
+`budget (isolateTrace (isolate Q 0) 1)` by 18B + 2N. The first cross isolates
+the first pivot. Further zero additions preserve all five integer matrices.
+In the last row the downward sweep has no targets. Its perpendicular sweep
+clears the row, and a nonzero seed triggers one more pass even when all
+targets are zero. `twoRow_last_isolate_budget` retains one unit per possible
+target of this final pass. The initial pivot width and all visited target widths
+fit the bottom-tail sum. Both N and H are bounded by the original wire length,
+so this expression grows at most quadratically for the restricted stage.
+The global witness, five-output machine and optimizer composition remain open.
+Next control the transfer when the perpendicular sweep mixes columns because
+the midpoint row contains an entry indivisible by its pivot.
+
+Literature context comes from the 21 November Sydney review recorded above
+and its 22 November targeted reading of theorem 2.1 and section 7.4. Ji's
+nonsingular square input and arithmetic cost model do not establish this
+rectangular bit-charge claim. No newer weekly review was located in the checkout.
+The proof uses the project's determinant and sweep lemmas. The pinned
+`MachineCompositionRuntime` API still takes time-bounded executions as inputs.
+[Ji, arXiv:2607.22524v2, source checked 22 November](https://arxiv.org/html/2607.22524v2).
