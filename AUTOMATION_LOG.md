@@ -10397,3 +10397,37 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
   `lake build` (9,387 jobs) and an independent Lean import with four
   `#print axioms` commands. All passed. Scanned all 259 tracked Lean files
   for prohibited tokens. The only match was an existing documentation comment.
+
+
+## 2 December 2026 Sydney — executed original sparse-source preparation
+
+- Read automation memory, current guidance/status/declarations/changes and both
+  thesis specifications. Started clean at `04e1428`, fetched/fast-forwarded
+  `07de661`, and preserved the nondividing Smith-pivot work. Both predecessor
+  exact-commit CI runs passed.
+- Closed original-source preparation with `RationalDenseSource`. The finite
+  seven-stack machine scans/counts the complete unary source length L, separates
+  the threshold, counts/preserves the data rows, pads only an empty row list,
+  and emits every exact row/dimension query with unary r, L, T headers.
+  `outputsInTime`/`computableInPolyTime` prove at most `10(L+1)²` transitions,
+  including counter copying/restoration, header emission and complete cleanup.
+  `prepared_length` separately bounds the intermediate output by `5(L+1)²`.
+- Next retain those headers while traversing the existing complete row converter,
+  concatenate its binary output, compute/serialize r*(L+1), and emit the original
+  binary dimensions and rational threshold. Charge all physical transfers.
+  Do not repeat source preparation. Dense NP-hardness and NP-completeness remain
+  pending; both NP memberships remain complete. No SAT-counter hypothesis used.
+- Full build passed (9,390 jobs). Independent audit of all 34 new declarations
+  and seven prior endpoints: 37 standard-only and four axiom-free reports.
+  Full build: 1,697 standard-only/42 axiom-free, 555 existing warnings, none new.
+  All 260 project/adapter sources and ten dependency pins passed their audits.
+  Seven kernel examples, one universal endpoint, a snapshot identity and 7,579
+  concrete executions passed independent output/time/reset/stack/size checks.
+  The snapshot identity justifies avoiding interpreter closure accumulation in
+  tests. Failed earlier diagnostics are excluded from verification evidence.
+- Compared with the hardness-composition part of `prop:regression-np-complete`;
+  thesis commit and agenda/addendum hashes unchanged. No mathematical discrepancy
+  or thesis correction. No sibling/dependency/adapter/toolchain/schedule changes.
+- Evidence: 2 December projectless `work/`, including `source-build-final.log`,
+  `full-build.log`, `final-axiom-audit.log`, `examples-success.log`, both audit
+  sources, source/dependency scans and `validation-summary.json`.

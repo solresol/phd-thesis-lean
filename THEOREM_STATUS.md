@@ -3794,3 +3794,85 @@ compatibility check is claimed. Successful evidence is in the 1 December
 projectless `work/`: `dense-row-build.log`, `full-build.log`, `DenseRowAudit.lean`,
 `final-axiom-audit.log`, `DenseRowExamples.lean`, `examples-checked.log`,
 `source-scan.log`, `dependency-audit.log` and `validation-summary.json`.
+
+
+### 2 December 2026: executed original-source row preparation
+
+`RationalDenseSource` closes preparation of all row inputs directly from the
+original unary-index regression instance. `Machine.outputsInTime` and
+`computableInPolyTime` prove that a finite seven-stack TM2 machine computes
+`prepared x` in at most `10(L+1)²` actual transitions, where L is the full
+original source word length, including its final natural-threshold clause.
+No prepared dimension, decoded list, counter or row is supplied as a premise.
+
+The machine scans and reverses the original word while counting L, separates
+the final threshold, and visits the data rows in reverse order while prepending
+complete queries. `Machine.rows_run` proves that the emitted queries retain
+exact original row order and multiplicity. It copies and restores the physical
+L counter for each row and counts the rows. Only an empty row list receives one
+empty row. Existing zero rows, including affine intercept-pinning rows, remain
+in place. Signed literals, repeated labels, cancellations, empty individual
+rows, zero threshold and arbitrarily large unary labels are permitted.
+
+The output is literally `header r L T ++ fields (rowQueries L (paddedRows rows))`
+over the five-symbol alphabet `Option Unary.Sym`. The first three fields are
+unary row count, dimension and threshold, each delimited by `none`. Subsequent
+fields are the exact `Unary.encode [[positive L], row]` inputs expected by the
+existing `RationalDenseRow` machine, mapped into `some` and delimited by `none`.
+`prepared_query_bound` charges every such input by 2L+2 symbols;
+`prepared_length` bounds the complete intermediate word by `5(L+1)²` symbols.
+The run proof includes all scanning, copying, restoration, header emission,
+state reset and private-stack cleanup. Its polynomial runtime is proved by
+actual transitions, separately from this intermediate output-size bound.
+
+This completes original-source preparation, not the entire hardness bridge.
+The remaining controller must retain the three headers, execute the existing
+row converter on each query, concatenate the binary fields, compute/serialize
+the r*(L+1) data count and emit both binary dimensions and the rational threshold.
+It must charge all loading, collection, arithmetic, serialization and physical
+composition transfers. The semantic conversion and final output-size theorem
+remain those of `RationalDenseReduction`; the new word is an internal machine
+representation, not a replacement for the thesis binary input encoding.
+Both NP memberships remain complete; dense NP-hardness and NP-completeness
+remain pending. Counting circuits, conditional transfers, sampling and compiler
+applications remain open. No external SAT-counter hypothesis is used here.
+
+Thesis correspondence: a completed machine component of the hardness-composition
+step of `complexity-regimes/eth-addendum.tex`, `prop:regression-np-complete`.
+The proposition as a whole remains Partial. The thesis is unchanged and clean at
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`; agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`
+and addendum SHA-256
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`
+remain unchanged. Exact source and row-query encodings agree with the previously
+proved conversion, including its separate empty-source affine acceptance
+argument. No mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,390 jobs). Independent type/axiom audit of all
+34 new explicit declarations and seven prior endpoints gives 37 reports using
+only `propext`, `Classical.choice`, `Quot.sound`, and four axiom-free reports.
+The full build gives 1,697 standard-only and 42 axiom-free reports, with 555
+existing warnings and none in the new module. All 260 project/adapter sources
+pass the comment/string-aware prohibited-token scan. All ten dependency pins
+and tracked sources remain unchanged and clean.
+
+Seven kernel examples, a universal endpoint example and a configuration
+snapshot identity pass. A further 7,579 complete machine executions match
+independent input/output, exact-transition-count, state-reset, all-seven-stack
+and output-size oracles. Boundaries include threshold 1,024, unary labels 1,000,
+1,000 repeated terms, cancelling terms and 1,000 empty data rows. The test driver
+materializes each finite stack after every transition; `snapshot_eq` proves
+this preserves the configuration. This avoids interpreter closure chains in
+large tests without changing the machine or its formal runtime. Failed earlier
+elaborations and the original interpreter-overflow run are excluded from
+validation evidence; its diagnostic log is retained compressed.
+
+Started clean at `04e1428`, fetched and fast-forwarded `07de661`, preserving the
+nondividing Smith-pivot work. Both exact-commit predecessor CI runs passed.
+No sibling, thesis, dependency, adapter, toolchain or schedule changes. This run
+used current local pinned declarations; no fresh literature search or external
+SAT-artifact compatibility check is claimed. Successful evidence is in the
+2 December projectless `work/`: `source-build-final.log`, `full-build.log`,
+`DenseSourceAudit.lean`, `final-axiom-audit.log`, `DenseSourceExamples.lean`,
+`examples-success.log`, source/dependency audits and `validation-summary.json`.

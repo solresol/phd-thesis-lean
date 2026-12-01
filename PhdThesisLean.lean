@@ -213,3 +213,4 @@ import PhdThesisLean.RationalDenseCoefficientBinary
 import PhdThesisLean.RationalDenseQueries
 import PhdThesisLean.RationalDenseTraversal
 import PhdThesisLean.RationalDenseRow
+import PhdThesisLean.RationalDenseSource

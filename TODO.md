@@ -491,8 +491,13 @@ source hash and separate semantic, size and machine milestones.
   The complete clock is `200(S+1)³` in that row/dimension word's length S,
   including copying, embedded calls, transfer, collection, reversal and cleanup.
   `bits_dense_row` proves literal equality with the prior dense conversion.
-  Preparing these row inputs from the original instance and traversing all
-  rows with the record headers remain open.
+  Traversing all prepared rows with the retained record headers remains open.
+- [x] Execute preparation from the original unary-index instance
+  (`RationalDenseSource.computableInPolyTime`). Count the complete source
+  length L, separate its final threshold, preserve/pad the rows, count them,
+  and emit every exact row/dimension query with unary r, L, T headers.
+  The actual seven-stack machine takes at most `10(L+1)²` transitions, emits
+  at most `5(L+1)²` symbols, and resets/clears every private stack.
 - [ ] Execute that conversion on a finite machine with a polynomial runtime,
   then compose both hardness reductions and the existing NP memberships.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
@@ -505,20 +510,25 @@ Next obligation: construct
 `TM2ComputableInPolyTime PadicRegressionLanguage.unaryEncoding
 RationalRegressionNP.encoding RationalDenseReduction.convert`.
 Its source is an already hard typed unary-index language, so the machine needs
-correctness on valid source encodings. It must physically count the original
-source length L, retain all rows and the final natural threshold, and prepare
-`Unary.encode [[positive L], row]` for every padded source row.
-Reuse `RationalDenseRow.computableInPolyTime`: it already executes all coordinate
-queries 0..L and returns the exact response-first concatenation of canonical
-binary rational fields. `bits_dense_row` identifies each output with
-`targets x i :: List.ofFn (design x i)`. Its clock is `200(S+1)³`, or
-`200(2L+3)³` after the proved query-size substitution; the latter assumes that
-the row input has been physically prepared. Do not repeat query generation,
-coefficient traversal, row restoration, binary field emission or per-row output
-reversal. The original-source controller must traverse all rows, preserve the
-counters, concatenate their output, and emit both dimensions, the data count
-and rational threshold. Charge source preparation, row-list traversal, count
-arithmetic, header serialization, every copy and every composition transfer.
+correctness on valid source encodings. Reuse the newly checked
+`RationalDenseSource.computableInPolyTime` to prepare that original source in
+`10(L+1)²` transitions. Its five-symbol output is exactly
+`header r L T ++ fields (rowQueries L (paddedRows rows))`, where r is the padded
+row count. Each header is unary marks followed by `none`; each query is
+`Unary.encode [[positive L], row]` mapped into `some`, then delimited by `none`.
+Do not repeat source scanning, length/row counting, threshold separation,
+empty-source padding, row-order preservation, or physical query preparation.
+
+The remaining controller must retain those headers while executing
+`RationalDenseRow.computableInPolyTime` on every delimited row query, concatenate
+its response-first binary fields, and serialize r, L, r*(L+1) and the rational
+threshold in the exact original binary record format. Reuse the checked
+coefficient and row traversal machinery. `bits_dense_row` identifies each row
+output with `targets x i :: List.ofFn (design x i)`. Its clock is `200(S+1)³`;
+`prepared_query_bound` bounds every prepared S by 2L+2. Charge header retention,
+row-list loading/collection, count arithmetic, binary serialization, every copy
+and every composition transfer. The source preparation output-size theorem
+is separate from its actual machine clock and from this remaining execution.
 The same prime-independent machine serves both ordinary and affine models.
 `ordinary_correct`, `affine_correct` and `convert_length` already establish
 acceptance and size; a polynomial-size output alone does not establish runtime.
