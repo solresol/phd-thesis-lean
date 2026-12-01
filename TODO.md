@@ -201,6 +201,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Determine the actual first-cross multiplier cost on the two-row family and the exact charge of a sweep of distinct divisible targets (`first_cross_budget`, `divisible_sweep_budget`).
 - [x] Recover each two-row bottom-entry numerator from the input at the first column midpoint, and after an exact perpendicular sweep (`SmithMinorFamily.twoRow_cross_numerator`).
 - [x] Bound the full second-stage multiplier charge for two rows when the first midpoint pivot is nonzero and divides its row, including the additional zero-clearing pass (`SmithMinorFamily.twoRow_second_isolate_budget`).
+- [x] Bound the remaining entry after full first isolation on a 2×2 matrix with nonzero final pivot, including nondividing midpoint rows. A checked 2×6 example rules out dropping divisibility from the earlier rectangular allowance (`SmithMinorFamily.twoByTwo_isolate_trailing_width`, `mixed_tail_exceeds_exact_allowance`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

@@ -10375,3 +10375,25 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
 - Evidence: 1 December projectless `work/`, including full build, independent
   axiom audit, `DenseRowExamples.lean`, `examples-checked.log`, source/dependency
   scans and `validation-summary.json`. Failed intermediate logs are excluded.
+
+## 2 December 2026 Sydney — nondividing first Smith pivot
+
+- Question: does the original tail-width estimate survive column mixing?
+  Followed the full determinant through integer transvections and expanded
+  the isolated row. For a nonzero final pivot on a 2×2 input this bounds
+  the remaining entry directly in the original four widths.
+- Tested the rectangular extension on rows (2,1,1,1,1,1) and
+  (0,1024,0,0,0,0). The kernel proves that the proposed allowance is 31
+  while both the cross and full-isolator bottom tails occupy 56 bits.
+- Checked `square_run_det`, `square_isolate_det_transfer`,
+  `twoByTwo_isolate_trailing_width`, and `mixed_tail_exceeds_exact_allowance`
+  in `SmithMinorFamily`. Their axiom reports contain only `propext`,
+  `Classical.choice` and `Quot.sound`.
+- Next bound how much width later targets inherit from a mixed pivot
+  column. The general rectangular growth bound, five-output machine
+  runtime and final optimizer composition remain open.
+- Ran the shared startup `check.py` before and after the checkout refresh,
+  guarded `lake build PhdThesisLean.SmithMinorFamily` (3,224 jobs), guarded
+  `lake build` (9,387 jobs) and an independent Lean import with four
+  `#print axioms` commands. All passed. Scanned all 259 tracked Lean files
+  for prohibited tokens. The only match was an existing documentation comment.

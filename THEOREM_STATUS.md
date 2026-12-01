@@ -29,6 +29,15 @@ contribution. Under the same row divisibility assumption and N ≥ 2,
 `twoRow_second_isolate_budget` bounds the second isolator's computed multiplier
 charge by 18B + 2N. The global encoded-bit bound for `thm:max-polytime` remains open.
 
+For an arbitrary square input, `SmithMinorFamily.square_isolate_det_transfer`
+proves that the first isolated pivot times the remaining block's determinant
+equals the original signed determinant. The controller may descend through
+several passes. In dimension two, `twoByTwo_isolate_trailing_width` bounds the
+remaining entry by one bit plus the larger sum of widths in the two determinant
+products, provided the final pivot is nonzero. For a 2×6 input with a
+nondividing midpoint pivot, `mixed_tail_exceeds_exact_allowance` gives 56
+trailing bits against the earlier allowance of 31. Paying for growth across
+columns in the general rectangular case remains open.
 
 `thm:max-polytime` remains **Partial**: the optimizer formula still receives an
 integer decomposition and inverse identities as hypotheses. The active plan is

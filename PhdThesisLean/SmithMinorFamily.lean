@@ -456,6 +456,85 @@ theorem twoRow_second_isolate_budget {n : ℕ} (Q : State 2 (n+2))
   have hw : S ≤ _ := twoRow_cross_trailing_width Q hp hd
   omega
 
+/-- Integer row and column additions preserve the signed full determinant
+through every square trace, including an empty trace or empty matrix. -/
+theorem square_run_det (Q : State n n) (ops : List (Op n n)) :
+    (run Q ops).S.det = Q.S.det := by
+  induction ops generalizing Q with
+  | nil => rfl
+  | cons op ops ih =>
+    rw [run, ih]
+    cases op with
+    | row r s h c =>
+      simp [step, rowAdd_eq_transvection_mul, Matrix.det_mul, h]
+    | col r s h c =>
+      simp [step, colAdd_eq_mul_transvection, Matrix.det_mul, h.symm]
+
+/-- The whole first isolation, with any number of nonexact Euclidean passes,
+transfers the original signed determinant to the pivot times the trailing
+determinant. The identity includes singular inputs and a zero final pivot. -/
+theorem square_isolate_det_transfer (Q : State (n+1) (n+1)) :
+    (isolate Q 0).S 0 0 * ((isolate Q 0).S.submatrix Fin.succ Fin.succ).det =
+      Q.S.det := by
+  let T := isolate Q 0
+  have hdet := square_run_det Q (isolateTrace Q 0)
+  rw [isolateTrace_run] at hdet
+  have hz (j : Fin n) : T.S 0 j.succ = 0 :=
+    (isolate_isolated Q 0 (by omega) (by omega)).2 j.succ (by simp)
+  change T.S 0 0 * (T.S.submatrix Fin.succ Fin.succ).det = _
+  rw [← hdet]
+  change _ = T.S.det
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  simp [hz]
+
+/-- For two rows and two columns, the remaining entry after the full first isolation
+fits the larger sum of factor widths in the determinant plus one subtraction bit. -/
+theorem twoByTwo_isolate_trailing_width (Q : State 2 2)
+    (hp : (isolate Q 0).S 0 0 ≠ 0) :
+    ((isolate Q 0).S 1 1).natAbs.size ≤
+      1 + max ((Q.S 0 0).natAbs.size + (Q.S 1 1).natAbs.size)
+        ((Q.S 0 1).natAbs.size + (Q.S 1 0).natAbs.size) := by
+  let w := max ((Q.S 0 0).natAbs.size + (Q.S 1 1).natAbs.size)
+    ((Q.S 0 1).natAbs.size + (Q.S 1 0).natAbs.size)
+  have he := square_isolate_det_transfer (n := 1) Q
+  simp only [Matrix.det_fin_one, Matrix.submatrix_apply, Fin.succ_zero_eq_one] at he
+  rw [Matrix.det_fin_two Q.S] at he
+  have hab := Int.natAbs_sub_le (Q.S 0 0 * Q.S 1 1) (Q.S 0 1 * Q.S 1 0)
+  rw [← he, Int.natAbs_mul] at hab
+  have hmin := Nat.mul_le_mul_right ((isolate Q 0).S 1 1).natAbs
+    (show 1 ≤ ((isolate Q 0).S 0 0).natAbs from Int.natAbs_pos.mpr hp)
+  rw [one_mul] at hmin
+  have h₁ : (Q.S 0 0 * Q.S 1 1).natAbs < 2 ^ w :=
+    (abs_mul_lt_width _ _).trans_le (Nat.pow_le_pow_right (by decide) (le_max_left _ _))
+  have h₂ : (Q.S 0 1 * Q.S 1 0).natAbs < 2 ^ w :=
+    (abs_mul_lt_width _ _).trans_le (Nat.pow_le_pow_right (by decide) (le_max_right _ _))
+  apply Nat.size_le.mpr
+  change _ < 2 ^ (1 + w)
+  rw [Nat.add_comm 1 w, pow_succ]
+  omega
+
+private def mixedExample : Matrix (Fin 2) (Fin 6) ℤ :=
+  !![2, 1, 1, 1, 1, 1; 0, 1024, 0, 0, 0, 0]
+
+/-- Dropping midpoint divisibility can violate the original tail-width
+allowance even at the end of the full isolator. All widths and entries below
+are evaluated by the kernel on the executable controller. -/
+theorem mixed_tail_exceeds_exact_allowance :
+    ∃ Q : State 2 6,
+      (clearActiveColumn Q 0).S 0 0 ≠ 0 ∧
+      ¬ (clearActiveColumn Q 0).S 0 0 ∣ (clearActiveColumn Q 0).S 0 1 ∧
+      (∑ j : Fin 5, ((cross Q 0).S 1 j.succ).natAbs.size) = 56 ∧
+      (∑ j : Fin 5, ((isolate Q 0).S 1 j.succ).natAbs.size) = 56 ∧
+      5 * (1 + (Q.S 0 0).natAbs.size + (Q.S 1 0).natAbs.size) +
+        (∑ j : Fin 5, ((Q.S 0 j.succ).natAbs.size + (Q.S 1 j.succ).natAbs.size)) = 31 := by
+  refine ⟨initial mixedExample, ?_⟩
+  decide +kernel
+
+#print axioms square_run_det
+#print axioms square_isolate_det_transfer
+#print axioms twoByTwo_isolate_trailing_width
+#print axioms mixed_tail_exceeds_exact_allowance
+
 #print axioms twoRow_second_isolate_budget
 #print axioms twoRow_last_isolate_budget
 #print axioms twoRow_cross_trailing_width

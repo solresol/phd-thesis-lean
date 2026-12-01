@@ -2766,3 +2766,41 @@ rectangular bit-charge claim. No newer weekly review was located in the checkout
 The proof uses the project's determinant and sweep lemmas. The pinned
 `MachineCompositionRuntime` API still takes time-bounded executions as inputs.
 [Ji, arXiv:2607.22524v2, source checked 22 November](https://arxiv.org/html/2607.22524v2).
+
+### Determinant transfer across nondividing passes (2 December 2026 Sydney)
+
+The next open theorem still asks for one polynomial P over the naturals such
+that every dense A satisfies
+`budget (decomposeTrace A) ≤ P.eval (encode A).length`. The input carries
+terminated unary dimensions and framed signed binary entries. Each trace
+operation costs one plus the magnitude width of its multiplier. The uniform
+algorithm also has to compute and emit all five encoded matrices.
+
+For a square Q, every computed row or column addition is multiplication by an
+integer transvection of determinant one. This preserves the signed full
+determinant along any trace. Expanding along row zero after the full first
+isolation gives the original determinant as the isolated pivot times the
+trailing determinant. This includes singular and one-row squares (the empty
+trailing determinant is one). For a 2×2 input and a nonzero final pivot,
+the remaining entry has width at most one plus the larger of the two sums of
+factor widths in the original determinant products. All passes of the actual
+isolator are covered, irrespective of midpoint divisibility.
+
+For a rectangle, a particular pair of columns can exchange determinant
+contributions with other columns. The witness with rows (2,1,1,1,1,1) and
+(0,1024,0,0,0,0) has a midpoint pivot of 2. The actual cross leaves bottom
+row (1024,2048,−1024,−1024,−1024,−1024), and full first isolation clears
+its first entry. The kernel checks a tail of 56 bits at both endpoints,
+versus 31 in the exact-row allowance. This rules out extending that formula
+by simply dropping divisibility. It gives no lower bound on the order of a
+general polynomial, or on machine time. Next bound the contribution of a
+previously mixed pivot column to each later target, allowing repeated use
+of one original wide entry.
+
+The latest persisted review findings located here are from 21 November Sydney,
+with a 22 November check of Ji v2, Theorem 2.1 and §7.4. Its nonsingular
+square hypothesis and arithmetic cost do not establish a rectangular binary
+machine bound. No 27 November review result was found in this checkout.
+The present proof uses the existing controller and mathlib determinant
+identities. The pinned machine composition API requires component runtime
+proofs. [Ji v2, checked 22 November](https://arxiv.org/html/2607.22524v2).
