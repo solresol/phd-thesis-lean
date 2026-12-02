@@ -2804,3 +2804,47 @@ machine bound. No 27 November review result was found in this checkout.
 The present proof uses the existing controller and mathlib determinant
 identities. The pinned machine composition API requires component runtime
 proofs. [Ji v2, checked 22 November](https://arxiv.org/html/2607.22524v2).
+
+### Mixed pivot widths at individual target visits (3 December 2026 Sydney)
+
+The open growth theorem asks for a fixed natural-coefficient polynomial P
+with `budget (decomposeTrace A) ≤ P.eval (SmithEncoding.encode A).length`
+for every dense integer matrix A. The two terminated unary dimensions and
+all framed signed binary entries count towards this length. The existing
+exact-midpoint second-stage estimate does not cover the 2×6 counterexample.
+
+Split an actual sweep into a prefix, one visit to a target, and a suffix.
+At the start of a perpendicular sweep write the target column as (b,d).
+Write the pivot column immediately before that visit as (a,c), and let g
+be the signed pivot immediately afterwards. The checked identity for the
+final bottom target z is g z = a d − b c. Earlier visits leave the target
+untouched and later visits leave its output untouched. The pivot can change
+on either side. With w the magnitude bit count, the final width is at most
+1 + max(w(a)+w(d), w(b)+w(c)). If g is zero, both selected entries were
+zero and the target stayed unchanged. This case requires no division.
+
+`mixed_sweep_target_numerator` and `mixed_sweep_target_width` apply to any
+rectangular row sweep in which the given target is visited once. Transpose
+and sum over the actual active list to obtain
+`twoRow_mixed_cross_trailing_width`. Each pivot is evaluated after the
+list prefix ending just before that visit. The empty tail is included.
+These are statements about the existing integer controller. The mixed pivot
+widths in the sum are measured during execution. Next bound their cumulative
+contribution through repeated passes and diagonal stages in original input
+bits. The global polynomial, the five-output uniform machine with binary
+running-time analysis, and final optimizer composition remain open.
+
+Consulted the persisted 21 November Sydney literature review and 22 November
+source check. No later weekly review was located in the checkout. Ji v2,
+Theorem 2.1 and §7.4, treat a nonsingular square algorithm and arithmetic
+costs. The present result follows directly from the project's signed
+two-row reducer identities. Read-only inspection of the pinned
+`MachineCompositionRuntime` confirmed the separate component-time premises.
+[Ji v2, source checked 22 November 2026](https://arxiv.org/html/2607.22524v2).
+
+Verification used the shared runtime's `check.py`, followed by guarded
+`lake build PhdThesisLean.SmithMinorFamily` and `lake build PhdThesisLean`.
+The three declarations above have in-module `#print axioms` checks.
+The final combined module/library build passed all 9,388 jobs. All three
+audits reported only propext, Classical.choice and Quot.sound. The source
+scan found no prohibited tokens in the changed module.

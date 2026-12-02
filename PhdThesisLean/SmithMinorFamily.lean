@@ -302,6 +302,109 @@ private theorem abs_mul_lt_width (a b : ℤ) :
   rw [Int.natAbs_mul, pow_add]
   exact Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self _) (Nat.lt_size_self _)
 
+private theorem sweepRows_append (Q : State m n) (r : Fin m) (j : Fin n)
+    (xs ys : List (Fin m)) :
+    SmithSweep.sweepRows Q r j (xs ++ ys) =
+      SmithSweep.sweepRows (SmithSweep.sweepRows Q r j xs) r j ys := by
+  induction xs generalizing Q with
+  | nil => rfl
+  | cons i xs ih =>
+    simp only [List.cons_append, SmithSweep.sweepRows]
+    split_ifs <;> apply ih
+
+/-- A target visited once is frozen after its reduction. Its final numerator
+uses the pivot at exposure, but both target factors come from before the
+whole sweep. The prefix and suffix may contain nondividing reductions. -/
+theorem mixed_sweep_target_numerator (Q : State m n) (r i : Fin m) (j l : Fin n)
+    (xs ys : List (Fin m)) (hr : r ≠ i) (hx : i ∉ xs) (hy : i ∉ ys) :
+    let P := SmithSweep.sweepRows Q r j xs
+    let R := reduceRows P r i hr j
+    R.S r j * (SmithSweep.sweepRows Q r j (xs ++ i :: ys)).S i l =
+      P.S r j * Q.S i l - Q.S i j * P.S r l := by
+  dsimp only
+  rw [sweepRows_append, SmithSweep.sweepRows, dite_eq_right hr,
+    SmithSweep.sweepRows_outside _ _ _ ys i hr.symm hy]
+  have h := (reduceRows_target_numerators (SmithSweep.sweepRows Q r j xs) r i hr j l r).1
+  simpa only [SmithSweep.sweepRows_outside Q r j xs i hr.symm hx] using h
+
+/-- Each final target width pays for the mixed pivot fields at its own visit.
+In particular, later changes to the pivot add no further charge to that target. -/
+theorem mixed_sweep_target_width (Q : State m n) (r i : Fin m) (j l : Fin n)
+    (xs ys : List (Fin m)) (hr : r ≠ i) (hx : i ∉ xs) (hy : i ∉ ys) :
+    let P := SmithSweep.sweepRows Q r j xs
+    ((SmithSweep.sweepRows Q r j (xs ++ i :: ys)).S i l).natAbs.size ≤
+      1 + max ((P.S r j).natAbs.size + (Q.S i l).natAbs.size)
+        ((Q.S i j).natAbs.size + (P.S r l).natAbs.size) := by
+  let P := SmithSweep.sweepRows Q r j xs
+  let R := reduceRows P r i hr j
+  let z := (SmithSweep.sweepRows Q r j (xs ++ i :: ys)).S i l
+  let w := max ((P.S r j).natAbs.size + (Q.S i l).natAbs.size)
+        ((Q.S i j).natAbs.size + (P.S r l).natAbs.size)
+  change z.natAbs.size ≤ 1 + w
+  have hi := SmithSweep.sweepRows_outside Q r j xs i hr.symm hx
+  by_cases hg : R.S r j = 0
+  · have hc := (reduceRows_correct P r i hr j).2.1
+    change (R.S r j).natAbs = _ at hc
+    rw [hg] at hc
+    have hz : P.S r j = 0 ∧ P.S i j = 0 := Int.gcd_eq_zero_iff.mp hc.symm
+    have he : z = Q.S i l := by
+      dsimp [z]
+      rw [sweepRows_append, SmithSweep.sweepRows, dite_eq_right hr,
+        SmithSweep.sweepRows_outside _ _ _ ys i hr.symm hy]
+      change (reduceRows P r i hr j).S i l = _
+      simp [reduceRows, hz.1, hz.2, step, rowAdd, P, hi]
+    rw [he]
+    exact (Nat.le_add_left _ _).trans ((le_max_left _ _).trans (Nat.le_add_left w 1))
+  · have he := mixed_sweep_target_numerator Q r i j l xs ys hr hx hy
+    change R.S r j * z = P.S r j * Q.S i l - Q.S i j * P.S r l at he
+    have hb := Int.natAbs_sub_le (P.S r j * Q.S i l) (Q.S i j * P.S r l)
+    rw [← he, Int.natAbs_mul] at hb
+    have hm := Nat.le_mul_of_pos_left z.natAbs (Int.natAbs_pos.mpr hg)
+    have h₁ : (P.S r j * Q.S i l).natAbs < 2 ^ w :=
+      (abs_mul_lt_width _ _).trans_le (Nat.pow_le_pow_right (by decide) (le_max_left _ _))
+    have h₂ : (Q.S i j * P.S r l).natAbs < 2 ^ w :=
+      (abs_mul_lt_width _ _).trans_le (Nat.pow_le_pow_right (by decide) (le_max_right _ _))
+    apply Nat.size_le.mpr
+    rw [Nat.add_comm 1 w, pow_succ]
+    omega
+
+/-- For the actual perpendicular sweep, each original midpoint target is
+charged once, paired with the two pivot coordinates at the instant it is
+visited. No divisibility or nonzero condition is imposed on the midpoint. -/
+theorem twoRow_mixed_cross_trailing_width {n : ℕ} (Q : State 2 (n+1)) :
+    let M := SmithSweep.clearActiveColumn Q 0
+    let rows := activeRows (n+1) 0
+    let P := fun i : Fin (n+1) =>
+      SmithSweep.sweepRows (transposeState M) 0 0 (rows.take (rows.idxOf i))
+    (∑ t : Fin n, ((SmithSweep.cross Q 0).S 1 t.succ).natAbs.size) ≤
+      ∑ t : Fin n, (1 + max (((P t.succ).S 0 0).natAbs.size + (M.S 1 t.succ).natAbs.size)
+        ((M.S 0 t.succ).natAbs.size + ((P t.succ).S 0 1).natAbs.size)) := by
+  intro M rows P
+  apply Finset.sum_le_sum
+  intro t _
+  have hi : t.succ ∈ rows := (mem_activeRows _ _).mpr (by simp)
+  obtain ⟨xs, ys, hsplit⟩ := List.mem_iff_append.mp hi
+  have hnd : rows.Nodup := (List.nodup_finRange _).filter _
+  rw [hsplit] at hnd
+  have hx : t.succ ∉ xs := fun hm => (List.disjoint_of_nodup_append hnd) hm (by simp)
+  have hy := (List.nodup_cons.mp (List.nodup_append'.mp hnd).2.1).1
+  have ht : rows.take (rows.idxOf t.succ) = xs := by
+    rw [hsplit, List.idxOf_append_of_notMem hx]
+    simp
+  have h := mixed_sweep_target_width (transposeState M) 0 t.succ 0 1 xs ys
+    (Fin.succ_ne_zero _).symm hx hy
+  dsimp only [P]
+  rw [ht]
+  change ((SmithSweep.clearActiveColumn (transposeState M) 0).S t.succ 1).natAbs.size ≤ _
+  rw [SmithSweep.clearActiveColumn, dite_eq_left (by omega), dite_eq_left (by decide)]
+  change ((SmithSweep.sweepRows (transposeState M) 0 0 rows).S t.succ 1).natAbs.size ≤ _
+  rw [hsplit]
+  exact h
+
+#print axioms twoRow_mixed_cross_trailing_width
+#print axioms mixed_sweep_target_numerator
+#print axioms mixed_sweep_target_width
+
 /-- With a nonzero midpoint pivot dividing its row, the first-column widths
 are paid once per trailing column, and each other entry width only once. -/
 theorem twoRow_cross_trailing_width {n : ℕ} (Q : State 2 (n+1))

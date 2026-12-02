@@ -39,6 +39,14 @@ nondividing midpoint pivot, `mixed_tail_exceeds_exact_allowance` gives 56
 trailing bits against the earlier allowance of 31. Paying for growth across
 columns in the general rectangular case remains open.
 
+For the first cross of any two-row matrix with at least one column,
+`SmithMinorFamily.twoRow_mixed_cross_trailing_width` bounds the bottom-tail
+width by a sum over visits. Each term uses the incoming target column and
+the pivot column immediately before that target is reduced. It covers every
+midpoint, including zero and nondividing pivots. The sum can charge the same
+wide pivot at several visits. Bounding cumulative exposure across passes and
+diagonal stages by a polynomial in the original wire length remains open.
+
 `thm:max-polytime` remains **Partial**: the optimizer formula still receives an
 integer decomposition and inverse identities as hypotheses. The active plan is
 [polynomial-bit-complexity Smith decomposition](docs/smith-complexity-plan.md).
