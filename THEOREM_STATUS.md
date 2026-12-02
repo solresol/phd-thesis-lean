@@ -3884,3 +3884,76 @@ SAT-artifact compatibility check is claimed. Successful evidence is in the
 2 December projectless `work/`: `source-build-final.log`, `full-build.log`,
 `DenseSourceAudit.lean`, `final-axiom-audit.log`, `DenseSourceExamples.lean`,
 `examples-success.log`, source/dependency audits and `validation-summary.json`.
+
+### 3 December 2026: executed all-row dense data conversion
+
+`RationalDenseRows` executes every prepared sparse row through the existing
+`RationalDenseRow` machine, preserving three unary source headers and all
+unread queries. `body_run` proves simulation of every embedded transition;
+`iteration_cycle` includes physical query loading and binary output collection.
+`headers_run` proves the complete traversal, including header retention,
+final output reversal, reset control and empty private stacks. Its generic
+clock for q rows of word length at most S is
+`(q+1)*(200(S+1)^3+2S+14(S+1)^2+4)+2(r+d+T+3)`.
+The header values need not agree with the row list for this generic theorem.
+
+`RationalDenseData.outputsInTime` and `computableInPolyTime` compose that
+traversal with the original-source preparation machine. They read the actual
+`PadicRegressionLanguage.unaryEncoding` word and run in at most
+`6000(L+1)^4` TM2 transitions in its original length L. This charges source
+scanning, physical composition transfer, all row calls, their input loading,
+output collection, retained headers and the final reversal. The bound is a
+machine execution theorem, with no arithmetic-cost premise.
+
+The output is `unaryHeader r ++ unaryHeader L ++ unaryHeader T ++ binaryData`.
+Each unary header is n true bits followed by false. `output_eq` identifies
+binaryData literally with
+`(inputEntries (design x) (targets x)).flatMap encodeRat`, the original dense
+conversion's response-first canonical rational fields. Original row order,
+repeated rows, zero rows, absent coefficients and cancelling signed literals
+are preserved. Only an empty source row list receives one zero row, as in the
+previous acceptance proof. The machine is independent of the fixed prime and
+serves the ordinary and affine bridges.
+
+This closes all-row execution and its composition from the original input.
+The remaining bridge obligation is to assemble the final binary record:
+serialize r and L, compute/serialize r*(L+1), retain the data stream and append
+the canonical rational threshold T/1, charging all transfers and serialization.
+Then prove the complete `RationalDenseReduction.convert` machine theorem and
+compose both hardness reductions with the already checked NP memberships.
+Both NP memberships remain complete; dense NP-hardness and NP-completeness
+remain pending. Counting circuits, conditional transfers, sampling and the
+three applications remain open. No external SAT-counter hypothesis is used.
+
+Thesis comparison: this is the encoding-machine component of the hardness
+composition in `prop:regression-np-complete`; the full proposition remains
+Partial. The clean thesis checkout remains at
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`. Agenda and addendum hashes remain
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768` and
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+No mathematical discrepancy or thesis correction was needed.
+
+Started clean at `3936380`, fetched and fast-forwarded `d8b5f30`, preserving
+upstream Smith work. The predecessor and upstream exact-commit Lean CI runs
+46737647292 and 46948410256 passed. Reused the local 13 November literature
+checkpoint; it is twenty days old. No fresh literature search or external
+artifact compatibility audit is claimed. Dependencies, adapters, toolchain,
+sibling repositories and automation schedules are unchanged.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,392 jobs). An independent type/axiom audit of
+all 45 public explicit declarations plus six prior endpoints yields 48 reports
+using only `propext`, `Classical.choice`, `Quot.sound` and three axiom-free
+reports; private simulation proofs are checked transitively. Full-build reports
+are 1,709 standard-only and 42 axiom-free. There are 551 inherited warnings and
+none in the new modules. All 262 project/adapter Lean files pass the prohibited
+token scan; all ten dependency pins and tracked sources are clean.
+
+Seven kernel examples, two universal endpoint examples and 7,577 semantic
+output-word comparisons against independent length, padding, signed-occurrence
+and framing oracles pass. Boundaries include threshold 1,024, label 1,000,
+1,000 repeated literals, cancellation and 1,000 empty rows. These concrete tests
+check serialization, not simulation of the composed machine. Its universal run
+proof supplies the actual execution evidence. Successful build, audit, examples,
+source scan and dependency evidence are in the 3 December projectless `work/`;
+failed intermediate diagnostics are excluded.

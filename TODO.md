@@ -492,13 +492,19 @@ source hash and separate semantic, size and machine milestones.
   The complete clock is `200(S+1)³` in that row/dimension word's length S,
   including copying, embedded calls, transfer, collection, reversal and cleanup.
   `bits_dense_row` proves literal equality with the prior dense conversion.
-  Traversing all prepared rows with the retained record headers remains open.
+  The all-row traversal with retained headers is completed below.
 - [x] Execute preparation from the original unary-index instance
   (`RationalDenseSource.computableInPolyTime`). Count the complete source
   length L, separate its final threshold, preserve/pad the rows, count them,
   and emit every exact row/dimension query with unary r, L, T headers.
   The actual seven-stack machine takes at most `10(L+1)²` transitions, emits
   at most `5(L+1)²` symbols, and resets/clears every private stack.
+- [x] Execute all dense row conversions while retaining source headers
+  (`RationalDenseRows.headers_run`) and compose from the original sparse input
+  (`RationalDenseData.computableInPolyTime`). The complete clock is
+  `6000(L+1)^4`, including source preparation, all calls and physical transfers.
+  `output_eq` identifies all emitted data with the prior dense conversion.
+  Only the retained headers still need final binary record assembly.
 - [ ] Execute that conversion on a finite machine with a polynomial runtime,
   then compose both hardness reductions and the existing NP memberships.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
@@ -520,16 +526,22 @@ row count. Each header is unary marks followed by `none`; each query is
 Do not repeat source scanning, length/row counting, threshold separation,
 empty-source padding, row-order preservation, or physical query preparation.
 
-The remaining controller must retain those headers while executing
-`RationalDenseRow.computableInPolyTime` on every delimited row query, concatenate
-its response-first binary fields, and serialize r, L, r*(L+1) and the rational
-threshold in the exact original binary record format. Reuse the checked
-coefficient and row traversal machinery. `bits_dense_row` identifies each row
-output with `targets x i :: List.ofFn (design x i)`. Its clock is `200(S+1)³`;
-`prepared_query_bound` bounds every prepared S by 2L+2. Charge header retention,
-row-list loading/collection, count arithmetic, binary serialization, every copy
-and every composition transfer. The source preparation output-size theorem
-is separate from its actual machine clock and from this remaining execution.
+The all-row traversal is now executed by `RationalDenseRows.headers_run`, and
+`RationalDenseData.computableInPolyTime` composes it with original-source
+preparation in at most `6000(L+1)^4` transitions. Its output is
+`unaryHeader r ++ unaryHeader L ++ unaryHeader T ++ binaryData`, where a
+Boolean unary header consists of n true bits followed by false. `output_eq`
+identifies binaryData exactly with the original dense target's response-first
+canonical rational fields. Do not repeat source preparation, header retention,
+row traversal, row loading, collection, final reversal or this composition.
+
+The remaining controller must consume these three Boolean unary headers,
+compute/serialize r*(L+1), serialize both dimensions in the original framed
+binary format, retain the binary data, and append the nonnegative rational threshold
+T/1. Reuse the checked natural framing/arithmetic components and charge every
+copy, serialization, output collection and composition transfer. Then connect
+the exact word to `RationalRegressionNP.encoding (convert x)` and compose both
+hardness reductions with the existing NP memberships.
 The same prime-independent machine serves both ordinary and affine models.
 `ordinary_correct`, `affine_correct` and `convert_length` already establish
 acceptance and size; a polynomial-size output alone does not establish runtime.

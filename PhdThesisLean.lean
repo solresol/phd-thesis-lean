@@ -214,3 +214,5 @@ import PhdThesisLean.RationalDenseQueries
 import PhdThesisLean.RationalDenseTraversal
 import PhdThesisLean.RationalDenseRow
 import PhdThesisLean.RationalDenseSource
+import PhdThesisLean.RationalDenseRows
+import PhdThesisLean.RationalDenseData

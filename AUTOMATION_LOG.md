@@ -10431,3 +10431,48 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
 - Evidence: 2 December projectless `work/`, including `source-build-final.log`,
   `full-build.log`, `final-axiom-audit.log`, `examples-success.log`, both audit
   sources, source/dependency scans and `validation-summary.json`.
+
+## 2026-12-03 — P-adic regression: original source to binary dense data
+
+- Started clean at 3936380; fetched and fast-forwarded d8b5f30, retaining the
+  upstream Smith changes. Read AGENTS, status, TODO, current source and changes,
+  automation memory, and the unchanged thesis agenda/addendum. The local latest
+  literature checkpoint is 13 November (twenty days old); no fresh search or
+  external artifact audit is claimed. Predecessor and upstream push CI passed.
+- Added default-imported `RationalDenseRows` and `RationalDenseData`.
+  `body_run`, `iteration_cycle`, `run_bounded` and `headers_run` establish actual
+  embedded row execution, input loading, collection, reversal and header
+  retention. `RationalDenseData.outputsInTime`/`computableInPolyTime` compose
+  original source preparation and all-row conversion in `6000(L+1)^4` actual
+  TM2 transitions, including physical transfers, reset and private cleanup.
+- `output_eq` proves literal equality of the data suffix with all canonical
+  rational fields of the existing dense conversion, in response-first row order.
+  Repeated rows, empty rows, missing coordinates, signed cancellation and the
+  prior empty-source padding are retained. The three headers remain Boolean
+  unary fields; final binary record assembly is still open.
+- Next: consume those headers, compute/serialize r*(L+1), serialize r and L,
+  preserve the data stream and append T/1 in the original binary codec, with
+  actual machine time. Then compose both dense hardness results with the
+  completed NP memberships. The full thesis proposition remains Partial.
+  No SAT-counter hypothesis, new axiom, arithmetic-cost premise, thesis change,
+  sibling edit, dependency/toolchain change or schedule change was introduced.
+- Seven kernel examples and two universal runtime/correspondence checks pass.
+  7,577 semantic output-word comparisons against independent source-length,
+  padding, signed-occurrence and framing oracles pass, including thresholds
+  1,024, labels 1,000, 1,000 repeated terms, cancellations and 1,000 empty rows.
+  These tests do not simulate the composed machine; its universal execution
+  theorem is the runtime evidence. Failed intermediate logs are not validation.
+- Independent audit checks 45 public explicit new declarations and six earlier
+  source/row/correctness/NP endpoints: 48 standard-only and three axiom-free
+  reports. Private simulation proofs are covered transitively. The 262 project
+  and adapter sources contain no prohibited proof tokens; all ten pinned
+  dependencies match the manifest and have clean tracked sources.
+- Evidence: 3 December projectless `work/` contains `full-build.log`,
+  `DenseDataAudit.lean`, `final-axiom-audit.log`, `DenseDataExamples.lean`,
+  `examples.log`, source/dependency audit scripts and logs, and validation JSON.
+  User-facing report: `outputs/proof-progress-2026-12-03.md`.
+- Final full build passes with 9,392 jobs, 1,709 standard-only/42 axiom-free
+  reports and 551 inherited warnings (none in the two new modules). Statement
+  comparison matches the thesis hardness-composition ingredient, not the full
+  proposition. A final cleanup removed an unused simp argument; the full build
+  and axiom audit were repeated on that source before commit.
