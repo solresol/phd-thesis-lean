@@ -10476,3 +10476,27 @@ prohibited-token scan and `git diff --check`. Consulted the recorded
   comparison matches the thesis hardness-composition ingredient, not the full
   proposition. A final cleanup removed an unused simp argument; the full build
   and axiom audit were repeated on that source before commit.
+
+
+## 4 December 2026 — rational binary NP-completeness
+
+Closed the final encoding-machine bridge and both NP-completeness proofs.
+`RationalDenseAssembly.outputsInTime` executes all outer record arithmetic,
+framing and output in `300(r+d+T+2)^4+4z` transitions.
+`RationalRegressionComplete.computableInPolyTime` gives `50000(L+1)^4`
+transitions from original unary source to the exact binary rational record.
+`RationalPositiveComplete` supplies ordinary/affine NP-completeness at the
+thesis's exact r,d ≥ 1 boundary, preserving input words and existing verifiers.
+`prop:regression-np-complete` is now Complete; later conditional counting,
+sampling and compiler applications remain open. No external SAT hypothesis.
+
+Full build 9,395 jobs; independent 67-declaration standard-only axiom audit;
+265-source prohibited-token scan and ten dependency checks pass. Seven kernel
+examples, three universal endpoints, 7,577 independent binary-record checks
+and 195 complete assembler executions pass. Full build has 551 inherited
+warnings and none new. Thesis clean and unchanged at 3ed947f5, source hashes
+unchanged; no mathematical correction. Current status entry records exact
+correspondence and evidence. Reused stale 13 November literature checkpoint;
+no fresh external compatibility audit. Preserved upstream f846849 Smith work,
+all sibling repositories and schedules. Next: linear unique-extension balanced
+population-count/3-CNF construction, not more rational bridge work.

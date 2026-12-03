@@ -216,3 +216,7 @@ import PhdThesisLean.RationalDenseRow
 import PhdThesisLean.RationalDenseSource
 import PhdThesisLean.RationalDenseRows
 import PhdThesisLean.RationalDenseData
+
+import PhdThesisLean.RationalDenseAssembly
+import PhdThesisLean.RationalRegressionComplete
+import PhdThesisLean.RationalPositiveComplete

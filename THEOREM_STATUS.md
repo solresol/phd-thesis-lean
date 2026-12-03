@@ -1594,8 +1594,10 @@ entropy formulas can be derived later if useful.
 Specification: `../phd-thesis/complexity-regimes/eth-addendum.tex`, at thesis
 commit `3ed947f5c3f82710ab2e253d235e604e3a9e97de`, SHA-256
 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
-Audited on 26 November 2026 (Sydney). These additions are separate from the
-earlier headline catalogue. `prop:regression-np-complete` is **Partial**.
+Audited on 4 December 2026 (Sydney). These additions are separate from the
+earlier headline catalogue. `prop:regression-np-complete` is **Complete**.
+Semantic attainment, certificate size, verifier runtime, and NP-completeness
+are separately checked milestones; the conditional counting consequences remain open.
 
 | Obligation | Status | Checked declaration or remaining work |
 |---|---|---|
@@ -1628,7 +1630,7 @@ earlier headline catalogue. `prop:regression-np-complete` is **Partial**.
 | Polynomial-time verifier on binary rational data | Complete (whole machine) | `RationalRecordSource.exists_source` supplies a compatible typed source for every successful raw parse. `RationalRecordAssembly.Machine.outputsInTime` reorders retained fields in at most `2L+5` actual TM2 steps, including rejection output and cleanup. `RationalBinaryVerifier.computableInPolyTime` composes the complete original binary parser, assembly and internal arithmetic. `check_invalid` rejects malformed records; `check_stored_values` covers unreduced fractions; `check_correct` and `originalOutputsInTime` match the thesis in `P(totalBits)`. `shortOriginalOutputsInTime` gives `P(12L³+10L+1)` in original instance bits for short witnesses; `threshold_iff_short_verifier` joins the semantic and size results. No external runtime hypothesis. |
 | Ordinary binary rational NP membership | Complete | `RationalRegressionNP.inNP` instantiates the pinned library NP class with arbitrary Boolean certificates, soundness for every word, the bound `12L³+9L+1`, and the complete polynomial-time machine. Pair tags are physically removed in `2S+2` transitions; composition transfers are charged. `accepts_original_iff` matches the rational threshold problem for every positive-row instance, including zero columns. |
 | Affine binary rational NP membership | Complete | `RationalAffineNP.inNP` uses original instance bits and arbitrary Boolean certificates, with bound `28(L+1)³+9(L+1)+1`. `RationalAffineData` physically inserts the unit column and increments the retained count in at most `10M+4` stage transitions. The complete parser, certificate validation, arithmetic and transfers have a polynomial clock in original combined bits; `accepts_original_iff` gives the affine objective exactly. |
-| Ordinary and affine binary rational NP-completeness | Pending | Connect the existing integral-row/natural-bound hardness languages to the two binary rational languages by checked polynomial-time encoding reductions. Both NP memberships are complete; existing NP-hardness does not by itself supply these encoding bridges. |
+| Ordinary and affine binary rational NP-completeness | Complete | `RationalRegressionComplete.computableInPolyTime` executes the exact sparse-to-dense binary encoding bridge in `50000(L+1)^4` TM2 transitions, including record assembly and transfers. `ordinary_NPComplete` and `affine_NPComplete` compose existing hardness with the independently checked memberships. `RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete` enforce exactly the thesis dimension boundary r,d ≥ 1, with the same literal bits and verifier machines; `ordinary_accepts` and `affine_accepts` identify the original matrix objectives. |
 | `prop:sparse-compiled-subexp` | Pending | Counting-preserving 3-CNF with unique gate extensions and a linear balanced population-count circuit; conditional exact optimisation, optimum counting and recovery with time/space bounds. |
 | `cor:compiled-subexp-approx` and applications | Pending | Uniform sampling with multiplicities, error/failure bounds and bounded sampling runtime; signed clauses, list-colouring and positive Max-Cut instantiations, with floor counts distinguished from nonzero-conflict optima. |
 Correspondence: `RationalWitnesses.loss_eq_thesis` identifies the Lean objective
@@ -3965,3 +3967,84 @@ check serialization, not simulation of the composed machine. Its universal run
 proof supplies the actual execution evidence. Successful build, audit, examples,
 source scan and dependency evidence are in the 3 December projectless `work/`;
 failed intermediate diagnostics are excluded.
+
+
+### 4 December 2026: binary rational NP-completeness completed
+
+`RationalDenseAssembly` consumes the three unary Boolean headers produced by
+`RationalDenseData`. It physically copies and restores counters, computes
+r*(d+1), emits framed binary r,d and entry count, retains every data bit, and
+appends the canonical rational threshold T/1. `multiply_exits` proves the
+executed unary multiplication and `assembler_exits` accounts for all phases,
+including output restoration and empty private stacks. `outputsInTime` bounds
+this complete assembler by `300(r+d+T+2)^4+4z` transitions for z data bits.
+The input and output use the same Boolean stack; all intermediate stacks are
+finite-alphabet work storage. There is no unit-cost arithmetic premise.
+
+`RationalRegressionComplete.record_eq` proves literal equality with
+`RationalRegressionNP.encoding.encode (RationalDenseReduction.convert x)`.
+`outputsInTime` and `computableInPolyTime` compose the original-source machine
+with assembly and charge the physical transfer, obtaining `50000(L+1)^4`
+TM2 transitions in the original unary-index input length L. This clock includes
+original scanning, padding, every row computation, query loading, collection,
+header arithmetic, rational framing and output reversal. The prime-independent
+bridge preserves all rows of a nonempty source, including affine pinning zeros;
+the established separate empty-source acceptance proof still applies.
+
+`ordinary_NPHard` and `affine_NPHard` compose the existing fixed-prime hardness
+reductions. `ordinary_NPComplete` and `affine_NPComplete` then combine these with
+the previously checked NP memberships. Those broader languages allow zero
+columns. To establish the thesis's restriction directly, `RationalPositiveComplete`
+restricts the instance subtype to records with r,d ≥ 1 while retaining exactly
+the same bits. `restrictedVerifier` reuses the existing machines and certificate
+bounds without changing any input word or introducing decoder costs.
+`convertPositive` proves that the hardness bridge always lands in this subtype.
+Its two NP-completeness endpoints therefore cover the exact thesis dimensions;
+`ordinary_accepts` and `affine_accepts` give the literal matrix statements.
+
+Together with the earlier semantic attainment and polynomial witness-size
+proofs, this completes `complexity-regimes/eth-addendum.tex`,
+`prop:regression-np-complete`, for every fixed prime. The original positive-row
+condition, arbitrary rational thresholds, deficient designs and repeated or
+inconsistent observations are preserved. No external SAT counter or new axiom
+is used. This does not establish any ETH refutation or the subsequent conditional
+counting/optimisation/sampling results. Next is the counting-preserving 3-CNF
+encoding with unique extensions and a proved linear balanced population-count
+circuit bound; then explicit-hypothesis algorithm transfers and applications.
+
+Thesis comparison: the checkout remains clean at
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+No mathematical discrepancy or thesis correction was needed. Earlier dated
+entries retain their historical Partial/Pending assessments; the current table
+and this entry supersede those assessments for rational NP-completeness.
+
+Validation: full `lake build PhdThesisLean DiscreteMetricRegression` passes
+(9,395 jobs). An independent type/axiom audit covers all 61 new explicit
+declarations and six prior witness/membership/hardness endpoints: all 67 use
+only `propext`, `Classical.choice` and `Quot.sound`. Full-build reports are
+1,724 standard-only and 42 axiom-free; 551 inherited warnings, none in the new
+modules. All 265 project/adapter Lean sources pass the prohibited-token scan;
+all ten dependency pins and tracked sources remain unchanged and clean.
+
+Seven kernel examples and three universal runtime/NP-completeness examples
+pass. Independent source-length, occurrence-count, padding and binary-framing
+oracles check 7,577 complete target records, including large labels, thresholds,
+repetition, cancellation and zero rows. Another 195 complete assembler machine
+executions check the independent output, transition bound and every private
+stack; cases include zero dimensions, d=32 and T=128. The test driver has a
+kernel-proved configuration snapshot identity. The larger composed reduction
+is justified by its universal execution proof, not by simulation of all its
+embedded machines. Failed intermediate diagnostics are excluded.
+
+Started clean at `a1fa22e`, fetched and fast-forwarded `f846849`, preserving
+upstream Smith work. Both exact predecessor/upstream CI runs passed. Reused
+the 13 November local literature checkpoint (21 days old); no new literature
+search or external SAT artifact compatibility audit is claimed. Sibling
+repositories, dependencies, adapters, toolchain and schedules are unchanged.
+Evidence is in the 4 December projectless `work/`: `full-build.log`,
+`CompleteAudit.lean`, `final-axiom-audit.log`, `CompleteExamples.lean`,
+`examples.log`, `AssemblyExecutions.lean`, `assembly-executions.log`, source
+and dependency audits, and `validation-summary.json`.

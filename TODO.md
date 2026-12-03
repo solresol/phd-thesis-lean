@@ -505,54 +505,36 @@ source hash and separate semantic, size and machine milestones.
   (`RationalDenseData.computableInPolyTime`). The complete clock is
   `6000(L+1)^4`, including source preparation, all calls and physical transfers.
   `output_eq` identifies all emitted data with the prior dense conversion.
-  Only the retained headers still need final binary record assembly.
-- [ ] Execute that conversion on a finite machine with a polynomial runtime,
-  then compose both hardness reductions and the existing NP memberships.
+  The final binary record assembly is completed below.
+- [x] Complete the executed binary record and hardness bridge
+  (`RationalDenseAssembly`, `RationalRegressionComplete`): `50000(L+1)^4`
+  TM2 transitions from the original source to the exact target bits.
+  Both ordinary and affine NP-completeness are proved;
+  `RationalPositiveComplete` proves the exact thesis r,d ≥ 1 restriction.
 - [ ] Prove unique-extension threshold 3-CNF with a linear balanced
   population-count circuit; transfer an explicit fixed-width counting
   hypothesis to optimisation/counting/recovery, with time and space bounds.
 - [ ] Prove the uniform-sampling approximation theorem and all three compiler
   applications, retaining multiplicities and the distinct counting notions.
 
-Next obligation: construct
-`TM2ComputableInPolyTime PadicRegressionLanguage.unaryEncoding
-RationalRegressionNP.encoding RationalDenseReduction.convert`.
-Its source is an already hard typed unary-index language, so the machine needs
-correctness on valid source encodings. Reuse the newly checked
-`RationalDenseSource.computableInPolyTime` to prepare that original source in
-`10(L+1)²` transitions. Its five-symbol output is exactly
-`header r L T ++ fields (rowQueries L (paddedRows rows))`, where r is the padded
-row count. Each header is unary marks followed by `none`; each query is
-`Unary.encode [[positive L], row]` mapped into `some`, then delimited by `none`.
-Do not repeat source scanning, length/row counting, threshold separation,
-empty-source padding, row-order preservation, or physical query preparation.
+Next obligation: counting-preserving 3-CNF for finite-domain threshold
+objectives with unique gate extensions and O(n+m) variables and clauses.
+Start with the balanced population-count circuit and a proved linear gate
+bound; a merely polynomial circuit does not preserve the required exponent.
+Then transfer the explicit fixed-width SAT-counting hypothesis to exact
+optimisation, optimal-assignment counting and witness recovery, accounting
+for time and space. Keep floor-counting bijections distinct from counting
+nonzero-conflict optima in the three applications.
 
-The all-row traversal is now executed by `RationalDenseRows.headers_run`, and
-`RationalDenseData.computableInPolyTime` composes it with original-source
-preparation in at most `6000(L+1)^4` transitions. Its output is
-`unaryHeader r ++ unaryHeader L ++ unaryHeader T ++ binaryData`, where a
-Boolean unary header consists of n true bits followed by false. `output_eq`
-identifies binaryData exactly with the original dense target's response-first
-canonical rational fields. Do not repeat source preparation, header retention,
-row traversal, row loading, collection, final reversal or this composition.
-
-The remaining controller must consume these three Boolean unary headers,
-compute/serialize r*(L+1), serialize both dimensions in the original framed
-binary format, retain the binary data, and append the nonnegative rational threshold
-T/1. Reuse the checked natural framing/arithmetic components and charge every
-copy, serialization, output collection and composition transfer. Then connect
-the exact word to `RationalRegressionNP.encoding (convert x)` and compose both
-hardness reductions with the existing NP memberships.
-The same prime-independent machine serves both ordinary and affine models.
-`ordinary_correct`, `affine_correct` and `convert_length` already establish
-acceptance and size; a polynomial-size output alone does not establish runtime.
-Preserve every row of nonempty sources, including zero rows. For an empty source,
-the chosen one-zero-row output preserves acceptance (natural threshold), but
-not the loss at each nonzero affine intercept. Both NP memberships are complete;
-do not repeat their parsers, verifier, insertion or certificate arguments.
-Later linear counting circuits, conditional transfers, sampling and applications
-remain open. The external SAT counter remains an explicit hypothesis for those
-later conditional results; none is used here.
+The rational-witness/NP-completeness milestone is complete; do not repeat
+semantic contact refinement, determinant bounds, certificate encoding, verifier
+machines, source preparation, row traversal, outer binary assembly or hardness
+composition. The exact positive-dimension endpoints are
+`RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete`.
+No SAT-counter hypothesis was needed for this milestone. For the later
+conditional results, retain it explicitly until the actual theorem, encoding,
+machine model, toolchain and axioms have been checked for compatibility.
+Assuming it does not verify an ETH refutation.
 
 ## Precision-indexed p-adic prediction growth
 
