@@ -510,6 +510,103 @@ private theorem cross_idle_of_isolated (T : State m n) (k : ℕ) (hr : k<m) (hc 
     sweep_idle, transposeState_twice]
   exact fun i hi' => hi.2 i ((mem_activeRows i k).mp hi')
 
+private theorem isolate_eq_cross_of_midpoint_exact {n : ℕ} (Q : State 2 (n+2))
+    (hp : (clearActiveColumn Q 0).S 0 0 ≠ 0)
+    (hd : ∀ j, (clearActiveColumn Q 0).S 0 0 ∣ (clearActiveColumn Q 0).S 0 j) :
+    isolate Q 0 = cross Q 0 := by
+  let T := cross Q 0
+  have hz : T.S 1 0 = 0 := by
+    have e := twoRow_cross_numerator Q 0 hd
+    rw [sub_self, mul_eq_zero] at e
+    exact e.resolve_left hp
+  have hi : Isolated T 0 (by decide) (by omega) := by
+    constructor
+    · intro i h
+      have : i = 1 := Fin.ext (by change i.val = 1; omega)
+      simpa [this] using hz
+    · exact clearActiveRow_clears _ 0 (by decide) (by omega)
+  show isolate Q 0 = T
+  simp only [isolate, dite_eq_left (by decide : 0 < 2), dite_eq_left (by omega : 0 < n+2)]
+  split
+  · rfl
+  · change isolateNonzero T 0 _ _ _ = T
+    have hf := cross_idle_of_isolated T 0 (by decide) (by omega) hi
+    have hi' : Isolated (cross T 0) 0 (by decide) (by omega) := by rw [hf]; exact hi
+    rw [isolateNonzero, dite_eq_left hi', hf]
+
+/-- When the first midpoint pivot and the next signed minor are one, the
+first sweep of the second isolation pays exactly the binary widths of its
+original two-column minors, plus one per visited column. -/
+theorem twoRow_unit_second_cross_budget {n : ℕ} (Q : State 2 (n+2))
+    (hp : (clearActiveColumn Q 0).S 0 0 = 1)
+    (hminor : Q.S 0 0 * Q.S 1 1 - Q.S 0 1 * Q.S 1 0 = 1) :
+    budget (crossTrace (isolate Q 0) 1) =
+      ((activeRows (n+2) 1).map fun j =>
+        (Q.S 0 0 * Q.S 1 j - Q.S 0 j * Q.S 1 0).natAbs.size + 1).sum := by
+  have hd (j) : (clearActiveColumn Q 0).S 0 0 ∣ (clearActiveColumn Q 0).S 0 j := by simp [hp]
+  rw [isolate_eq_cross_of_midpoint_exact Q (by simp [hp]) hd]
+  let T := cross Q 0
+  have entry (j : Fin (n+2)) : T.S 1 j = Q.S 0 0 * Q.S 1 j - Q.S 0 j * Q.S 1 0 := by
+    simpa [T, hp] using twoRow_cross_numerator Q j hd
+  have pivot : T.S 1 1 = 1 := (entry 1).trans hminor
+  change budget (crossTrace T 1) = _
+  rw [crossTrace, budget_append, transpose_budget, lastColumn_idle]
+  have idle : columnTrace T 1 = [] := by rfl
+  rw [idle, show budget ([] : List (Op 2 (n+2))) = 0 from rfl, Nat.zero_add]
+  simp only [columnTrace, dite_eq_left (by omega : 1 < n+2), dite_eq_left (by decide : 1 < 2)]
+  change budget (sweepRowsTrace (transposeState T) 1 1 (activeRows (n+2) 1)) = _
+  rw [divisible_sweep_budget]
+  · simp [transposeState, pivot, entry]
+  · exact (List.nodup_finRange _).filter _
+  · simp [mem_activeRows]
+  · intro j _
+    change T.S 1 1 ∣ T.S 1 j
+    simp [pivot]
+
+/-- The columns are (1, 2^b), (0, 1), followed by n copies of (1, 0). -/
+def secondPivotFamily (b n : ℕ) : Matrix (Fin 2) (Fin (n+2)) ℤ :=
+  fun i j => if i = 0 then (if j = 1 then 0 else 1)
+    else if j = 0 then (2 : ℤ)^b else if j = 1 then 1 else 0
+
+theorem secondPivotFamily_budget (b n : ℕ) :
+    budget (crossTrace (isolate (initial (secondPivotFamily b n)) 0) 1) = n * (b+2) := by
+  have tail_ne (j : Fin n) : j.succ.succ ≠ (1 : Fin (n+2)) := by
+    intro h
+    have e := congrArg Fin.val h
+    change j.val + 1 + 1 = 1 at e
+    omega
+  let Q := initial (secondPivotFamily b n)
+  have hp : (clearActiveColumn Q 0).S 0 0 = 1 := by
+    change (reduceRows Q 0 1 (by decide) 0).S 0 0 = _
+    simp [reduceRows, Q, initial, secondPivotFamily, step, rowAdd]
+  have active : activeRows (n+2) 1 = (List.finRange n).map (fun j => j.succ.succ) := by
+    simp [activeRows, List.finRange_succ, List.filter_map, List.map_map, Function.comp_def]
+  rw [twoRow_unit_second_cross_budget Q hp (by simp [Q, initial, secondPivotFamily]), active]
+  simp [Q, initial, secondPivotFamily, List.map_map, Function.comp_def, Int.natAbs_pow,
+    Nat.size_pow, List.map_const', tail_ne]
+
+theorem secondPivotFamily_input_length (b n : ℕ) :
+    (encode (pack (secondPivotFamily b n)).val).length = 7*n + 2*b + 20 := by
+  have tail_ne (j : Fin n) : j.succ.succ ≠ (1 : Fin (n+2)) := by
+    intro h
+    have e := congrArg Fin.val h
+    change j.val + 1 + 1 = 1 at e
+    omega
+  let cost (z : ℤ) := 2 * z.natAbs.size + 2
+  rw [encode_length]
+  simp only [pack, List.map_ofFn, Function.comp_def,
+    LeanNPHardness.BinaryNatLists.encodeNat_length_eq_size, List.sum_ofFn]
+  change 2 + (n+2) + 2 + (∑ k, cost (secondPivotFamily b n (finProdFinEquiv.symm k).1
+    (finProdFinEquiv.symm k).2)) = _
+  rw [← Equiv.sum_comp finProdFinEquiv, Fintype.sum_prod_type]
+  simp only [Equiv.symm_apply_apply, Fin.sum_univ_two]
+  simp [Fin.sum_univ_succ, secondPivotFamily, cost, Int.natAbs_pow, Nat.size_pow, tail_ne]
+  omega
+
+#print axioms secondPivotFamily_input_length
+#print axioms secondPivotFamily_budget
+#print axioms twoRow_unit_second_cross_budget
+
 /-- Original-input magnitude widths bound the entire second isolator trace,
 including its possible final sweep over zeros. -/
 theorem twoRow_second_isolate_budget {n : ℕ} (Q : State 2 (n+2))
@@ -524,20 +621,7 @@ theorem twoRow_second_isolate_budget {n : ℕ} (Q : State 2 (n+2))
     have e := twoRow_cross_numerator Q 0 hd
     rw [sub_self, mul_eq_zero] at e
     exact e.resolve_left hp
-  have hi : Isolated T 0 (by decide) (by omega) := by
-    constructor
-    · intro i h
-      have : i = 1 := Fin.ext (by change i.val = 1; omega)
-      simpa [this] using hz
-    · exact clearActiveRow_clears _ 0 (by decide) (by omega)
-  have he : isolate Q 0 = T := by
-    simp only [isolate, dite_eq_left (by decide : 0 < 2), dite_eq_left (by omega : 0 < n+2)]
-    split
-    · rfl
-    · change isolateNonzero T 0 _ _ _ = T
-      have hf := cross_idle_of_isolated T 0 (by decide) (by omega) hi
-      have hi' : Isolated (cross T 0) 0 (by decide) (by omega) := by rw [hf]; exact hi
-      rw [isolateNonzero, dite_eq_left hi', hf]
+  have he : isolate Q 0 = T := isolate_eq_cross_of_midpoint_exact Q hp hd
   rw [he]
   let w (j : Fin (n+2)) := (T.S 1 j).natAbs.size
   let S := ∑ j : Fin (n+1), w j.succ

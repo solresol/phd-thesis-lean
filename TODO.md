@@ -203,6 +203,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the full second-stage multiplier charge for two rows when the first midpoint pivot is nonzero and divides its row, including the additional zero-clearing pass (`SmithMinorFamily.twoRow_second_isolate_budget`).
 - [x] Bound the remaining entry after full first isolation on a 2×2 matrix with nonzero final pivot, including nondividing midpoint rows. A checked 2×6 example rules out dropping divisibility from the earlier rectangular allowance (`SmithMinorFamily.twoByTwo_isolate_trailing_width`, `mixed_tail_exceeds_exact_allowance`).
 - [x] Bound the bottom-tail width after one mixed perpendicular sweep by the actual pivot fields at each visit and the incoming target fields (`SmithMinorFamily.twoRow_mixed_cross_trailing_width`). Charging these pivot exposures across passes to the original wire remains open.
+- [x] Exhibit a quadratic multiplier charge at the second pivot of a linear-size two-row input (`SmithMinorFamily.secondPivotFamily_budget`, `secondPivotFamily_input_length`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

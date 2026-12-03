@@ -29,6 +29,14 @@ contribution. Under the same row divisibility assumption and N ≥ 2,
 `twoRow_second_isolate_budget` bounds the second isolator's computed multiplier
 charge by 18B + 2N. The global encoded-bit bound for `thm:max-polytime` remains open.
 
+For two rows with first midpoint pivot 1 and leading two-column determinant 1,
+`SmithMinorFamily.twoRow_unit_second_cross_budget` computes the charge of the
+second pivot's first sweep pair directly from the original two-column minors.
+For `secondPivotFamily`, `secondPivotFamily_budget` gives n(b+2) and
+`secondPivotFamily_input_length` gives 7n+2b+20. Taking b=n forces quadratic
+charge at this later pivot. This equality covers the seeding pair of the
+second isolator. Its subsequent zero-clearing pass has its own charge.
+
 For an arbitrary square input, `SmithMinorFamily.square_isolate_det_transfer`
 proves that the first isolated pivot times the remaining block's determinant
 equals the original signed determinant. The controller may descend through

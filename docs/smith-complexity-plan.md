@@ -2848,3 +2848,50 @@ The three declarations above have in-module `#print axioms` checks.
 The final combined module/library build passed all 9,388 jobs. All three
 audits reported only propext, Classical.choice and Quot.sound. The source
 scan found no prohibited tokens in the changed module.
+
+### Quadratic charge at the second pivot (4 December 2026 Sydney)
+
+On live main `a1fa22e`, the proposed exact-first-pivot upper bound was
+already proved at `e95af3b`. The first open obligation remains
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The unresolved invariant must pay for all transformed target widths through
+changes of pivot and repeated sweeps. The encoding counts unary dimension
+headers and framed signed binary entries, including zero fields. The output
+contract counts five dense matrices with both inverse maps.
+
+Can quadratic charge occur at the second pivot itself? For a two-row matrix
+with at least two columns, write D(j) for the signed determinant of columns
+0 and j. When the first column sweep ends with pivot +1 and D(1)=+1,
+`twoRow_unit_second_cross_budget` identifies the second pivot's first
+sweep-pair charge with the sum of 1+size(abs(D(j))) over j>1. The proof
+uses the actual first isolator, retains the sign in the transfer identity,
+and applies the exact divisible sweep formula. The last row has no row
+targets. The remaining column list may be empty.
+
+For columns (1,2^b), (0,1) and n copies of (1,0), each charged minor is
+−2^b. The Lean declarations `secondPivotFamily_budget` and
+`secondPivotFamily_input_length` give n(b+2) and 7n+2b+20 respectively,
+including n=0 and b=0. Setting b=n gives quadratic charge on 9n+20 bits.
+The equality concerns the seeding sweep pair. A subsequent visit to a zero
+still costs one in the budget. This retires the second-stage test-family
+candidate; repeated nondividing passes remain the next case.
+
+Consulted the 21 November weekly human-research findings recorded in this
+plan and the 22 November source verification. No newer review was located
+in the checkout or fetched history. Ji v2, Theorem 2.1 and §7.4, concerns
+a nonsingular square algorithm with arithmetic costs. The rectangular
+trace calculation above uses the project's existing controller. The pinned
+`MachineCompositionRuntime` still takes bounded component runs as premises.
+[Ji v2, last source check 22 November 2026](https://arxiv.org/html/2607.22524v2).
+
+Verification used shared `check.py`, guarded `lake build
+PhdThesisLean.SmithMinorFamily PhdThesisLean`, a prohibited-token scan and
+in-module `#print axioms` for the three declarations. The next proof needs
+an original-input bound on mixed pivot exposures across passes. Local
+multiplier charges leave scanning, binary arithmetic, five-output emission
+and optimizer composition open.
+
+The final combined build passed all 9,390 jobs. The three audits each report
+only propext, Classical.choice and Quot.sound. The changed module has no
+prohibited tokens. A wider raw-text scan also matched the words “axiom audits”
+in existing documentation inside an unrelated module.
