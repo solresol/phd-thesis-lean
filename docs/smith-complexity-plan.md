@@ -2895,3 +2895,44 @@ The final combined build passed all 9,390 jobs. The three audits each report
 only propext, Classical.choice and Quot.sound. The changed module has no
 prohibited tokens. A wider raw-text scan also matched the words “axiom audits”
 in existing documentation inside an unrelated module.
+
+### Nondividing visits across repeated passes (5 December 2026 Sydney)
+
+The first open obligation remains
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The wire uses unary dimensions and framed signed binary entries. The five
+output matrices include both inverse maps. The outstanding invariant must
+pay for transformed target widths through repeated turns and changes of stage.
+
+Can many targets force nondividing reductions even in a successful pass?
+At each actual visit the new pivot magnitude is the gcd of the old pivot
+and target magnitudes. For a nonzero old pivot, nondivisibility makes this
+a proper divisor, at most half as large. Its binary width drops by at least
+one. Exact visits preserve the magnitude. Summing with the remaining pivot
+width as credit telescopes through both sweep directions and any number of
+passes. The count is semantic and does not charge for reading a target,
+performing divisions, or updating the transformation matrices.
+
+Checked declarations in `SmithMinorFamily` are `mixedVisits_credit`,
+`mixedCrossVisits_credit`, and `dense_mixed_isolate_visits`. The last runs
+to the actual stopping time on an initially nonzero dense pivot. Its count
+plus the final pivot width is at most the original encoded length. The
+hypothesis excludes zero seeding. The count takes arbitrary rectangular
+dimensions and an existing pivot position. Empty matrices have no position.
+
+Used the recorded 21 November weekly human review and its 22 November
+source check. No newer review was located. Ji v2, Theorem 2.1 and §7.4,
+bounds a nonsingular square algorithm in an arithmetic model. This
+visit count uses the project's rectangular controller. The pinned
+`MachineCompositionRuntime.compositionMachine_outputsInTime` still
+requires component run bounds. [Ji v2, source checked 22 November 2026](https://arxiv.org/html/2607.22524v2).
+
+Commands used the shared `check.py`, guarded `lake build
+PhdThesisLean.SmithMinorFamily PhdThesisLean`, a prohibited-token scan,
+and in-module `#print axioms`. Next bound the *cost* of the nondividing
+visits by tracking how the other pivot coordinates grow between strict
+gcd drops. Their number alone gives no bound on their operand widths.
+
+The final combined build passed all 9,393 jobs. All three new theorem audits
+reported only propext, Classical.choice and Quot.sound. The changed module
+passed the prohibited-token scan.

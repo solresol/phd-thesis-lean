@@ -739,4 +739,93 @@ theorem mixed_tail_exceeds_exact_allowance :
 #print axioms dense_columnTrace_prefix_minor_bits
 #print axioms dense_rowTrace_prefix_minor_bits
 
+open SmithSweep SmithIsolationCount
+
+/-- Count targets whose magnitude is not divisible by the pivot magnitude at
+the actual visit, following the reducer even when the visit costs zero here. -/
+def mixedVisits (Q : State m n) (r : Fin m) (j : Fin n) : List (Fin m) → ℕ
+  | [] => 0
+  | s :: rows => if h : r = s then mixedVisits Q r j rows else
+      (if (Q.S r j).natAbs ∣ (Q.S s j).natAbs then 0 else 1) +
+        mixedVisits (reduceRows Q r s h j) r j rows
+
+theorem mixedVisits_credit (Q : State m n) (r : Fin m) (j : Fin n)
+    (rows : List (Fin m)) (hp : Q.S r j ≠ 0) :
+    mixedVisits Q r j rows + ((sweepRows Q r j rows).S r j).natAbs.size ≤
+      (Q.S r j).natAbs.size := by
+  induction rows generalizing Q with
+  | nil => simp [mixedVisits, sweepRows]
+  | cons s rows ih =>
+    by_cases he : r = s
+    · simpa [mixedVisits, sweepRows, he] using ih Q hp
+    simp only [mixedVisits, sweepRows, dite_eq_right he]
+    let R := reduceRows Q r s he j
+    have hg : (R.S r j).natAbs = Int.gcd (Q.S r j) (Q.S s j) :=
+      (reduceRows_correct Q r s he j).2.1
+    have hpos : 0 < (R.S r j).natAbs := hg ▸ Int.gcd_pos_of_ne_zero_left _ hp
+    have ht := ih R (Int.natAbs_pos.mp hpos)
+    have hd := reduceRows_pivot_dvd Q r s he j
+    have hle : (R.S r j).natAbs ≤ (Q.S r j).natAbs :=
+      Nat.le_of_dvd (Int.natAbs_pos.mpr hp) hd
+    split_ifs with hx
+    · simpa [R] using ht.trans (Nat.size_le_size hle)
+    · have hne : (R.S r j).natAbs ≠ (Q.S r j).natAbs := by
+        intro eq
+        apply hx
+        rw [← eq, hg]
+        exact Nat.gcd_dvd_right _ _
+      have hs := size_lt_of_halves hpos (two_mul_le_of_dvd_of_lt hd (lt_of_le_of_ne hle hne))
+      change 1 + mixedVisits R r j rows + _ ≤ _
+      lia
+
+/-- Both sweep directions share one pivot-width allowance through successive
+passes. The dimensions and the selected diagonal position are arbitrary. -/
+def mixedCrossVisits (Q : State m n) (k : ℕ) (hr : k < m) (hc : k < n) : ℕ → ℕ
+  | 0 => 0
+  | t + 1 => mixedVisits Q ⟨k, hr⟩ ⟨k, hc⟩ (activeRows m k) +
+      mixedVisits (transposeState (clearActiveColumn Q k)) ⟨k, hc⟩ ⟨k, hr⟩ (activeRows n k) +
+      mixedCrossVisits (cross Q k) k hr hc t
+
+theorem mixedCrossVisits_credit (Q : State m n) (k : ℕ) (hr : k < m) (hc : k < n)
+    (t : ℕ) (hp : Q.S ⟨k, hr⟩ ⟨k, hc⟩ ≠ 0) :
+    mixedCrossVisits Q k hr hc t + ((crosses Q k t).S ⟨k, hr⟩ ⟨k, hc⟩).natAbs.size ≤
+      (Q.S ⟨k, hr⟩ ⟨k, hc⟩).natAbs.size := by
+  induction t generalizing Q with
+  | zero => simp [mixedCrossVisits, crosses]
+  | succ t ih =>
+    have col := mixedVisits_credit Q ⟨k, hr⟩ ⟨k, hc⟩ (activeRows m k) hp
+    have hn := (clearActiveColumn_nonzero_le Q k hr hc hp).1
+    have row := mixedVisits_credit (transposeState (clearActiveColumn Q k))
+      ⟨k, hc⟩ ⟨k, hr⟩ (activeRows n k) hn
+    have tail := ih (cross Q k) (cross_nonzero_le Q k hr hc hp).1
+    simp only [mixedCrossVisits, crosses]
+    let M := clearActiveColumn Q k
+    have mid : M = sweepRows Q ⟨k, hr⟩ ⟨k, hc⟩ (activeRows m k) := by
+      simp [M, clearActiveColumn, hr, hc]
+    have fin : (cross Q k).S ⟨k, hr⟩ ⟨k, hc⟩ =
+        (sweepRows (transposeState M) ⟨k, hc⟩ ⟨k, hr⟩ (activeRows n k)).S ⟨k, hc⟩ ⟨k, hr⟩ := by
+      simp [cross, clearActiveRow, clearActiveColumn, hr, hc, M, transposeState]
+    rw [← mid] at col
+    rw [fin] at tail
+    change _ + _ ≤ (M.S ⟨k, hr⟩ ⟨k, hc⟩).natAbs.size at row
+    dsimp only [M] at *
+    omega
+
+/-- Start the controller on the original wire. A nonzero selected pivot pays
+for all nondividing visits through its actual stopping time, with the final
+pivot width still in credit. -/
+theorem dense_mixed_isolate_visits (A : Dense) (k : ℕ) (hr : k < A.rows)
+    (hc : k < A.cols) (hp : A.toMatrix ⟨k, hr⟩ ⟨k, hc⟩ ≠ 0) :
+    let Q := initial A.toMatrix
+    mixedCrossVisits Q k hr hc (isolationPasses Q k) +
+      ((isolate Q k).S ⟨k, hr⟩ ⟨k, hc⟩).natAbs.size ≤ (encode A).length := by
+  intro Q
+  have h := mixedCrossVisits_credit Q k hr hc (isolationPasses Q k) hp
+  rw [isolationPasses_replay] at h
+  exact h.trans (entry_size_le_input_length A _ _)
+
+#print axioms dense_mixed_isolate_visits
+#print axioms mixedVisits_credit
+#print axioms mixedCrossVisits_credit
+
 end PhdThesisLean.SmithMinorFamily
