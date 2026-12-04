@@ -10500,3 +10500,34 @@ correspondence and evidence. Reused stale 13 November literature checkpoint;
 no fresh external compatibility audit. Preserved upstream f846849 Smith work,
 all sibling repositories and schedules. Next: linear unique-extension balanced
 population-count/3-CNF construction, not more rational bridge work.
+
+## 5 December 2026 — parsimonious circuit encoding
+
+Closed the gate-equivalence/unique-extension obligation in the proof of
+`prop:sparse-compiled-subexp`. `CountingCircuitCNF` compiles acyclic binary
+truth-table and constant gates to four width-three clauses each, with an
+output unit clause. `Circuit.parsimonious_encoding` proves exact n+g variables,
+4g+1 clauses and equality of the satisfying-assignment and accepted-input
+counts. `unique_extension` and `acceptingEquiv` prove the actual extension
+bijection. Zero-input constants, unused inputs and repeated gate inputs are
+covered. Consecutive `Fin` renumbering preserves counts but is noncomputable;
+no compiler runtime or binary-machine bridge is claimed.
+
+Full build, all-36-new-declaration plus two earlier-endpoint axiom audit,
+266-source scan and ten dependency checks pass. Audit: 27 standard-only,
+11 axiom-free; full build: 1,725 standard-only, 42 axiom-free, 553 warnings
+(551 inherited plus two new mathlib import-style advisories). Nine kernel
+examples, one universal example and 512 actual emitted CNFs evaluated on all
+32,768 assignments pass independent semantic/count/unique-extension/size
+oracles. No new axiom, unfinished proof or external SAT-counter assumption.
+
+The full conditional proposition remains Partial. Next: balanced population
+count with sum semantics and a linear gate bound, then local finite-domain
+circuits/comparator, concrete compiler runtime, and explicit-counter time/space
+transfers. Sampling and applications remain open. Thesis clean at 3ed947f5,
+agenda/addendum hashes unchanged; no mathematical discrepancy. Started at
+4d9fcad, fast-forwarded 03a4fc3 and preserved its Smith work; both prior CI
+runs passed. No siblings, dependencies, toolchain, adapters or schedules changed.
+Evidence and detailed correspondence: 5 December entry in THEOREM_STATUS and
+projectless work/ files. The historical literature checkpoint was read; no new
+external literature or SAT artifact compatibility audit is claimed.

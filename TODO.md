@@ -512,16 +512,22 @@ source hash and separate semantic, size and machine milestones.
   TM2 transitions from the original source to the exact target bits.
   Both ordinary and affine NP-completeness are proved;
   `RationalPositiveComplete` proves the exact thesis r,d ≥ 1 restriction.
-- [ ] Prove unique-extension threshold 3-CNF with a linear balanced
+- [x] Prove the parsimonious encoding of a supplied acyclic binary/constant
+  circuit (`CountingCircuitCNF`): unique gate extensions, exact accepted-input
+  count, n+g variables and 4g+1 clauses of width at most three.
+- [ ] Construct the finite-domain threshold circuit with a linear balanced
   population-count circuit; transfer an explicit fixed-width counting
   hypothesis to optimisation/counting/recovery, with time and space bounds.
 - [ ] Prove the uniform-sampling approximation theorem and all three compiler
   applications, retaining multiplicities and the distinct counting notions.
 
-Next obligation: counting-preserving 3-CNF for finite-domain threshold
-objectives with unique gate extensions and O(n+m) variables and clauses.
-Start with the balanced population-count circuit and a proved linear gate
-bound; a merely polynomial circuit does not preserve the required exponent.
+Next obligation: construct the balanced population-count circuit, prove its
+sum semantics and linear gate bound, then compose finite-domain validity,
+local predicate circuits and the threshold comparator. Reuse the completed
+`CountingCircuitCNF.Circuit.parsimonious_encoding` to obtain counting-preserving
+3-CNF with O(n+m) variables and clauses. A merely polynomial circuit does not
+preserve the required exponent. The current finite renumbering is noncomputable;
+a concrete binary compiler and construction runtime must also be proved.
 Then transfer the explicit fixed-width SAT-counting hypothesis to exact
 optimisation, optimal-assignment counting and witness recovery, accounting
 for time and space. Keep floor-counting bijections distinct from counting

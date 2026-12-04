@@ -220,3 +220,5 @@ import PhdThesisLean.RationalDenseData
 import PhdThesisLean.RationalDenseAssembly
 import PhdThesisLean.RationalRegressionComplete
 import PhdThesisLean.RationalPositiveComplete
+
+import PhdThesisLean.CountingCircuitCNF
