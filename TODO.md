@@ -205,6 +205,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the bottom-tail width after one mixed perpendicular sweep by the actual pivot fields at each visit and the incoming target fields (`SmithMinorFamily.twoRow_mixed_cross_trailing_width`). Charging these pivot exposures across passes to the original wire remains open.
 - [x] Exhibit a quadratic multiplier charge at the second pivot of a linear-size two-row input (`SmithMinorFamily.secondPivotFamily_budget`, `secondPivotFamily_input_length`).
 - [x] Bound the number of nondividing target visits across every pass at one initially nonzero pivot by its incoming bit width, retaining the final pivot width as credit (`SmithMinorFamily.mixedCrossVisits_credit`). The magnitudes exposed during those visits remain open.
+- [x] Bound the actual multiplier charge of just the nondividing visits in one sweep by w(17c+2) for initial pivot width w and maximum incoming column width c (`SmithMinorFamily.mixedBudget_le`). Bounding the widths of subsequent arms in original input bits remains open.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

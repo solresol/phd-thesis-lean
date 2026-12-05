@@ -2936,3 +2936,45 @@ gcd drops. Their number alone gives no bound on their operand widths.
 The final combined build passed all 9,393 jobs. All three new theorem audits
 reported only propext, Classical.choice and Quot.sound. The changed module
 passed the prohibited-token scan.
+
+### Multiplier bits at nondividing visits within one sweep (5 December 2026 UTC)
+
+On live main `c2431cc` the first open obligation is still
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The input has two unary dimension headers and framed signed binary entries.
+The output contract charges five dense matrices including both inverse maps.
+Both restricted second-pivot proposals are already proved at `e95af3b` and
+`f846849`.
+
+Can the count in `03a4fc3` pay for the actual multipliers of nondividing
+visits? In one sweep, let c bound the incoming selected-column magnitude
+widths, w be the starting pivot width, v the number of nondividing visits
+and B their multiplier budget. At an exact visit the pivot stays fixed and
+B incurs no charge. At every other visit the existing reducer budget pays
+for the actual Euclidean trace, with the outgoing pivot width carried as
+credit. The selected-column bound survives each visit. This gives
+B + final pivot width ≤ w + v(17c+1). When the incoming pivot is nonzero
+the checked count theorem yields B ≤ w(17c+2). An arbitrary target list
+covers prefixes ending at visit boundaries, repeated targets and the empty
+list. No rank or squareness premise is needed. A selected pivot position
+requires both dimensions to be positive.
+
+The latest located Smith-specific weekly review was the 21 November Sydney
+record above. Its source check on 22 November found that Ji's nonsingular
+square algorithm bounds arithmetic cost and uses a determinant to transfer
+width control between recursive stages. Those hypotheses do not supply an
+original-input bound on the widths c of successive arms here.
+[Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
+Read-only inspection of the pinned `MachineCompositionRuntime.compositionMachine_outputsInTime`
+confirmed that its premises include both component run bounds.
+
+Verification used the shared readiness checker and guarded pinned
+`lake build PhdThesisLean.SmithMinorFamily PhdThesisLean`, a prohibited-token
+scan of both changed modules, and in-module `#print axioms` for
+`mixedBudget_credit`, `mixedBudget_le` and the reused `reduceRows_budget`.
+Next bound the incoming widths of the arms at strict gcd drops in terms of
+the original encoding. Exact visits still emit operations, and multiplying
+the visit count by a transformed width leaves that width to be bounded.
+
+The final combined build passed all 9,394 jobs. All three audits reported only
+propext, Classical.choice and Quot.sound. Both modules passed the token scan.

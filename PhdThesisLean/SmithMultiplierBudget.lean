@@ -123,7 +123,7 @@ theorem gcdTrace_budget_le (r s : Fin m) (h : r ≠ s) (a b : ℤ) :
 
 open SmithSweepBounds SmithReduction SmithSweep
 
-private theorem reduceRows_budget (Q : State m n) (r s : Fin m) (h : r ≠ s) (j : Fin n) :
+theorem reduceRows_budget (Q : State m n) (r s : Fin m) (h : r ≠ s) (j : Fin n) :
     budget (reduceRowsTrace Q r s h j) + ((reduceRows Q r s h j).S r j).natAbs.size ≤
       (Q.S r j).natAbs.size + 17 * (Q.S s j).natAbs.size + 1 := by
   rw [(reduceRows_correct Q r s h j).2.1]

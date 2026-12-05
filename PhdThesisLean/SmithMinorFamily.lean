@@ -828,4 +828,51 @@ theorem dense_mixed_isolate_visits (A : Dense) (k : ℕ) (hr : k < A.rows)
 #print axioms mixedVisits_credit
 #print axioms mixedCrossVisits_credit
 
+/-- Multiplier bits spent on the nondividing visits of this sweep. Every visit,
+including an exact one, advances the actual controller state. -/
+def mixedBudget (Q : State m n) (r : Fin m) (j : Fin n) : List (Fin m) → ℕ
+  | [] => 0
+  | s :: rows => if h : r = s then mixedBudget Q r j rows else
+      (if (Q.S r j).natAbs ∣ (Q.S s j).natAbs then 0 else
+        budget (reduceRowsTrace Q r s h j)) + mixedBudget (reduceRows Q r s h j) r j rows
+
+/-- Charge the pivot-width decrease once, and charge only genuinely
+nondividing visits at the maximum incoming selected-column width. -/
+theorem mixedBudget_credit (Q : State m n) (r : Fin m) (j : Fin n)
+    (rows : List (Fin m)) (c : ℕ) (hc : ∀ i, (Q.S i j).natAbs < 2 ^ c) :
+    mixedBudget Q r j rows + ((sweepRows Q r j rows).S r j).natAbs.size ≤
+      (Q.S r j).natAbs.size + mixedVisits Q r j rows * (17 * c + 1) := by
+  induction rows generalizing Q with
+  | nil => simp [mixedBudget, mixedVisits, sweepRows]
+  | cons s rows ih =>
+    by_cases he : r = s
+    · simpa [mixedBudget, mixedVisits, sweepRows, he] using ih Q hc
+    simp only [mixedBudget, mixedVisits, sweepRows, dite_eq_right he]
+    have ht := ih _ (reduceRows_column_lt Q r s he j c hc)
+    by_cases hd : (Q.S r j).natAbs ∣ (Q.S s j).natAbs
+    · simp only [ite_eq_left hd, zero_add]
+      have hp := reduceRows_pivot_of_dvd Q r s he j (Int.natAbs_dvd_natAbs.mp hd) j
+      rwa [hp] at ht
+    · simp only [ite_eq_right hd, add_mul, one_mul]
+      have hb := SmithMultiplierBudget.reduceRows_budget Q r s he j
+      have hw := Nat.size_le.mpr (hc s)
+      omega
+
+/-- A nonzero pivot pays at most its original bit width times a linear
+function of the incoming column width, independently of the row count. -/
+theorem mixedBudget_le (Q : State m n) (r : Fin m) (j : Fin n)
+    (rows : List (Fin m)) (c : ℕ) (hc : ∀ i, (Q.S i j).natAbs < 2 ^ c)
+    (hp : Q.S r j ≠ 0) :
+    mixedBudget Q r j rows ≤ (Q.S r j).natAbs.size * (17 * c + 2) := by
+  have hb := mixedBudget_credit Q r j rows c hc
+  have hv := mixedVisits_credit Q r j rows hp
+  have hm := Nat.mul_le_mul_right (17 * c + 1)
+    (show mixedVisits Q r j rows ≤ (Q.S r j).natAbs.size by omega)
+  rw [show 17 * c + 2 = (17 * c + 1) + 1 by omega, Nat.mul_add, Nat.mul_one]
+  omega
+
+#print axioms mixedBudget_credit
+#print axioms mixedBudget_le
+#print axioms SmithMultiplierBudget.reduceRows_budget
+
 end PhdThesisLean.SmithMinorFamily
