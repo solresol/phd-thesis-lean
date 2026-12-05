@@ -222,3 +222,4 @@ import PhdThesisLean.RationalRegressionComplete
 import PhdThesisLean.RationalPositiveComplete
 
 import PhdThesisLean.CountingCircuitCNF
+import PhdThesisLean.BalancedPopulationCount

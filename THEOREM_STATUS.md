@@ -1641,7 +1641,7 @@ are separately checked milestones; the conditional counting consequences remain 
 | Ordinary binary rational NP membership | Complete | `RationalRegressionNP.inNP` instantiates the pinned library NP class with arbitrary Boolean certificates, soundness for every word, the bound `12L³+9L+1`, and the complete polynomial-time machine. Pair tags are physically removed in `2S+2` transitions; composition transfers are charged. `accepts_original_iff` matches the rational threshold problem for every positive-row instance, including zero columns. |
 | Affine binary rational NP membership | Complete | `RationalAffineNP.inNP` uses original instance bits and arbitrary Boolean certificates, with bound `28(L+1)³+9(L+1)+1`. `RationalAffineData` physically inserts the unit column and increments the retained count in at most `10M+4` stage transitions. The complete parser, certificate validation, arithmetic and transfers have a polynomial clock in original combined bits; `accepts_original_iff` gives the affine objective exactly. |
 | Ordinary and affine binary rational NP-completeness | Complete | `RationalRegressionComplete.computableInPolyTime` executes the exact sparse-to-dense binary encoding bridge in `50000(L+1)^4` TM2 transitions, including record assembly and transfers. `ordinary_NPComplete` and `affine_NPComplete` compose existing hardness with the independently checked memberships. `RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete` enforce exactly the thesis dimension boundary r,d ≥ 1, with the same literal bits and verifier machines; `ordinary_accepts` and `affine_accepts` identify the original matrix objectives. |
-| `prop:sparse-compiled-subexp` | Partial | `CountingCircuitCNF.Circuit.parsimonious_encoding` proves exact counting preservation for arbitrary acyclic binary/constant circuits: n+g variables, 4g+1 clauses, width ≤3, with unique gate extensions. The finite-domain threshold circuit, its linear balanced population-count bound, construction runtime, and conditional optimisation/counting/recovery time/space transfers remain open. |
+| `prop:sparse-compiled-subexp` | Partial | `CountingCircuitCNF.Circuit.parsimonious_encoding` proves exact counting preservation for arbitrary acyclic binary/constant circuits: n+g variables, 4g+1 clauses, width ≤3, with unique gate extensions. `BalancedPopulationCount.population_spec` constructs the sum circuit with at most 22m+1 gates, and `population_cnf` gives unique extensions with at most n+22m+1 variables and 88m+4 clauses. Domain validity, local predicates, threshold comparison, binary compiler runtime, and conditional optimisation/counting/recovery time/space transfers remain open. |
 | `cor:compiled-subexp-approx` and applications | Pending | Uniform sampling with multiplicities, error/failure bounds and bounded sampling runtime; signed clauses, list-colouring and positive Max-Cut instantiations, with floor counts distinguished from nonzero-conflict optima. |
 Correspondence: `RationalWitnesses.loss_eq_thesis` identifies the Lean objective
 with `sum_i |y_i - (A beta)_i|_p`. The proved semantic statements are stronger
@@ -4135,3 +4135,78 @@ Evidence is in the 5 December projectless `work/`: `cnf-build.log`,
 `CountingExamples.lean`, `examples.log`, `circuits.jsonl`, `check_circuits.py`,
 `oracle.log`, and source/dependency audits. Failed intermediate diagnostics
 are excluded from validation evidence.
+
+
+### 6 December 2026: linear balanced population-count circuits
+
+`BalancedPopulationCount` constructs actual acyclic binary/constant circuits
+in the existing `CountingCircuitCNF.Circuit` syntax. `full_value` verifies a
+five-gate full adder, and `add_correct` verifies a ripple adder with exactly
+five gates per operand bit and a retained carry. Sequential circuit composition
+preserves evaluation and adds the actual syntactic gate counts.
+
+`count_correct` proves that the balanced tree computes the sum of its leaf
+bits. At height h it returns h+1 bits. `gateCount_exact` establishes the exact
+identity G(h)+5h+11 = 11*2^h, including all per-adder constant carry gates.
+This closes the linear gate bound directly, without assuming a size bound
+or replacing it with an arithmetic-operation estimate.
+
+`population_correct` handles an arbitrary list of m input wires, preserving
+order and multiplicity. It pads a complete tree with one constrained false
+wire, so padding introduces no independent choices. Empty lists return zero;
+repeated and unused input wires are allowed. For m>0 the chosen height is
+floor(log2 m)+1, with at most 2m leaves; the empty case uses one false gate.
+`population_gates` proves at most 22m+1 actual gates. `population_cnf` composes
+with the previous truth-table encoding: at most n+22m+1 variables and
+88m+4 clauses, all of width three, with exactly one gate extension for each
+original input assignment. These clauses enforce the sum circuit; they do
+not yet enforce a threshold predicate.
+
+This completes the balanced population-count component of the proof of
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`, especially
+its lines 143–146. The full proposition remains Partial. Next: construct
+finite-domain validity and bounded-arity predicate circuits, add the threshold
+comparator, and compose the entire counting-preserving threshold encoding with
+O(n+m) variables and clauses. Concrete binary serialization and compiler
+machine time remain separate obligations, followed by the explicit-hypothesis
+optimisation/counting/recovery time and space transfers. Sampling and the three
+applications remain open. No SAT-counter hypothesis is used by this increment;
+no external artifact compatibility or ETH-refutation claim is made.
+
+Thesis comparison: unchanged clean thesis commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`; agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`
+and addendum SHA-256
+`25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+The construction matches the stated balanced binary-adder argument. No
+mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,397 jobs). Independent type/axiom audit of
+all 39 new explicit declarations plus the two positive-dimension rational
+NP-completeness endpoints gives 26 standard-only reports and 15 axiom-free
+reports. The standard axioms are only `propext`, `Classical.choice`,
+`Quot.sound`. Full-build reports are 1,730 standard-only and 42 axiom-free;
+all 553 warnings are inherited, with none in the new module. All 267
+project/adapter Lean sources pass the prohibited-token scan. All ten
+dependency pins and tracked sources remain unchanged and clean.
+
+Five concrete kernel examples and two universal endpoint examples pass.
+Independent Python evaluation checks 16 actual emitted circuits on 1,071
+complete input assignments, including all lengths 0–9, repeated wires, unused
+inputs and sixteen repeats of one input. It checks 131,039 gate extensions
+against the actual four-clause gate blocks, along with complete CNF acceptance,
+sum semantics, exact/linear gate counts, output widths and chronological wire
+indices. The universal Lean proofs establish the general result. Initial
+failed elaborations are excluded from validation evidence.
+
+Started clean at `c2431cc`, fetched and fast-forwarded `0175a66`, preserving
+upstream Smith work. Exact predecessor/upstream CI runs 47419236583 and
+47559317691 passed. Read the historical 13 November literature checkpoint
+(23 days old); no fresh literature search or external SAT artifact audit is
+claimed. Sibling repositories, thesis, dependencies, adapters, toolchain and
+schedules are unchanged. Evidence is in the 6 December projectless `work/`:
+`target-build.log`, `full-build.log`, `PopulationAudit.lean`,
+`final-axiom-audit.log`, `PopulationExamples.lean`, `circuits.jsonl`,
+`check_circuits.py`, `oracle.log`, source/dependency audits and
+`validation-summary.json`.

@@ -516,15 +516,19 @@ source hash and separate semantic, size and machine milestones.
 - [x] Prove the parsimonious encoding of a supplied acyclic binary/constant
   circuit (`CountingCircuitCNF`): unique gate extensions, exact accepted-input
   count, n+g variables and 4g+1 clauses of width at most three.
-- [ ] Construct the finite-domain threshold circuit with a linear balanced
-  population-count circuit; transfer an explicit fixed-width counting
+- [x] Construct and verify the balanced population-count circuit
+  (`BalancedPopulationCount`): exact G(h)+5h+11=11*2^h; arbitrary m inputs
+  use at most 22m+1 gates, with zero padding and multiplicities checked.
+  Gate clauses have unique extensions and at most 88m+4 clauses.
+- [ ] Compose finite-domain validity, local predicates and threshold comparison
+  with the verified linear population-count circuit; transfer an explicit fixed-width counting
   hypothesis to optimisation/counting/recovery, with time and space bounds.
 - [ ] Prove the uniform-sampling approximation theorem and all three compiler
   applications, retaining multiplicities and the distinct counting notions.
 
-Next obligation: construct the balanced population-count circuit, prove its
-sum semantics and linear gate bound, then compose finite-domain validity,
-local predicate circuits and the threshold comparator. Reuse the completed
+Next obligation: construct and compose finite-domain validity, local predicate
+circuits and the threshold comparator. The balanced population-count circuit
+and its linear gate bound are complete (`BalancedPopulationCount`); reuse them. Reuse the completed
 `CountingCircuitCNF.Circuit.parsimonious_encoding` to obtain counting-preserving
 3-CNF with O(n+m) variables and clauses. A merely polynomial circuit does not
 preserve the required exponent. The current finite renumbering is noncomputable;
