@@ -521,18 +521,22 @@ source hash and separate semantic, size and machine milestones.
   (`BalancedPopulationCount`): exact G(h)+5h+11=11*2^h; arbitrary m inputs
   use at most 22m+1 gates, with zero padding and multiplicities checked.
   Gate clauses have unique extensions and at most 88m+4 clauses.
-- [ ] Compose finite-domain validity, local predicates and threshold comparison
-  with the verified linear population-count circuit; transfer an explicit fixed-width counting
+- [x] Construct threshold comparison and compose it with population counting
+  (`PopulationThreshold`): at most 23m+5 gates, n+23m+5 variables and 92m+21
+  clauses of width at most three; exact counts and unique extensions.
+- [ ] Compose finite-domain validity and local predicates with the verified
+  population-threshold circuit; transfer an explicit fixed-width counting
   hypothesis to optimisation/counting/recovery, with time and space bounds.
 - [ ] Prove the uniform-sampling approximation theorem and all three compiler
   applications, retaining multiplicities and the distinct counting notions.
 
-Next obligation: construct and compose finite-domain validity, local predicate
-circuits and the threshold comparator. The balanced population-count circuit
-and its linear gate bound are complete (`BalancedPopulationCount`); reuse them. Reuse the completed
-`CountingCircuitCNF.Circuit.parsimonious_encoding` to obtain counting-preserving
-3-CNF with O(n+m) variables and clauses. A merely polynomial circuit does not
-preserve the required exponent. The current finite renumbering is noncomputable;
+Next obligation: construct and compose finite-domain validity and bounded-arity
+local predicate circuits. Reuse `PopulationThreshold.threshold_cnf` for the
+sum-at-most-t circuit and exact assignment counts; the balanced population
+counter and threshold comparison are complete. Prove the actual gate bound
+for the full finite-domain circuit and its assignment bijection, obtaining
+counting-preserving 3-CNF with O(n+m) variables and clauses. A merely polynomial
+circuit does not preserve the required exponent. The current finite renumbering is noncomputable;
 a concrete binary compiler and construction runtime must also be proved.
 Then transfer the explicit fixed-width SAT-counting hypothesis to exact
 optimisation, optimal-assignment counting and witness recovery, accounting

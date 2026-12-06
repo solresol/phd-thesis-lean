@@ -10623,3 +10623,27 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
   pinned composition machine's run-time premises without editing dependencies.
 - Next prove the sweep formula for the descending power-of-two targets.
   Global width, uniform runtime and optimizer composition remain open.
+
+
+## 7 December 2026 — population-threshold 3-CNF
+
+- Added default-imported `PopulationThreshold`: actual little-endian threshold
+  comparator, numeric carry invariant, and composition with the balanced sum.
+  `threshold_correct`, `threshold_gates`, `threshold_satisfies`,
+  `threshold_unique_extension`, `threshold_count`, and `threshold_cnf` close
+  semantic thresholding, exact counts and the linear CNF bound for supplied
+  Boolean cost wires: ≤23m+5 gates, ≤n+23m+5 variables, ≤92m+21 clauses.
+- Covers empty/repeated/unused wires, zero threshold and arbitrarily high t.
+  No new axioms or SAT assumptions. Finite-domain predicate compilation,
+  concrete binary compiler time, conditional algorithm time/space, sampling and
+  applications remain open. Rational NP-completeness remains complete.
+- Targeted/full builds pass (9398 jobs); 21 audited declarations: 18 standard-only,
+  3 axiom-free. All 268 project/adapter sources and ten dependency pins clean.
+  Ten kernel examples, two universal examples; independent oracle checks 260
+  emitted circuits, 11721 inputs and 733407 unique gate extensions.
+- Started clean21e6f75; fast-forwarded c216297, preserving Smith work.
+  Exact predecessor/upstream CI47565132265/47686030656 passed. Thesis commit
+  3ed947f unchanged; checked agenda/addendum hashes and statement correspondence.
+  Read stale13Nov local literature checkpoint; no new external artifact audit.
+  No sibling/dependency/adapter/toolchain/schedule changes. Evidence in the
+  7 December projectless `work/`; details and boundaries in THEOREM_STATUS.md.
