@@ -113,6 +113,58 @@ theorem gcdTrace_budget_credit (r s : Fin m) (h : r ≠ s) (a b : ℤ) :
 termination_by b.natAbs
 decreasing_by exact SmithPivot.remainder_descent a b hb
 
+private theorem gcdTrace_budget_step (r s : Fin m) (h : r ≠ s) (a b : ℤ) (hb : b ≠ 0) :
+    budget (SmithPivot.gcdTrace (n := n) r s h a b) =
+      (a.natAbs / b.natAbs).size + 7 +
+        budget (SmithPivot.gcdTrace (n := n) r s h b (-(a.tmod b))) := by
+  rw [SmithPivot.gcdTrace, dite_eq_right hb, budget_append]
+  congr 1
+  simp [SmithPivot.pairStep, budget, coefficient, Int.natAbs_tdiv]
+  rfl
+
+/-- At a strict drop from magnitude 2d against (2k+1)d the three
+Euclidean quotients have magnitudes 0, k, 2, independently of signs. -/
+theorem halving_visit_budget (Q : State m n) (r s : Fin m) (h : r ≠ s) (j : Fin n)
+    (d k : ℕ) (hd : 0 < d) (hk : 0 < k)
+    (ha : (Q.S r j).natAbs = 2 * d) (hb : (Q.S s j).natAbs = (2*k+1)*d) :
+    budget (SmithSweepBounds.reduceRowsTrace Q r s h j) = k.size + 23 := by
+  let a := Q.S r j
+  let b := Q.S s j
+  change a.natAbs = _ at ha
+  change b.natAbs = _ at hb
+  have hdvd : ¬ a ∣ b := by
+    intro H
+    have H' := Int.natAbs_dvd_natAbs.mpr H
+    rw [ha, hb] at H'
+    have := Nat.dvd_of_mul_dvd_mul_right hd H'
+    omega
+  have hlt : 2*d < (2*k+1)*d := Nat.mul_lt_mul_of_pos_right (by omega) hd
+  have hdiv : ((2*k+1)*d) / (2*d) = k := by
+    rw [Nat.mul_div_mul_right _ _ hd]
+    omega
+  have hmod : ((2*k+1)*d) % (2*d) = d := by
+    rw [Nat.mul_mod_mul_right]
+    simp [Nat.mul_comm]
+  let c := -(a.tmod b)
+  let e := -(b.tmod c)
+  have hc : c.natAbs = 2*d := by simp [c, Int.natAbs_tmod, ha, hb, Nat.mod_eq_of_lt hlt]
+  have he : e.natAbs = d := by simp [e, Int.natAbs_tmod, hb, hc, hmod]
+  have hz : -(c.tmod e) = 0 := by
+    apply Int.natAbs_eq_zero.mp
+    simp [Int.natAbs_tmod, hc, he]
+  have bn : b ≠ 0 := fun H => by simp [H] at hb; omega
+  have cn : c ≠ 0 := fun H => by simp [H] at hc; omega
+  have en : e ≠ 0 := fun H => by simp [H] at he; omega
+  change budget (if a ∣ b then _ else SmithPivot.gcdTrace r s h a b) = _
+  rw [ite_eq_right hdvd, gcdTrace_budget_step _ _ _ a b bn,
+    gcdTrace_budget_step _ _ _ b c cn, gcdTrace_budget_step _ _ _ c e en, hz,
+    SmithPivot.gcdTrace, dite_eq_left rfl, ha, hb, hc, he, Nat.div_eq_of_lt hlt, hdiv,
+    Nat.mul_div_cancel _ hd]
+  change 0 + 7 + (k.size + 7 + (2 + 7 + 0)) = _
+  omega
+
+#print axioms halving_visit_budget
+
 theorem gcdTrace_budget_le (r s : Fin m) (h : r ≠ s) (a b : ℤ) :
     budget (SmithPivot.gcdTrace (n := n) r s h a b) + (a.natAbs.gcd b.natAbs).size ≤
       max a.natAbs.size b.natAbs.size + 16 * b.natAbs.size := by

@@ -22,7 +22,10 @@ charges all nondividing target visits, across both sweep directions and any
 number of passes, to the starting pivot width minus its ending width.
 `dense_mixed_isolate_visits` specializes this to the controller's actual
 stopping time on dense input. Each visit counts once regardless of target
-size. For one sweep with nonzero pivot of width w and incoming column widths at most c,
+size. For pivot magnitude 2d and target magnitude (2k+1)d with d,k positive,
+`SmithMultiplierBudget.halving_visit_budget` gives an exact cost of size(k)+23
+for one visit.
+For one sweep with nonzero pivot of width w and incoming column widths at most c,
 `SmithMinorFamily.mixedBudget_le` bounds the multiplier bits spent on those
 visits by w(17c+2), independently of the number of exact visits. Across turns,
 c measures the transformed column or row. The global multiplier budget and machine runtime remain open.

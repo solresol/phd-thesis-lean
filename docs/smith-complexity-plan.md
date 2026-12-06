@@ -2978,3 +2978,43 @@ the visit count by a transformed width leaves that width to be bounded.
 
 The final combined build passed all 9,394 jobs. All three audits reported only
 propext, Classical.choice and Quot.sound. Both modules passed the token scan.
+
+### Cost of a single strict halving visit (7 December 2026 Sydney)
+
+The first unfinished theorem remains one fixed polynomial in the original
+input length bounding the total multiplier budget of the computed decomposition.
+The dense wire length is m+n+2 plus the sum of 2 size(|z|)+2 over all
+entries. Output accounting includes S, both change-of-basis matrices and
+their integer inverses. The restricted two-row transfer and the exact
+second-pivot example are already checked.
+
+For any distinct selected rows and any selected column, suppose the two
+magnitudes are 2d and (2k+1)d, with d,k positive. This is a nondividing
+visit. The successive pairs of magnitudes, in units of d, are (2,2k+1),
+(2k+1,2), (2,1), (1,0). Each quotient uses four actual additions, costing
+its magnitude width plus seven. Thus the visit costs size(k)+23 even
+though the pivot loses exactly one bit. The signs and ambient dimensions
+are arbitrary. An empty dimension admits no such visit.
+
+A candidate obstruction to a *linear* total charge for mixed visits uses
+two rows and n+1 columns. Put k=2^b, K=2k+1, and use first column
+((2K+1)2^n,2·2^n), followed by (0,2^i) for i=n−1 down to 0. The first
+column reduction has quotients K and −2. Its pivot row becomes
+(−2^n,K·2^(n−1),…,K). Subsequent target columns are untouched until
+visited, suggesting n halving visits in the perpendicular sweep, costing
+n(b+24) in total on n²+10n+2b+19 input bits. For b=n² this would exclude
+a linear allowance for mixed visits alone. A signed integer replay with
+truncating quotients and the canonical field costs gave (input, charge)
+of (32,25), (51,56), (107,160), (291,704), (947,4480), (3411,33536)
+for n=1,2,4,8,16,32. Direct Lean evaluation of the actual encoder and
+`mixedBudget` reproduced the first two pairs. Evaluation at n=4 was stopped
+without a result. Only the individual visit formula is proved in Lean.
+Next connect the new formula to this sweep by induction on the descending
+powers, and check its encoded length. A general polynomial original-input
+invariant across passes and stages and the uniform machine remain open.
+
+Consulted the repository's 21 November Sydney human-review record and its
+22 November source check. Ji v2, Theorem 2.1 and §7.4, handles a nonsingular
+square controller and an arithmetic cost model. The local result here
+follows from the project's signed Euclidean trace. A newer Smith-specific
+weekly review was unavailable in the checkout. [Ji v2](https://arxiv.org/html/2607.22524v2).

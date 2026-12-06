@@ -10606,3 +10606,20 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
 `final-axiom-audit.log`, `PopulationExamples.lean`, `circuits.jsonl`,
 `check_circuits.py`, `oracle.log`, source/dependency audits and
 `validation-summary.json`.
+
+### 7 December 2026 Sydney — Smith multiplier bits at a strict pivot halving
+
+- Started from fetched main `21e6f75` after preserving the generated work branch.
+  Both second-stage candidates were complete. Asked how much one strict
+  drop can cost when its target is large.
+- `SmithMultiplierBudget.halving_visit_budget` computes size(k)+23 bits
+  on magnitudes 2d and (2k+1)d, for positive d,k. A signed replay for six
+  rectangular matrices suggests repeated strict drops can reuse the same
+  large quotient. Parameters, wire lengths and charges are recorded in the
+  Smith plan. The family-wide lower bound is still conjectural.
+- Used the shared readiness checker, pinned Lean 4.35, the guarded library
+  build (9,395 jobs), a prohibited-token scan and in-module `#print axioms`. The headline
+  declaration uses propext, Classical.choice and Quot.sound. Read the
+  pinned composition machine's run-time premises without editing dependencies.
+- Next prove the sweep formula for the descending power-of-two targets.
+  Global width, uniform runtime and optimizer composition remain open.
