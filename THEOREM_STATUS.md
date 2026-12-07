@@ -1653,7 +1653,7 @@ are separately checked milestones; the conditional counting consequences remain 
 | Ordinary binary rational NP membership | Complete | `RationalRegressionNP.inNP` instantiates the pinned library NP class with arbitrary Boolean certificates, soundness for every word, the bound `12L³+9L+1`, and the complete polynomial-time machine. Pair tags are physically removed in `2S+2` transitions; composition transfers are charged. `accepts_original_iff` matches the rational threshold problem for every positive-row instance, including zero columns. |
 | Affine binary rational NP membership | Complete | `RationalAffineNP.inNP` uses original instance bits and arbitrary Boolean certificates, with bound `28(L+1)³+9(L+1)+1`. `RationalAffineData` physically inserts the unit column and increments the retained count in at most `10M+4` stage transitions. The complete parser, certificate validation, arithmetic and transfers have a polynomial clock in original combined bits; `accepts_original_iff` gives the affine objective exactly. |
 | Ordinary and affine binary rational NP-completeness | Complete | `RationalRegressionComplete.computableInPolyTime` executes the exact sparse-to-dense binary encoding bridge in `50000(L+1)^4` TM2 transitions, including record assembly and transfers. `ordinary_NPComplete` and `affine_NPComplete` compose existing hardness with the independently checked memberships. `RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete` enforce exactly the thesis dimension boundary r,d ≥ 1, with the same literal bits and verifier machines; `ordinary_accepts` and `affine_accepts` identify the original matrix objectives. |
-| `prop:sparse-compiled-subexp` | Partial | `CountingCircuitCNF.Circuit.parsimonious_encoding` proves exact counting preservation and unique gate extensions. `BalancedPopulationCount.population_spec` constructs the sum with at most 22m+1 gates. `PopulationThreshold.threshold_cnf` now tests the actual cost-bit sum ≤t with at most n+23m+5 variables and 92m+21 width-three clauses, preserving exact assignment counts; `threshold_unique_extension` proves uniqueness per accepted input. Finite-domain validity and local predicates, binary compiler runtime, and conditional optimisation/counting/recovery time/space transfers remain open. |
+| `prop:sparse-compiled-subexp` | Partial | `LocalPredicateCircuit.domains_cnf` composes truth-table circuits, domain-code validity and balanced population thresholds: exact assignment counts, unique gate extensions and O(n+m) variables/clauses for fixed code width and Boolean arity. `compile_gates` gives exactly 4*2^k−3 gates per k-input truth table; `assignmentEquiv` preserves code-domain assignment counts. The original rational-domain/coordinate-predicate encoding bridge, binary compiler runtime, and explicit-counter optimisation/counting/recovery time/space transfers remain open. |
 | `cor:compiled-subexp-approx` and applications | Pending | Uniform sampling with multiplicities, error/failure bounds and bounded sampling runtime; signed clauses, list-colouring and positive Max-Cut instantiations, with floor counts distinguished from nonzero-conflict optima. |
 Correspondence: `RationalWitnesses.loss_eq_thesis` identifies the Lean objective
 with `sum_i |y_i - (A beta)_i|_p`. The proved semantic statements are stronger
@@ -4302,3 +4302,81 @@ schedules are unchanged. Evidence is in the 7 December projectless `work/`:
 `final-axiom-audit.log`, `ThresholdExamples.lean`, `circuits.jsonl`,
 `check_thresholds.py`, `oracle.log`, source/dependency audits and
 `validation-summary.json`. Failed intermediate diagnostics are excluded.
+
+### 8 December 2026: local predicate circuits and finite code domains
+
+`LocalPredicateCircuit` constructs the missing local Boolean circuits using
+Shannon expansion. `compile_correct` proves the truth-table semantics on the
+actual supplied wire list, including repeated wires. `compile_gates` proves
+exactly 4*2^k−3 gates for k inputs: constant leaves and three-gate selectors
+are all charged. `batch_correct` preserves every predicate occurrence and
+`batch_gates` charges at most 4*2^k gates per predicate of arity at most k.
+`objective_cnf` composes these outputs with the balanced population threshold.
+These are actual circuits and clauses, not assumed interfaces or operation counts.
+
+`domain_correct` identifies validity with membership in an explicitly listed
+fixed-width code domain. `constrained_correct` composes all validity predicates
+and cost predicates; the former must all hold and the cost sum must be at most t.
+`constrained_unique_extension` proves that each accepted Boolean input has
+exactly one accepting gate extension. Empty domains reject every assignment;
+repeated entries in a domain list do not create multiplicity. Empty lists of
+variables or costs, zero-width codes, repeated cost occurrences and unused input
+wires remain covered.
+
+`assignmentEquiv` gives an explicit bijection from valid Boolean assignments
+to a product of code-value domains, retaining the threshold restriction.
+`domains_cnf` therefore proves exact assignment counts and width at most three
+with at most
+
+- nb + (4*2^K+23)(n+m)+11 variables;
+- 4((4*2^K+23)(n+m)+11)+1 clauses,
+
+where n is the number of domains, b their code width, m the number of cost
+occurrences, k the Boolean cost-predicate arity bound and K=max(b,k).
+For fixed b,k these are O(n+m). All padding/gate variables are constrained.
+
+Correspondence: this completes the local truth-table construction and its
+composition with domain guards and the sum threshold in the proof of
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`, for
+supplied fixed-width code domains. The theorem remains **Partial**. The explicit
+representation bridge from the thesis's listed rational domains with union
+size at most q to injective b-bit codes, and from predicates on at most a
+coordinates to Boolean tables on at most ab bits, remains to be supplied.
+The result does not yet construct that bridge from the original rational input.
+The finite indexed CNF still uses `Fintype.equivFin`; concrete binary numbering,
+serialization and a machine construction-time proof remain open. Conditional
+counter-based optimisation, optimum counts, recovery, time/space transfers,
+sampling and the three applications remain open. No SAT-counter hypothesis
+was used, and no external artifact compatibility or ETH-refutation claim is made.
+
+The thesis remains clean at `3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda
+SHA-256 `9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+There is no mathematical discrepancy requiring a thesis correction.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,400 jobs). Independent type/axiom audit covers
+all 40 new explicit declarations and two prior positive-dimension rational
+NP-completeness endpoints: 31 standard-only and 11 axiom-free reports.
+The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Full-build reports are 1,736 standard-only and 42 axiom-free; 553 inherited
+warnings, none from the new module. All 270 project/adapter Lean sources pass
+the prohibited-token scan; all ten dependency pins/tracked sources are unchanged
+and clean. Eight kernel examples include four universal endpoints and four
+concrete cases. Independent Python evaluation checks 986 actual emitted circuits
+on 11,348 complete inputs, 592,916 unique gate extensions and 4,810 accepted
+extensions against truth-table, code-domain membership and set-valued assignment
+count oracles. Every Boolean table through arity three, repeated input wires,
+unused inputs, empty domains, duplicate code entries, repeated cost inputs and
+thresholds through 1,024 are included. Failed intermediate diagnostics are
+excluded from validation evidence.
+
+Started clean at `1a720d1`, fetched and fast-forwarded `d944bb7`, preserving
+upstream Smith work. Exact predecessor CI 47697128992 passed; no separate CI
+run for fetched `d944bb7` was found. The full local build includes that work.
+Read the historical 13 November literature checkpoint; no fresh external search
+or counter-compatibility audit is claimed. Thesis, sibling repositories,
+dependencies, adapters, toolchain and schedules are unchanged. Evidence is in
+the 8 December projectless `work/`: `target-build.log`, `full-build.log`,
+`LocalAudit.lean`, `final-axiom-audit.log`, `LocalExamples.lean`, `circuits.jsonl`,
+`check_local.py`, `oracle.log`, source/dependency audits and `validation-summary.json`.

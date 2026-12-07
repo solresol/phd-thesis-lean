@@ -10674,3 +10674,28 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
   source, Ji v2, was rechecked on 7 December UTC. Next bound the widths
   of transformed targets reused across turns and their transfer between
   diagonal stages. Details and source are in the Smith proof plan.
+
+
+### 8 December 2026 Sydney — local predicates and finite code domains
+
+- Added default-imported `LocalPredicateCircuit`: actual Shannon truth-table
+  circuits, exactly 4*2^k−3 gates, batch evaluation with preserved multiplicities,
+  domain-code validity and constrained cost thresholds. `assignmentEquiv` and
+  `domains_cnf` prove exact code-domain assignment counts, unique gate extensions
+  and O(n+m) variables/clauses for fixed code width and Boolean arity.
+- Matched the truth-table/domain-guard/threshold steps of
+  `prop:sparse-compiled-subexp`; it remains Partial. Next bridge the explicitly
+  listed rational domains and coordinate predicates to these codes/tables;
+  then prove binary compiler runtime and conditional time/space transfers.
+  No external SAT counter, new axiom or ETH-refutation claim.
+- Target/full builds pass (9400 jobs). Independent all40 new+2 prior endpoint
+  audit:31 standard-only/11 axiom-free; full1736 standard-only/42 axiom-free.
+  All270 sources prohibited-token clean;all10 dependency pins/sources unchanged.
+  Eight kernel examples; independent checks of986 emitted circuits,11348 inputs,
+  592916 unique gate extensions and4810 accepted assignments pass.
+- Started clean1a720d1;fast-forwarded d944bb7 preserving Smith work.
+  Predecessor CI47697128992 passed; no CI run found for upstream d944bb7.
+  Thesis remains clean3ed947f with unchanged agenda/addendum hashes.
+  Historical13Nov literature checkpoint read;no new compatibility audit.
+  No thesis/sibling/dependency/adapter/toolchain/schedule edits.
+  Evidence:8December projectless work/; details in THEOREM_STATUS.md.

@@ -525,24 +525,27 @@ source hash and separate semantic, size and machine milestones.
 - [x] Construct threshold comparison and compose it with population counting
   (`PopulationThreshold`): at most 23m+5 gates, n+23m+5 variables and 92m+21
   clauses of width at most three; exact counts and unique extensions.
-- [ ] Compose finite-domain validity and local predicates with the verified
-  population-threshold circuit; transfer an explicit fixed-width counting
-  hypothesis to optimisation/counting/recovery, with time and space bounds.
-- [ ] Prove the uniform-sampling approximation theorem and all three compiler
-  applications, retaining multiplicities and the distinct counting notions.
+- [x] Construct local truth-table circuits and finite code-domain validity,
+  composing them with the population threshold (`LocalPredicateCircuit`).
+  Exact local gate count 4*2^k−3; O(n+m) variables/clauses for fixed code width
+  and Boolean arity, unique gate extensions and a domain-assignment bijection.
+- [ ] Bridge the original explicitly listed rational domains (union size ≤q)
+  to injective fixed-width codes, and coordinate-arity ≤a predicates to
+  Boolean-arity ≤ab tables. Then prove binary compilation machine runtime.
+- [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
+  optimum counts and witness recovery, with time and space bounds.
+- [ ] Prove uniform sampling and the three compiler applications, retaining
+  sample multiplicities and the distinct counting notions.
 
-Next obligation: construct and compose finite-domain validity and bounded-arity
-local predicate circuits. Reuse `PopulationThreshold.threshold_cnf` for the
-sum-at-most-t circuit and exact assignment counts; the balanced population
-counter and threshold comparison are complete. Prove the actual gate bound
-for the full finite-domain circuit and its assignment bijection, obtaining
-counting-preserving 3-CNF with O(n+m) variables and clauses. A merely polynomial
-circuit does not preserve the required exponent. The current finite renumbering is noncomputable;
-a concrete binary compiler and construction runtime must also be proved.
-Then transfer the explicit fixed-width SAT-counting hypothesis to exact
-optimisation, optimal-assignment counting and witness recovery, accounting
-for time and space. Keep floor-counting bijections distinct from counting
-nonzero-conflict optima in the three applications.
+Next obligation: supply the rational-domain and coordinate-predicate encoding
+bridge just described. Reuse `LocalPredicateCircuit.domains_cnf`; do not repeat
+the truth-table synthesis, validity, assignment bijection, balanced population
+counting or comparator. Its fixed-width code-domain size theorem is complete.
+The current finite renumbering is noncomputable; a concrete binary compiler
+and construction runtime must still be proved. Then transfer the explicit
+fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment
+counting and witness recovery, accounting for time and space. Keep floor-counting
+bijections distinct from nonzero-conflict optimum counts in the applications.
 
 The rational-witness/NP-completeness milestone is complete; do not repeat
 semantic contact refinement, determinant bounds, certificate encoding, verifier
