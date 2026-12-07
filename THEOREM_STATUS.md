@@ -30,6 +30,15 @@ For one sweep with nonzero pivot of width w and incoming column widths at most c
 visits by w(17c+2), independently of the number of exact visits. Across turns,
 c measures the transformed column or row. The global multiplier budget and machine runtime remain open.
 
+On a two-row family, the first column sweep copies one odd factor into all
+n targets of the perpendicular sweep. Each target halves the pivot and costs
+b+24 multiplier bits. `SmithMixedLower.perpendicular_mixed_budget` gives
+n(b+24) for both these visits and the complete perpendicular trace.
+`SmithMixedLower.input_length` gives the exact original
+wire length n²+10n+2b+19. Setting b=n² proves in `no_linear_mixed_budget`
+that the nondividing visits alone exceed any fixed multiple of the input
+length. The theorem concerns the multiplier charges of one computed sweep.
+
 For two rows and at least one column, `SmithMinorFamily.twoRow_column_numerator`
 identifies pivot times bottom entry with the original two-column determinant
 even when the first reducer uses Euclidean steps. If the midpoint pivot divides

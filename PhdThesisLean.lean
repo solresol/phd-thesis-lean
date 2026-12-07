@@ -26,6 +26,7 @@ import PhdThesisLean.SmithMinorFamily
 import PhdThesisLean.SmithCrossMinorFamily
 import PhdThesisLean.SmithRepeatedPairGrowth
 import PhdThesisLean.SmithExposureLower
+import PhdThesisLean.SmithMixedLower
 import PhdThesisLean.SmithOriginalMinorObstruction
 import PhdThesisLean.SmithPivotMinors
 import PhdThesisLean.AllDifferent

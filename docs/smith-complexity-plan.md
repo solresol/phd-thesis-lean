@@ -3018,3 +3018,52 @@ Consulted the repository's 21 November Sydney human-review record and its
 square controller and an arithmetic cost model. The local result here
 follows from the project's signed Euclidean trace. A newer Smith-specific
 weekly review was unavailable in the checkout. [Ji v2](https://arxiv.org/html/2607.22524v2).
+
+### Successive strict halvings in one computed sweep (8 December 2026 Sydney)
+
+The first open obligation is
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The input charges unary dimensions and framed signed binary entries. The
+output includes S, U, V and both integer inverses. A uniform upper bound
+must account for transformed targets through successive passes and stages.
+
+Can one large input coefficient pay for strict reductions only once?
+In the 7 December candidate take k=2^b, K=2k+1 and D=2^n. The columns are
+((2K+1)D,2D) followed by (0,2^i) for i=n−1 down to 0. The first column
+reducer uses quotients K and −2. Its pivot row at the turn has first entry
+−D and remaining entries K·2^i. In the perpendicular sweep, the pivot
+magnitude goes from 2·2^i to 2^i at the corresponding target. The gcd identity
+gives the next pivot magnitude. Preservation of every unvisited column
+supplies the induction hypothesis for the next actual reducer state.
+
+`SmithMixedLower.halving_sweep_budget` proves the charge for any list
+indexed by distinct nonpivot targets with this pattern of magnitudes.
+`perpendicular_mixed_budget` proves that the mixed-visit charge and the
+budget of the entire computed perpendicular trace both equal n(b+24), using
+the single-visit theorem from c216297. `input_length`
+counts both dimension headers and every field, giving n²+10n+2b+19.
+With b=n² the input uses 3n²+10n+19 bits while the mixed visits cost
+n³+24n. Thus `no_linear_mixed_budget` rules out every constant multiple
+of input length for the nondividing visits alone. The six earlier replays
+can now be retired as evidence for this formula. The empty list of targets
+is included at n=0. The decomposition and its integral transformations are
+the existing ones. The result measures emitted multipliers in a single turn.
+
+The latest separate Smith review located was the 21 November Sydney review
+recorded above. A newer weekly report was unavailable in the checkout, fetched main history,
+visible room messages and targeted searches of Library and Drive. On 7 December UTC, a targeted
+recheck of Ji v2, Theorem 2.1 and §§6.2, 7.4, confirmed that it bounds an
+arithmetic trace and output size for a nonsingular square Kannan–Bachem
+implementation. Structural operations lie outside that trace. Its
+determinant argument transfers a width bound to its recursive call. The
+current proof uses this project's rectangular reducer directly. The pinned
+`MachineCompositionRuntime.compositionMachine_outputsInTime` takes
+time-bounded runs of both components as premises.
+[Ji, arXiv:2607.22524v2, accessed 7 December 2026 UTC](https://arxiv.org/html/2607.22524v2).
+
+The next upper-bound attempt should allow a large incoming target coefficient
+to be charged once per strict drop. The pivot-width credit controls the
+number of drops. An original-input bound on the maximum transformed target
+width across later turns and a transfer bound between stages remain open.
+Scanning, binary arithmetic, full output emission and optimizer composition
+still require a uniform machine proof.

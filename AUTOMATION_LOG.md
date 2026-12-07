@@ -10647,3 +10647,30 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
   Read stale13Nov local literature checkpoint; no new external artifact audit.
   No sibling/dependency/adapter/toolchain/schedule changes. Evidence in the
   7 December projectless `work/`; details and boundaries in THEOREM_STATUS.md.
+
+### 8 December 2026 Sydney — multiplier bits across successive Smith pivot halvings
+
+- Started from clean fetched main `1a720d1` with the generated branch
+  preserved. Asked whether the pivot-width decrease could pay for all
+  nondividing visits with a linear allowance in the original input length.
+  Reused the exact single-visit result at `c216297`.
+- Proved the induction on distinct targets in `SmithMixedLower.halving_sweep_budget`
+  using gcd magnitude and preservation of unvisited rows. Applied it to
+  the two-row family reached after the first column sweep. The exact mixed
+  cost and the whole perpendicular trace budget are n(b+24), on
+  n²+10n+2b+19 input bits. Taking b=n² disproves a linear allowance for
+  these visits. It leaves polynomial upper bounds and machine time open.
+- Checked the saved runtime with `source /workspace/shared/theorem-provers/env.sh`
+  and `python3 /workspace/shared/theorem-provers/check.py`. Used the guarded
+  pinned Lake build, the source token scan, and in-module `#print axioms`
+  for `halving_sweep_budget`, `turn_row`, `perpendicular_mixed_budget`,
+  `input_length` and `no_linear_mixed_budget`. The combined
+  `lake build PhdThesisLean.SmithMixedLower PhdThesisLean` passed all
+  9,397 jobs. A separate import audited the same five theorems plus
+  `polynomial_budget_iff` and `decompose_valid`. Each reported only
+  propext, Classical.choice and Quot.sound. Both edited Lean files passed
+  the prohibited-token scan.
+- The latest available separate review was 21 November Sydney. Its closest
+  source, Ji v2, was rechecked on 7 December UTC. Next bound the widths
+  of transformed targets reused across turns and their transfer between
+  diagonal stages. Details and source are in the Smith proof plan.
