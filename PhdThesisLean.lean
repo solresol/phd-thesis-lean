@@ -227,3 +227,4 @@ import PhdThesisLean.CountingCircuitCNF
 import PhdThesisLean.BalancedPopulationCount
 import PhdThesisLean.PopulationThreshold
 import PhdThesisLean.LocalPredicateCircuit
+import PhdThesisLean.RationalDomainCNF

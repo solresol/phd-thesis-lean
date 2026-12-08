@@ -10726,3 +10726,82 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
   `polynomial_budget_iff`. Each used only propext, Quot.sound and, where
   needed, Classical.choice. A comment-aware prohibited-token scan covered
   all 271 project Lean sources, with zero matches.
+
+
+### 9 December 2026: rational-domain threshold 3-CNF bridge
+
+`RationalDomainCNF` closes the representation gap between the thesis's listed
+rational domains/coordinate predicates and the previous Boolean code-domain
+construction. `alphabet_length` identifies the deduplicated palette length with
+the cardinality of the union of domains. `code_injective` and `decode_code`
+prove a q-bit indicator encoding and its executable inverse for every palette
+value when that union has at most q elements. q need not be minimal: unused
+code bits are excluded by domain guards. Using q bits instead of a logarithmic
+width preserves the required linear size because q is fixed in the thesis.
+
+`valueEquiv` and `domainEquiv` give explicit inverse maps on rational values
+and assignments. Duplicate domain-list entries do not multiply assignments.
+`Cost.compile_arity` expands each coordinate occurrence to q Boolean wires;
+`Cost.compile_correct` proves exact predicate semantics on encoded rational
+assignments. Repeated coordinates, repeated predicate occurrences and unused
+variables are retained. The original predicate is supplied as a truth table
+function on its ordered coordinate values; no machine cost for accessing that
+function is assumed or proved.
+
+`encoding_correct`, `encoding_unique_extension` and `thresholdEquiv` connect
+the actual circuit acceptance, unique gate extension and threshold-restricted
+assignment bijection. `rational_cnf` now starts directly from rational domains
+whose union has at most q elements and m predicates of coordinate arity at
+most a. Writing H=(4*2^max(q,aq)+23)(n+m)+11, it proves at most nq+H variables,
+at most 4H+1 clauses of width at most three, and exactly as many CNF models as
+original rational assignments of cost at most t. This is O(n+m) for fixed q,a.
+Empty domains, n=0, q=0, zero-arity predicates and arbitrary thresholds are
+included. Nonempty domains are not needed for this encoding theorem.
+
+This completes the finite-domain counting-preserving threshold 3-CNF size
+obligation in `complexity-regimes/eth-addendum.tex`,
+`prop:sparse-compiled-subexp`. The proposition itself remains **Partial**.
+Next: concrete binary numbering, explicit truth-table/input serialization and
+compiler machine time, charging rational comparisons, code construction,
+truth-table access and clause emission. The indexed CNF still uses the prior
+noncomputable `Fintype.equivFin`; the temporary test exporter supplies no
+formal replacement or machine theorem. Explicit-counter optimisation,
+optimal-assignment counts, recovery and time/space transfers remain open,
+followed by sampling and the three applications. No external counter hypothesis
+is used here and no ETH-refutation or external-artifact verification is claimed.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+The fixed-length code and local predicate step matches the proposition's
+proof. No mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,402 jobs). Independent type/axiom audit of
+all 30 new public declarations and the two earlier positive-dimension rational
+NP-completeness endpoints gives 27 standard-only and five axiom-free reports.
+Only `propext`, `Classical.choice`, `Quot.sound` occur. Full-build reports are
+1,741 standard-only and 42 axiom-free; all 557 warnings are inherited, with none
+from the new module. All 272 project/adapter Lean sources pass the prohibited-
+token scan. All ten dependency pins and tracked sources are unchanged/clean.
+
+Six kernel-checked examples include two universal endpoints. Independent Python
+evaluation checks 175 actual emitted circuits on 2,770 complete Boolean inputs,
+1,032,513 unique gate extensions and 162 accepted extensions, comparing counts
+with direct set-valued rational-domain enumeration. It also checks actual
+clauses, alphabet union, padding, widths, chronological indices, linear size,
+duplicate domain entries, empty domains, repeated predicates/coordinates,
+nonintegral negative/positive values, and thresholds through 1,024. Failed
+intermediate elaborations are excluded from validation evidence.
+
+Started clean at `f94d3ca`, fetched and fast-forwarded `749ff30`, preserving
+upstream Smith work. Predecessor CI 47912305732 passed; no separate run for
+fetched `749ff30` was found. The full local build includes that work. Read the
+historical 13 November literature checkpoint (26 days old); no fresh literature
+search or external compatibility audit is claimed. Thesis, sibling repositories,
+dependencies, adapters, toolchain and schedules are unchanged. Evidence is in
+the 9 December projectless `work/`: `target-build.log`, `full-build.log`,
+`BridgeAudit.lean`, `final-axiom-audit.log`, `BridgeExamples.lean`,
+`circuits.jsonl`, `check_bridge.py`, `oracle.log`, source/dependency audits and
+`validation-summary.json`.

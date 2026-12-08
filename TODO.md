@@ -531,20 +531,24 @@ source hash and separate semantic, size and machine milestones.
   composing them with the population threshold (`LocalPredicateCircuit`).
   Exact local gate count 4*2^k−3; O(n+m) variables/clauses for fixed code width
   and Boolean arity, unique gate extensions and a domain-assignment bijection.
-- [ ] Bridge the original explicitly listed rational domains (union size ≤q)
-  to injective fixed-width codes, and coordinate-arity ≤a predicates to
-  Boolean-arity ≤ab tables. Then prove binary compilation machine runtime.
+- [x] Bridge the original explicitly listed rational domains (union size ≤q)
+  to injective q-bit codes, and coordinate-arity ≤a predicates to Boolean
+  tables on at most aq bits (`RationalDomainCNF.rational_cnf`). Exact counts,
+  unique extensions and O(n+m) CNF size now start from rational value domains.
+- [ ] Supply concrete binary numbering/serialization and prove the complete
+  rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
 - [ ] Prove uniform sampling and the three compiler applications, retaining
   sample multiplicities and the distinct counting notions.
 
-Next obligation: supply the rational-domain and coordinate-predicate encoding
-bridge just described. Reuse `LocalPredicateCircuit.domains_cnf`; do not repeat
-the truth-table synthesis, validity, assignment bijection, balanced population
-counting or comparator. Its fixed-width code-domain size theorem is complete.
-The current finite renumbering is noncomputable; a concrete binary compiler
-and construction runtime must still be proved. Then transfer the explicit
+Next obligation: supply concrete binary numbering/serialization and a machine
+construction-time theorem for the rational-domain threshold compiler. Reuse
+`RationalDomainCNF.rational_cnf`; the representation bridge, truth-table
+synthesis, validity, balanced counting, comparison and exact counts are complete.
+The finite renumbering still uses noncomputable `Fintype.equivFin`. Charge input
+parsing, rational comparisons, code construction, truth-table access and clause
+emission on the actual encoding. Then transfer the explicit
 fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment
 counting and witness recovery, accounting for time and space. Keep floor-counting
 bijections distinct from nonzero-conflict optimum counts in the applications.
