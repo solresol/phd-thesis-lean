@@ -7,11 +7,12 @@ whose off-diagonal entries vanish. It does **not** compute those matrices. The
 remaining target is a uniform polynomial-time algorithm, measured in encoded bits,
 not a theorem assuming its own runtime witness.
 
-Latest weekly human-literature review:
-[13 November 2026 UTC checkpoint](2026-11-06-literature-review.md#13-november-2026-checkpoint). No usable new source
-was located for the forward-map prefix invariant or uniform-machine obligation.
-Ji's nonsingular-square arithmetic scope and the prior interface limits remain;
-continue controlled-growth work without reopening completed scalar machines.
+The latest standalone weekly literature checkpoint is dated
+[13 November 2026 UTC](2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The [22 November entry](#an-additive-target-across-all-sweep-pairs-and-stages-22-november-2026-utc)
+records findings from the 21 November Sydney review. Neither review identified
+a source proving the rectangular forward-map prefix invariant or the uniform
+machine bound for this controller.
 
 The [12 November computed-trace reduction](#computed-trace-growth-reduction-12-november-2026-utc)
 proves that a polynomial transformed-entry prefix width suffices for all five
@@ -3067,3 +3068,57 @@ number of drops. An original-input bound on the maximum transformed target
 width across later turns and a transfer bound between stages remain open.
 Scanning, binary arithmetic, full output emission and optimizer composition
 still require a uniform machine proof.
+
+### A full multiplier and output bound in dimension two (9 December 2026 Sydney)
+
+The first open obligation on main `f94d3ca` is
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+Here s counts both terminated unary dimensions and every signed, framed
+binary entry. The missing invariant must pay for target widths after pivot
+changes and transfer to every later diagonal stage. Both suggested results
+for an exact first turn and the quadratic second-pivot family were already
+checked at `e95af3b` and `f846849`.
+
+For a 2×2 input with rows (a,x) and (b,y), use one allowance H bounding all
+four magnitudes and |a||y|+|b||x|. In a Euclidean step with a,b nonzero, let
+q and r be the truncating quotient and remainder. The columns of the selected
+pair evolve as (a,b) ↦ (b,−r) and (x,y) ↦ (y,qy−x). Since
+|r|+|b||q|=|a|, the triangle inequality shows that the unsigned sum of cross
+products cannot increase through these signed exchanges. At termination this
+bounds the magnitude of the new pivot-row coordinate times gcd(a,b). The
+last exchange is handled directly. The lemma `gcdTrace_pivot_scaled` holds
+for any chosen row pair in an ambient rectangle. Exact division keeps the
+pivot row fixed. A zero incoming pivot with nonzero target swaps the rows
+with a sign, and a zero target leaves the entries fixed.
+
+After a 2×2 sweep, the cleared entry makes the new sum of absolute determinant
+products equal to the magnitude of the original signed determinant. This
+bounds the remaining diagonal entry when the new pivot is nonzero. Transpose
+and repeat with the same H. Each row or column sweep now costs at most
+18w+1 multiplier bits if the initial magnitudes and cross-product sum are
+below 2^w. At w=2s+1 this holds for every original input. The first isolator
+uses at most s+1 actual pairs, including seeding and its terminating pass.
+The final position has no targets in either direction. Thus all additions
+together cost at most B=(s+1)(36(2s+1)+2).
+
+`SmithTwoByTwoBudget.decompose_prefix_bound` gives magnitude at most 2^(s+B)
+for every entry of S, U, V and both inverses at every addition prefix.
+Their 20 signed fields and all headers and frames occupy at most
+80(s+B+1)+145 bits by `decompose_output_length`. These results include
+singular and all-zero 2×2 matrices. The dimension-independent missing-stage
+and empty-matrix theorems continue to apply as before. The next open case
+is a third column: a column exchange can then change minors involving a
+column outside the pair. The signed pivot-coordinate bound and the existing
+target-numerator identity give two estimates to test together there. A
+general growth invariant, a bit-costed machine and the optimizer composition
+are still required.
+
+The newest weekly Smith findings located in the checkout were the 21 November
+Sydney review summarized in the 22 November entry above. The latest standalone
+checkpoint was 13 November. On 8 December UTC, a targeted reading of Ji v2,
+Theorem 2.1 and §§6.2 and 7.4, confirmed that its work and output bounds are
+for a nonsingular square Kannan–Bachem algorithm. Its arithmetic trace omits
+structural costs. The 2×2 bound here follows from this project's signed
+reducer and includes zero determinants. The pinned dependency's
+`MachineComposition.compositionMachine_outputsInTime` takes time bounds for
+both component machines as hypotheses. [Ji, arXiv:2607.22524v2, 1 August 2026](https://arxiv.org/html/2607.22524v2).

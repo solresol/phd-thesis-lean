@@ -10699,3 +10699,30 @@ schedules are unchanged. Evidence is in the 6 December projectless `work/`:
   Historical13Nov literature checkpoint read;no new compatibility audit.
   No thesis/sibling/dependency/adapter/toolchain/schedule edits.
   Evidence:8December projectless work/; details in THEOREM_STATUS.md.
+
+### 9 December 2026 Sydney — complete 2×2 Smith multiplier and output bounds
+
+- Started on fetched main `f94d3ca` after verifying that the clean generated
+  branch was its ancestor. Read the 21 November Sydney Smith literature
+  findings preserved in the plan and rechecked Ji v2 on 8 December UTC.
+  Both suggested second-pivot results were already present. Asked whether
+  one original allowance could cover every mixed pass of a 2×2 input.
+- Tracked the second coordinate through each signed Euclidean exchange.
+  Bounding the four entries and the sum of absolute determinant products
+  survives each complete sweep and transposition, including zero pivots.
+  At original encoded length s, the complete trace costs at most
+  B=(s+1)(36(2s+1)+2) multiplier bits. The five-matrix wire uses at most
+  80(s+B+1)+145 bits. All ranks are included.
+- Used the shared `env.sh` and `python3 /workspace/shared/theorem-provers/check.py`
+  before Lean work and rechecked after the fast-forward. Used the guarded
+  pinned `lake build PhdThesisLean.SmithTwoByTwoBudget PhdThesisLean`.
+  The in-module audits cover `gcdTrace_pivot_scaled`, `crosses_budget`,
+  `decompose_budget`, `decompose_prefix_bound` and `decompose_output_length`.
+- Next test the scaled pivot-coordinate estimate against the target-numerator
+  identity when a third column lies outside the pair. General dimension,
+  uniform machine cost and the optimizer composition remain open.
+- The combined build passed all 9,399 jobs. A separate import audited the
+  five new theorem names above plus `decomposeTrace_valid` and
+  `polynomial_budget_iff`. Each used only propext, Quot.sound and, where
+  needed, Classical.choice. A comment-aware prohibited-token scan covered
+  all 271 project Lean sources, with zero matches.

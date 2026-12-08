@@ -25,7 +25,8 @@ does not enable or modify any schedule.
 
 ## Active target: polynomial-bit-complexity Smith decomposition
 
-Latest source-backed review: [13 November 2026 checkpoint](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The latest standalone weekly checkpoint is dated [13 November 2026](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The plan also records [21 November Sydney review findings and the 22 November source check](docs/smith-complexity-plan.md#an-additive-target-across-all-sweep-pairs-and-stages-22-november-2026-utc).
 Review Ji's existing Kannan–Bachem artifact before duplicating its proof
 architecture; its nonsingular-square arithmetic model does not close our
 rectangular encoded-machine target. The headline status remains partial.
@@ -208,6 +209,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the actual multiplier charge of just the nondividing visits in one sweep by w(17c+2) for initial pivot width w and maximum incoming column width c (`SmithMinorFamily.mixedBudget_le`). Bounding the widths of subsequent arms in original input bits remains open.
 - [x] Compute the exact multiplier bits for a strict pivot halving against an odd multiple of the new pivot (`SmithMultiplierBudget.halving_visit_budget`). Cumulative charges across successive mixed visits remain open.
 - [x] Compute the charge of a whole sweep of successive halvings. For every constant there is a two-row input whose nondividing visits alone cost more than that constant times its encoded length (`SmithMixedLower.no_linear_mixed_budget`).
+- [x] Bound the complete multiplier budget, all five prefix matrices and the serialized output for arbitrary signed 2×2 inputs, including singular ones (`SmithTwoByTwoBudget.decompose_budget`, `decompose_prefix_bound`, `decompose_output_length`). All passes share one allowance from the original four entries.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded
