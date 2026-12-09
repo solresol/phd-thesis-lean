@@ -263,12 +263,11 @@ theorem dense_rowTrace_prefix_minor_bits (A : Dense) (k t : ℕ)
       det_zero_of_not_injective _ g f hg]
     simp
 
-/-- In two rows even a nonexact first reducer preserves the signed numerator
-of every bottom entry at the column midpoint. -/
-theorem twoRow_column_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1)) :
-    (SmithSweep.clearActiveColumn Q 0).S 0 0 * (SmithSweep.clearActiveColumn Q 0).S 1 l =
-      Q.S 0 0 * Q.S 1 l - Q.S 0 l * Q.S 1 0 := by
-  let g : Fin 2 → Fin (n+1) := ![0,l]
+/-- A two-row column sweep preserves the signed minor of every column pair. -/
+theorem twoRow_column_minor {n : ℕ} (Q : State 2 (n+1)) (j l : Fin (n+1)) :
+    let M := SmithSweep.clearActiveColumn Q 0
+    M.S 0 j * M.S 1 l - M.S 0 l * M.S 1 j = Q.S 0 j * Q.S 1 l - Q.S 0 l * Q.S 1 j := by
+  let g : Fin 2 → Fin (n+1) := ![j,l]
   have h := run_minor_closed Q 0 1 (by decide) _
     (reducer_rowPair Q 0 1 (by decide) 0) id g Function.injective_id
     (by simp)
@@ -276,9 +275,17 @@ theorem twoRow_column_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1)) :
     simp [SmithSweep.clearActiveColumn, activeRows, List.finRange_succ, List.finRange_zero,
       SmithSweep.sweepRows]
   rw [reduceRowsTrace_run, ← hmid] at h
+  simpa [Matrix.det_fin_two, g] using h
+
+/-- In two rows even a nonexact first reducer preserves the signed numerator
+of every bottom entry at the column midpoint. -/
+theorem twoRow_column_numerator {n : ℕ} (Q : State 2 (n+1)) (l : Fin (n+1)) :
+    (SmithSweep.clearActiveColumn Q 0).S 0 0 * (SmithSweep.clearActiveColumn Q 0).S 1 l =
+      Q.S 0 0 * Q.S 1 l - Q.S 0 l * Q.S 1 0 := by
+  have h := twoRow_column_minor Q 0 l
   have hz := SmithSweep.clearActiveColumn_clears Q 0 (by decide) (by omega) 1 (by decide)
   change (SmithSweep.clearActiveColumn Q 0).S 1 0 = 0 at hz
-  simpa [Matrix.det_fin_two, g, hz] using h
+  simpa only [hz, mul_zero, sub_zero] using h
 
 /-- Exact divisibility is needed only on the midpoint row. The perpendicular
 sweep then leaves the bottom entries unchanged, preserving their numerators. -/
@@ -302,7 +309,8 @@ private theorem abs_mul_lt_width (a b : ℤ) :
   rw [Int.natAbs_mul, pow_add]
   exact Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self _) (Nat.lt_size_self _)
 
-private theorem sweepRows_append (Q : State m n) (r : Fin m) (j : Fin n)
+/-- Splitting the ordered target list replays the same two successive sweeps. -/
+theorem sweepRows_append (Q : State m n) (r : Fin m) (j : Fin n)
     (xs ys : List (Fin m)) :
     SmithSweep.sweepRows Q r j (xs ++ ys) =
       SmithSweep.sweepRows (SmithSweep.sweepRows Q r j xs) r j ys := by

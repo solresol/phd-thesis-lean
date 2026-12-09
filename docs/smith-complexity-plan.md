@@ -3122,3 +3122,64 @@ structural costs. The 2×2 bound here follows from this project's signed
 reducer and includes zero determinants. The pinned dependency's
 `MachineComposition.compositionMachine_outputsInTime` takes time bounds for
 both component machines as hypotheses. [Ji, arXiv:2607.22524v2, 1 August 2026](https://arxiv.org/html/2607.22524v2).
+
+### Transfer through a third column across repeated passes (10 December 2026 Sydney)
+
+The first open growth theorem on live main `fe125c9` asks for
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The input length s counts two terminated unary dimensions and every signed
+binary field in row-major order. A matrix of dimensions m × n costs
+m+n+2+Σ(2·size(|z|)+2) bits. Each computed addition contributes
+1+size(|multiplier|) to the budget. The outstanding invariant must bound
+the total charge across changes of sweep direction and diagonal stage.
+
+After one sweep pair the top row of a two-row state has a pivot p followed
+by zeros. Let yᵢ be a trailing bottom entry and Dᵢ = |p|·|yᵢ|. This is the
+absolute determinant of the pivot column and column i. The next row operation
+preserves every such determinant. It also preserves the zero determinant of
+any two trailing columns. During the perpendicular sweep, follow the minor
+of the changing pivot column and a target still to come. At a nondividing
+visit to an earlier column, the scaled Euclidean coordinate inequality applies
+to these minors. Its term involving the two trailing columns vanishes.
+An exact visit leaves the pivot minor fixed. At the target itself, the
+signed numerator identity turns the tracked minor into the new pivot times
+the bottom target. The remaining visits leave that target fixed and can
+only decrease the pivot magnitude.
+
+Thus `SmithOutsideMinor.cross_scaledTail` gives
+Dᵢ′ ≤ Dᵢ · ∏_{j visited before i} max(1,Dⱼ) for a complete pair beginning
+with a nonzero pivot and cleared top row. Every term on the right is measured
+before either sweep. The first trailing minor cannot grow. If it has at most
+w bits and the second begins with at most d bits, the second has at most
+d+tw bits after t more pairs. This holds for any number of columns to their
+right.
+
+The seed is a separate case. Its entries and minors have the existing
+W = 81s³+20s²+9s+1 bit bound. A zero seed already finishes isolation.
+A nonzero seed allows at most s further pairs. Consequently the two
+bottom entries in columns 1 and 2 (counting from 0) after full isolation
+have widths at most W and (s+1)W, for every signed 2×N input with N ≥ 3.
+On a 2×3 input these are the entire remaining row. The last-stage sweep
+bound gives at most (17s+18)W+2 multiplier bits, including the extra
+zero-clearing pass when a nonzero second pivot is seeded. Both singular
+and full-row-rank inputs are covered.
+
+Next bound the lower entry of the pivot column after each mixed pass of
+a 2×3 input. It is an operand of the next row reduction and the two trailing
+minor estimates do not bound it. Together with bounds on the top targets at
+the midpoint this would enable an estimate of the first isolator's actual
+charges. In the perpendicular sweep, that lower pivot coordinate starts at
+zero. Apply the scaled Euclidean estimate to it at each of the two visits,
+using the new trailing bounds and the midpoint numerator identity. The
+general-dimensional budget, full encoded machine and optimizer composition
+remain open. The earlier suggestions with a divisible midpoint
+and with the second-pivot lower-bound family were already proved on main.
+
+The latest weekly Smith findings located in the checkout are the 21 November
+Sydney review recorded above and the 13 November standalone checkpoint. A
+targeted reading on 9 December UTC confirmed that Ji's Theorem 2.1 concerns
+a nonsingular square Kannan–Bachem computation. Section 6.2 excludes
+structural costs from its arithmetic bound. This run uses the project's
+own signed reducer and minor replay. The dependency's
+`compositionMachine_outputsInTime` still requires time-bounded runs for
+each component. [Ji, arXiv:2607.22524v2, 1 August 2026](https://arxiv.org/html/2607.22524v2)

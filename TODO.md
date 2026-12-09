@@ -210,6 +210,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Compute the exact multiplier bits for a strict pivot halving against an odd multiple of the new pivot (`SmithMultiplierBudget.halving_visit_budget`). Cumulative charges across successive mixed visits remain open.
 - [x] Compute the charge of a whole sweep of successive halvings. For every constant there is a two-row input whose nondividing visits alone cost more than that constant times its encoded length (`SmithMixedLower.no_linear_mixed_budget`).
 - [x] Bound the complete multiplier budget, all five prefix matrices and the serialized output for arbitrary signed 2×2 inputs, including singular ones (`SmithTwoByTwoBudget.decompose_budget`, `decompose_prefix_bound`, `decompose_output_length`). All passes share one allowance from the original four entries.
+- [x] Bound the first two bottom entries left by full first isolation on every two-row input with at least three columns. On 2×3 inputs this bounds the entire second-stage multiplier charge in the original encoded length, including mixed and zero pivots (`SmithOutsideMinor.dense_isolate_two_tail`, `twoByThree_second_isolate_budget`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

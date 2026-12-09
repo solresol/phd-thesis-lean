@@ -10805,3 +10805,35 @@ the 9 December projectless `work/`: `target-build.log`, `full-build.log`,
 `BridgeAudit.lean`, `final-axiom-audit.log`, `BridgeExamples.lean`,
 `circuits.jsonl`, `check_bridge.py`, `oracle.log`, source/dependency audits and
 `validation-summary.json`.
+
+### 10 December 2026 Sydney — Smith transfer through a third column
+
+- Started from clean live `fe125c9`, preserving the generated `work` branch.
+  Both proposed exact-midpoint tasks and the complete 2×2 result were present.
+  Asked how the determinant of the pivot and a later target changes as the
+  controller processes other columns.
+- Replayed outside minors as coordinates in the signed Euclidean reducer.
+  After a top row is cleared, the determinants between trailing columns
+  vanish. Combining the resulting pivot estimate with the target numerator
+  transports each scaled bottom entry through a full pair using only earlier
+  trailing entries. The first stays bounded through every pass, and the
+  second gains at most the first's width per pass. Handled the zero seed
+  separately using the checked seeding-pair bound.
+- `cross_scaledTail`, `crosses_two_tail` and `dense_isolate_two_tail` give
+  cubic and quartic wire-length bounds for the first two bottom targets of
+  every 2×N input with N ≥ 3. `twoByThree_second_isolate_budget` pays for
+  the actual complete second isolator on 2×3 inputs of every rank.
+- Next control the lower pivot coordinate used by the first isolator's
+  repeated row reductions. Its charges, arbitrary-dimensional growth,
+  uniform machine time and the final optimizer composition remain open.
+- Sourced `/workspace/shared/theorem-provers/env.sh` and ran the shared
+  `check.py` before proof work, including after selecting live main.
+  Guarded Lean 4.35.0 `lake build PhdThesisLean.SmithMinorFamily
+  PhdThesisLean.SmithOutsideMinor PhdThesisLean DiscreteMetricRegression`
+  passed all 9,403 jobs on the final sources. A separate `lake env lean`
+  import audited eight new or newly exposed theorem declarations plus
+  `decomposeTrace_valid`, `polynomial_budget_iff` and
+  `rhoMax_rational_smith`. All eleven reported only standard Lean axioms
+  from `propext`, `Classical.choice` and `Quot.sound`. The comment-aware
+  prohibited-token scan passed across 273 project and adapter Lean files.
+  The three configuration hashes and all ten dependency revisions matched.
