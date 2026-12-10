@@ -536,20 +536,24 @@ source hash and separate semantic, size and machine milestones.
   to injective q-bit codes, and coordinate-arity ≤a predicates to Boolean
   tables on at most aq bits (`RationalDomainCNF.rational_cnf`). Exact counts,
   unique extensions and O(n+m) CNF size now start from rational value domains.
-- [ ] Supply concrete binary numbering/serialization and prove the complete
-  rational-domain threshold compiler machine runtime.
+- [x] Supply executable consecutive numbering and canonical binary CNF output
+  (`CircuitBinaryCNF.rational_binary_cnf`), preserving exact counts and proving
+  parser round trips plus a bound on the complete binary output length.
+- [ ] Encode explicit input/truth tables and prove the complete rational-domain
+  threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
 - [ ] Prove uniform sampling and the three compiler applications, retaining
   sample multiplicities and the distinct counting notions.
 
-Next obligation: supply concrete binary numbering/serialization and a machine
-construction-time theorem for the rational-domain threshold compiler. Reuse
-`RationalDomainCNF.rational_cnf`; the representation bridge, truth-table
-synthesis, validity, balanced counting, comparison and exact counts are complete.
-The finite renumbering still uses noncomputable `Fintype.equivFin`. Charge input
-parsing, rational comparisons, code construction, truth-table access and clause
-emission on the actual encoding. Then transfer the explicit
+Next obligation: serialize the explicit rational-domain input and predicate
+truth tables, then prove the compiler's finite-machine construction time.
+Reuse `CircuitBinaryCNF.rational_binary_cnf`: concrete output numbering,
+canonical binary serialization, parser round trips, exact counts and output
+bit bounds are complete. `Cost.table` is still a supplied function, not an
+encoded machine input. Charge parsing, rational comparisons, code construction,
+finite truth-table access and clause emission on the actual encoding.
+Then transfer the explicit
 fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment
 counting and witness recovery, accounting for time and space. Keep floor-counting
 bijections distinct from nonzero-conflict optimum counts in the applications.

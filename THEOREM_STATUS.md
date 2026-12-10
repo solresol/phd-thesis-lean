@@ -1671,7 +1671,7 @@ are separately checked milestones; the conditional counting consequences remain 
 | Ordinary binary rational NP membership | Complete | `RationalRegressionNP.inNP` instantiates the pinned library NP class with arbitrary Boolean certificates, soundness for every word, the bound `12L³+9L+1`, and the complete polynomial-time machine. Pair tags are physically removed in `2S+2` transitions; composition transfers are charged. `accepts_original_iff` matches the rational threshold problem for every positive-row instance, including zero columns. |
 | Affine binary rational NP membership | Complete | `RationalAffineNP.inNP` uses original instance bits and arbitrary Boolean certificates, with bound `28(L+1)³+9(L+1)+1`. `RationalAffineData` physically inserts the unit column and increments the retained count in at most `10M+4` stage transitions. The complete parser, certificate validation, arithmetic and transfers have a polynomial clock in original combined bits; `accepts_original_iff` gives the affine objective exactly. |
 | Ordinary and affine binary rational NP-completeness | Complete | `RationalRegressionComplete.computableInPolyTime` executes the exact sparse-to-dense binary encoding bridge in `50000(L+1)^4` TM2 transitions, including record assembly and transfers. `ordinary_NPComplete` and `affine_NPComplete` compose existing hardness with the independently checked memberships. `RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete` enforce exactly the thesis dimension boundary r,d ≥ 1, with the same literal bits and verifier machines; `ordinary_accepts` and `affine_accepts` identify the original matrix objectives. |
-| `prop:sparse-compiled-subexp` | Partial | `RationalDomainCNF.rational_cnf` starts from explicitly listed rational domains with union size ≤q and coordinate predicates of arity ≤a. It constructs injective q-bit codes, preserves predicate occurrences and exact threshold counts, and gives unique gate extensions and O(n+m) variables/clauses for fixed q,a. This completes the finite-domain counting-preserving 3-CNF size obligation. Concrete binary numbering/serialization, compiler machine runtime, and explicit-counter optimisation/counting/recovery time/space transfers remain open. |
+| `prop:sparse-compiled-subexp` | Partial | `RationalDomainCNF.rational_cnf` starts from explicitly listed rational domains with union size ≤q and coordinate predicates of arity ≤a. It constructs injective q-bit codes, preserves predicate occurrences and exact threshold counts, and gives unique gate extensions and O(n+m) variables/clauses for fixed q,a. This completes the finite-domain counting-preserving 3-CNF size obligation. `CircuitBinaryCNF.rational_binary_cnf` now provides executable consecutive numbering, canonical binary output, parser round trips and a charged output-length bound with the same exact counts. Explicit input/truth-table encoding, compiler machine runtime, and explicit-counter optimisation/counting/recovery time/space transfers remain open. |
 | `cor:compiled-subexp-approx` and applications | Pending | Uniform sampling with multiplicities, error/failure bounds and bounded sampling runtime; signed clauses, list-colouring and positive Max-Cut instantiations, with floor counts distinguished from nonzero-conflict optima. |
 Correspondence: `RationalWitnesses.loss_eq_thesis` identifies the Lean objective
 with `sum_i |y_i - (A beta)_i|_p`. The proved semantic statements are stronger
@@ -4477,3 +4477,77 @@ the 9 December projectless `work/`: `target-build.log`, `full-build.log`,
 `BridgeAudit.lean`, `final-axiom-audit.log`, `BridgeExamples.lean`,
 `circuits.jsonl`, `check_bridge.py`, `oracle.log`, source/dependency audits and
 `validation-summary.json`.
+
+
+### 10 December 2026: executable circuit numbering and canonical binary CNF
+
+`CircuitBinaryCNF` closes the concrete output-representation obligation for
+`prop:sparse-compiled-subexp`. `numbering` recursively extends a supplied input
+bijection, assigns each fresh gate the next index, and preserves all original
+input indices (`numbering_input`). It is executable and does not use
+`Fintype.equivFin`. `numberedEquiv` and `numbered_count` preserve the accepting
+assignment bijection and count, including unused input variables.
+
+`Formula.encode` serializes the declared variable count, clause count, each
+clause length, literal signs and variable identifiers as a self-delimiting
+binary word. The variable-count header preserves unused variables, so a formula
+with no clauses still has the correct number of models. `decode_encode` and
+`decode_eq_some_iff` prove exact round trips and canonical acceptance; the parser
+rejects out-of-range identifiers, trailing bits and noncanonical natural frames.
+Empty formulas, empty clauses and zero variable counts are retained.
+
+`encode_length` charges the complete word. For N declared variables and M
+clauses of width at most three, the length is at most
+2 size(N) + 2 size(M) + 2 + M(6 size(N)+13).
+`rational_binary_cnf` applies the actual executable row-major input numbering
+and codec to the rational-domain threshold circuit. It retains exactly the
+original rational assignment count, at most nq+H variables, at most 4H+1
+width-three clauses, and the corresponding explicit binary-length bound,
+where H=(4*2^max(q,aq)+23)(n+m)+11. No domain or predicate occurrence is changed.
+
+This is a proved representation and output-size result, not a construction-time
+result. The full proposition remains **Partial**. The next obligation is explicit
+input/truth-table serialization and a finite-machine compiler proof charging
+parsing, rational comparisons, code construction, finite table access and clause
+emission. The current supplied `Cost.table` function is not an encoded machine
+input. The old noncomputable indexed CNF remains available but is not used to
+compute the new output. Counter-based optimisation, optimum counts, recovery,
+time/space transfers, sampling and the three applications remain open. No external
+counter assumption or ETH-refutation verification is claimed.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+The explicit binary output supplies the representation needed by the conditional
+counter transfer; linear variables/clauses and exact counts agree with the thesis.
+No mathematical discrepancy or thesis correction was needed.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,404 jobs). The separate type/axiom audit covers
+all 32 new explicit declarations and the two positive-dimension rational
+NP-completeness endpoints: 32 standard-only and two axiom-free reports.
+Only `propext`, `Classical.choice` and `Quot.sound` occur. Full-build reports
+are 1,748 standard-only and 42 axiom-free; 553 inherited warnings and none
+from the final new source. All 274 project/adapter Lean sources pass the
+prohibited-token scan; all ten dependency pins/tracked sources remain unchanged
+and clean. Initial failed elaborations are excluded from validation evidence.
+
+Twelve kernel-checked examples include three universal endpoints and nine
+concrete cases, including empty formulas/clauses, unused variables, trailing
+bits and an out-of-range literal. Independent Python checks 175 actual emitted
+binary formulas (10,672,115 bits), 2,770 complete inputs, 1,032,513 unique gate
+extensions and 162 accepted extensions. An independent canonical binary parser
+recovers exactly the emitted clauses and declared variable count. The direct
+rational-domain/count oracle, all wire ranges, clause widths and bit-length
+bounds agree. Universal Lean proofs establish the general result.
+
+Started clean at `fe125c9`, fetched and fast-forwarded `562e6d8`, preserving
+upstream Smith work. Exact predecessor/upstream CI runs 48153786059 and
+48382261666 passed. Read the historical 13 November literature checkpoint
+(27 days old); no fresh literature search or external-counter compatibility
+audit is claimed. Thesis, siblings, dependencies, adapters, toolchain and
+schedules are unchanged. Evidence is in the 10 December projectless `work/`:
+`target-build.log`, `full-build.log`, `BinaryAudit.lean`, `final-axiom-audit.log`,
+`BinaryExamples.lean`, `circuits.jsonl`, `check_binary.py`, `oracle.log`,
+source/dependency audits and `validation-summary.json`.

@@ -10837,3 +10837,33 @@ the 9 December projectless `work/`: `target-build.log`, `full-build.log`,
   from `propext`, `Classical.choice` and `Quot.sound`. The comment-aware
   prohibited-token scan passed across 273 project and adapter Lean files.
   The three configuration hashes and all ten dependency revisions matched.
+
+
+## 10 December 2026: canonical binary threshold CNF
+
+- Added default-imported `CircuitBinaryCNF`: executable consecutive gate/input
+  numbering, accepting-assignment equivalence, canonical binary CNF codec,
+  exact parser round trips/injectivity, and complete output bit-length bounds.
+  `rational_binary_cnf` composes with the existing rational-domain construction
+  and preserves its exact counts and O(n+m) variables/clauses.
+- This closes concrete output numbering/serialization and size. It does not
+  close explicit predicate-table input encoding, compiler machine time,
+  counter-based optimisation/counting/recovery, sampling or applications.
+  No counter assumption, new axiom or ETH-refutation verification claim.
+- Target/full builds pass (9,404 jobs). All 32 new explicit declarations plus
+  two earlier NP-completeness endpoints pass the separate audit, using only
+  standard axioms. Full audit: 1,748 standard-only/42 axiom-free; 553 inherited
+  warnings, none new. All 274 sources pass the prohibited-token scan; all ten
+  dependency pins/tracked sources remain unchanged and clean.
+- Twelve kernel examples pass. Independent parser and rational-count oracle
+  check 175 emitted binary formulas, 10,672,115 bits, 2,770 complete inputs,
+  1,032,513 gate extensions and 162 accepting extensions.
+- Clean fe125c9 fast-forwarded to 562e6d8; preserved upstream Smith work.
+  Predecessor and upstream CI passed. Thesis commit/hashes unchanged; statement
+  comparison found no discrepancy. Read historical 13 November literature
+  checkpoint (27 days old), without a fresh search or external artifact audit.
+  No sibling, thesis, dependency, toolchain, adapter or schedule changes.
+- Detailed correspondence and limitations are in THEOREM_STATUS; validation
+  evidence is in the 10 December projectless work directory. Failed intermediate
+  diagnostics are excluded. Next: encoded input/truth tables and finite-machine
+  compiler construction time.
