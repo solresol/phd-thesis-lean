@@ -230,3 +230,4 @@ import PhdThesisLean.PopulationThreshold
 import PhdThesisLean.LocalPredicateCircuit
 import PhdThesisLean.RationalDomainCNF
 import PhdThesisLean.CircuitBinaryCNF
+import PhdThesisLean.FiniteObjectiveInput

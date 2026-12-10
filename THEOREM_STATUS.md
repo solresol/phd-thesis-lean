@@ -1675,7 +1675,7 @@ are separately checked milestones; the conditional counting consequences remain 
 | Ordinary binary rational NP membership | Complete | `RationalRegressionNP.inNP` instantiates the pinned library NP class with arbitrary Boolean certificates, soundness for every word, the bound `12L³+9L+1`, and the complete polynomial-time machine. Pair tags are physically removed in `2S+2` transitions; composition transfers are charged. `accepts_original_iff` matches the rational threshold problem for every positive-row instance, including zero columns. |
 | Affine binary rational NP membership | Complete | `RationalAffineNP.inNP` uses original instance bits and arbitrary Boolean certificates, with bound `28(L+1)³+9(L+1)+1`. `RationalAffineData` physically inserts the unit column and increments the retained count in at most `10M+4` stage transitions. The complete parser, certificate validation, arithmetic and transfers have a polynomial clock in original combined bits; `accepts_original_iff` gives the affine objective exactly. |
 | Ordinary and affine binary rational NP-completeness | Complete | `RationalRegressionComplete.computableInPolyTime` executes the exact sparse-to-dense binary encoding bridge in `50000(L+1)^4` TM2 transitions, including record assembly and transfers. `ordinary_NPComplete` and `affine_NPComplete` compose existing hardness with the independently checked memberships. `RationalPositiveComplete.ordinary_NPComplete` and `affine_NPComplete` enforce exactly the thesis dimension boundary r,d ≥ 1, with the same literal bits and verifier machines; `ordinary_accepts` and `affine_accepts` identify the original matrix objectives. |
-| `prop:sparse-compiled-subexp` | Partial | `RationalDomainCNF.rational_cnf` starts from explicitly listed rational domains with union size ≤q and coordinate predicates of arity ≤a. It constructs injective q-bit codes, preserves predicate occurrences and exact threshold counts, and gives unique gate extensions and O(n+m) variables/clauses for fixed q,a. This completes the finite-domain counting-preserving 3-CNF size obligation. `CircuitBinaryCNF.rational_binary_cnf` now provides executable consecutive numbering, canonical binary output, parser round trips and a charged output-length bound with the same exact counts. Explicit input/truth-table encoding, compiler machine runtime, and explicit-counter optimisation/counting/recovery time/space transfers remain open. |
+| `prop:sparse-compiled-subexp` | Partial | `RationalDomainCNF.rational_cnf` starts from explicitly listed rational domains with union size ≤q and coordinate predicates of arity ≤a. It constructs injective q-bit codes, preserves predicate occurrences and exact threshold counts, and gives unique gate extensions and O(n+m) variables/clauses for fixed q,a. This completes the finite-domain counting-preserving 3-CNF size obligation. `CircuitBinaryCNF.rational_binary_cnf` now provides executable consecutive numbering, canonical binary output, parser round trips and a charged output-length bound with the same exact counts. `FiniteObjectiveInput.compile_correct` now supplies canonical binary input with explicit finite truth tables and exact objective-threshold counts; `compile_output_length` bounds binary output quadratically in complete input length for fixed q,a. Compiler machine runtime and explicit-counter optimisation/counting/recovery time/space transfers remain open. |
 | `cor:compiled-subexp-approx` and applications | Pending | Uniform sampling with multiplicities, error/failure bounds and bounded sampling runtime; signed clauses, list-colouring and positive Max-Cut instantiations, with floor counts distinguished from nonzero-conflict optima. |
 Correspondence: `RationalWitnesses.loss_eq_thesis` identifies the Lean objective
 with `sum_i |y_i - (A beta)_i|_p`. The proved semantic statements are stronger
@@ -4555,3 +4555,95 @@ schedules are unchanged. Evidence is in the 10 December projectless `work/`:
 `target-build.log`, `full-build.log`, `BinaryAudit.lean`, `final-axiom-audit.log`,
 `BinaryExamples.lean`, `circuits.jsonl`, `check_binary.py`, `oracle.log`,
 source/dependency audits and `validation-summary.json`.
+
+
+### 11 December 2026: finite predicate tables and binary compiler input
+
+`FiniteObjectiveInput` closes the explicit-input representation obligation for
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+`Predicate` stores an ordered coordinate list and an explicit list of true
+rational tuples. Membership gives its truth value. Duplicate table rows do not
+multiply assignments; repeated coordinate and predicate occurrences remain.
+Rows with the wrong arity or values outside the domains cannot affect valid
+assignments. They are allowed input data, not additional choices.
+
+`tabulate_correct` and `tabulate_cost` prove that a supplied mathematical
+predicate can be replaced by its table on the finite palette without changing
+any value or summed cost on the original domain product. `tabulate_count`
+preserves all threshold counts. `tuples_length` gives exactly q^k candidate
+rows for a palette of length q and arity k; `tabulate_rows_bound` gives the
+uniform bound (q+1)^a when k≤a, including q=0. This is a finite representation
+bridge, not a runtime assertion for evaluating arbitrary Lean functions.
+The actual compiler input supplies the finite tables directly.
+
+`Input.encode` serializes domain lists, coordinate indices, all true tuples,
+the rational offset C and the natural threshold t. The domain-list count is
+the variable count; indices are range-checked against it. All list frames and
+indices are binary, and rational signs/numerators/denominators are retained.
+`decode_encode`, `decode_eq_some_iff` and `encode_injective` prove exact
+canonical parsing. Trailing data, noncanonical natural/rational spellings and
+out-of-range coordinates are rejected. Empty domains, zero variables, zero-arity
+predicates and arbitrary natural thresholds are covered.
+
+`compile` is now a function from finite binary words to finite binary words.
+`compile_correct` composes input decoding, the finite-table interpretation,
+the existing rational-domain circuit and the canonical CNF output. It proves
+exactly as many models as original assignments with objective ≤C+t, with the
+same O(n+m) variable/clause bounds for fixed q,a and clauses of width at most
+three. The complete input length is charged by `input_length` and
+`predicate_length`; `input_counts_le` proves n+m≤L for the actual input word
+length L, even with empty domain lists. `compile_output_length` bounds the
+actual emitted word by (6K²+17K+2)(L+1)², where
+K=q+4(4*2^max(q,aq)+23)+45.
+
+The full thesis proposition remains **Partial**. These are proved executable
+representations, semantics and input/output size bounds. They do not prove
+compiler machine runtime. The next obligation is a finite-machine realization
+charging parsing, rational comparisons, palette/code construction, finite table
+lookup and clause emission on this encoding. The current Lean functions do not
+supply that bound. Explicit-counter optimisation, optimal counts, recovery and
+time/space transfers, then sampling and the three applications, remain open.
+No SAT-counter assumption was used, no external artifact compatibility was
+audited, and no ETH-refutation verification is claimed.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+Explicit true-tuple tables represent every bounded-coordinate predicate on the
+listed domains. The offset and threshold comparison match the thesis exactly.
+No mathematical discrepancy or thesis correction was needed.
+
+Validation: the targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,405 jobs). A separate type/axiom audit covers
+all 39 new explicit declarations and the two positive-dimension rational
+NP-completeness endpoints: 37 standard-only and four axiom-free reports.
+Only `propext`, `Classical.choice` and `Quot.sound` occur. Full-build reports
+are 1,749 standard-only and 42 axiom-free; 553 warnings are inherited, with none
+from the new module. All 275 project/adapter Lean sources pass the prohibited-
+token scan; all ten dependency pins/tracked sources remain unchanged and clean.
+Failed intermediate elaborations are excluded from validation evidence.
+
+Started clean at `e538ffc`, fetched and fast-forwarded `6886597`, preserving
+upstream Smith work. Exact predecessor/upstream CI runs 48476642757 and
+48620089016 passed. Read the historical 13 November literature checkpoint
+(28 days old); no fresh literature search or external-counter compatibility
+audit is claimed. Thesis, siblings, dependencies, adapters, toolchain and
+schedules are unchanged. Evidence is in the 11 December projectless `work/`:
+`target-build.log`, `full-build.log`, `InputAudit.lean`, `final-axiom-audit.log`,
+`InputExamples.lean`, `MalformedExamples.lean`, `circuits.jsonl`, `check_input.py`,
+`oracle.log`, source/dependency audits and `validation-summary.json`.
+
+Eleven kernel-checked examples and separate malformed-input executions pass.
+The latter reject every proper prefix of the selected input, a trailing bit,
+a noncanonical rational, an out-of-range coordinate and a zero denominator.
+Independent Python parses both input and output for 174 emitted formulas
+(43,779 input bits and 10,617,342 output bits). It checks 2,763 complete Boolean
+inputs, 1,031,344 unique gate extensions and 163 accepted extensions against
+direct rational-domain and finite-table enumeration. Actual clause widths,
+wire ranges, linear size, input count charges and both output-length bounds
+agree. Cases include duplicate domains/table rows, repeated coordinates and
+predicates, irrelevant/wrong-arity table rows, empty domains, zero variables,
+zero-arity predicates, negative/nonintegral rationals, padding and threshold
+1,024. These tests supplement the universal Lean proofs; they do not supply
+compiler machine runtime.

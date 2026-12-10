@@ -540,20 +540,26 @@ source hash and separate semantic, size and machine milestones.
 - [x] Supply executable consecutive numbering and canonical binary CNF output
   (`CircuitBinaryCNF.rational_binary_cnf`), preserving exact counts and proving
   parser round trips plus a bound on the complete binary output length.
-- [ ] Encode explicit input/truth tables and prove the complete rational-domain
-  threshold compiler machine runtime.
+- [x] Encode explicit finite predicate tables and rational-domain input
+  (`FiniteObjectiveInput`): canonical round trips, function-table semantics on
+  the domain product, exact threshold counts from binary input, and polynomial
+  binary output length in the complete input word.
+- [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
 - [ ] Prove uniform sampling and the three compiler applications, retaining
   sample multiplicities and the distinct counting notions.
 
-Next obligation: serialize the explicit rational-domain input and predicate
-truth tables, then prove the compiler's finite-machine construction time.
-Reuse `CircuitBinaryCNF.rational_binary_cnf`: concrete output numbering,
-canonical binary serialization, parser round trips, exact counts and output
-bit bounds are complete. `Cost.table` is still a supplied function, not an
-encoded machine input. Charge parsing, rational comparisons, code construction,
-finite truth-table access and clause emission on the actual encoding.
+Next obligation: prove the compiler's finite-machine construction time from
+`FiniteObjectiveInput.Input.encode` to the output of `compile`.
+Reuse `compile_correct` and `compile_output_length`: explicit input truth tables,
+canonical parsing, executable numbering, exact counts and complete input/output
+bit charges are proved. `tabulate` justifies replacing a mathematical predicate
+by its finite table; it does not supply a runtime bound for arbitrary Lean
+functions. The actual compiler input supplies those finite tables directly.
+Charge parsing, rational comparisons, code construction, finite table lookup
+and clause emission on these binary words. The current recursive parser and
+compiler are Lean functions, not yet verified finite machines.
 Then transfer the explicit
 fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment
 counting and witness recovery, accounting for time and space. Keep floor-counting

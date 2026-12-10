@@ -10884,3 +10884,31 @@ The shared runtime check passed. Pinned Lean/Lake 4.35.0 built
 `PhdThesisLean.SmithOutsideMinor` and the full `PhdThesisLean` library
 with the guarded runner. The library-source prohibited-token scan and
 `git diff --check` passed.
+
+## 11 December 2026 — explicit finite objective input
+
+Closed the input representation obligation in `FiniteObjectiveInput`: finite
+true-tuple predicates with semantic/table-count preservation; canonical binary
+input and exact round trips; binary-input to binary-CNF exact objective counts;
+full input bit charges and quadratic output-length bound for fixed q,a.
+The new `compile` uses supplied finite tables, not an unencoded predicate oracle.
+No finite-machine compiler time, external counter compatibility, transfer or
+ETH-refutation claim. The full thesis proposition remains Partial.
+
+Target/full builds pass (9,405 jobs). All 39 new declarations plus two prior NP
+endpoints audited: 37 standard-only, four axiom-free. Full build 1,749 standard-only,
+42 axiom-free; 553 inherited warnings, none new. Eleven kernel examples, malformed
+input tests and the independent 174-formula/2,763-input oracle pass (1,031,344
+unique gate extensions; 163 accepted). All 275 sources pass the prohibited-token
+scan; all ten dependency pins/tracked sources clean and unchanged.
+
+Started clean e538ffc; fetched/fast-forwarded 6886597, preserving Smith work.
+Both exact-commit CIs passed. Thesis clean/unchanged 3ed947f5c3f82710ab2e253d235e604e3a9e97de;
+agenda/addendum hashes and statement comparison are in THEOREM_STATUS. Read the
+historical 13 November checkpoint; no fresh search or external counter audit.
+No sibling, thesis, dependency, adapter, toolchain or schedule changes.
+Evidence: 11 December projectless `work/`, including InputAudit.lean,
+InputExamples.lean, MalformedExamples.lean, check_input.py and validation-summary.json.
+Next: actual finite-machine compiler runtime on these input/output words,
+then explicit-counter optimisation/counting/recovery time and space, sampling
+and the three applications. Failed intermediate diagnostics are excluded.
