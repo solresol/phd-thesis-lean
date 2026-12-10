@@ -298,6 +298,54 @@ theorem twoByThree_second_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.c
   change budget (isolateTrace T 1) ≤ seedWidth s + 17*((s+1)*seedWidth s) + 2
   omega
 
+/-- One column visit with a live pivot. Exact division retains the pivot
+coordinate, including when the target is zero. -/
+private theorem visit_lower (Q : State m n) (r i : Fin m) (h : r ≠ i)
+    (j l : Fin n) (hp : Q.S r j ≠ 0) :
+    ((reduceRows Q r i h j).S r l).natAbs ≤
+      max 1 (Q.S i j).natAbs * (Q.S r l).natAbs + (Q.S r j).natAbs * (Q.S i l).natAbs := by
+  by_cases hd : Q.S r j ∣ Q.S i j
+  · rw [reduceRows_pivot_of_dvd Q r i h j hd l]
+    exact (Nat.le_mul_of_pos_left _ (show 0 < max 1 (Q.S i j).natAbs by omega)).trans (Nat.le_add_right _ _)
+  · have hb : Q.S i j ≠ 0 := fun e => hd (e ▸ dvd_zero _)
+    have hu := gcdTrace_pivot_scaled Q r i h _ _ hp hb l
+    have raw := (Nat.le_mul_of_pos_left _ (Int.gcd_pos_of_ne_zero_left (Q.S i j) hp)).trans hu
+    simpa [reduceRows, hd, pivot] using raw.trans
+      (Nat.add_le_add_right (Nat.mul_le_mul_right _ (le_max_right 1 _)) _)
+
+/-- Lower pivot coordinate after the two column visits of a mixed 2×3 pass.
+Both determinant magnitudes are taken before the pass. -/
+theorem twoByThree_cross_lower (Q : State 2 3) (hp : Q.S 0 0 ≠ 0)
+    (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
+    ((cross Q 0).S 1 0).natAbs ≤
+      max 1 (scaledTail Q 2) * scaledTail Q 1 + scaledTail Q 2 := by
+  let M := transposeState (clearActiveColumn Q 0)
+  let R := reduceRows M 0 1 (by decide) 0
+  have alive : M.S 0 0 ≠ 0 := (clearActiveColumn_nonzero_le Q 0 (by decide) (by decide) hp).1
+  have zero : M.S 0 1 = 0 := clearActiveColumn_clears Q 0 (by decide) (by decide) 1 (by decide)
+  have prod (i : Fin 3) (hi : i ≠ 0) :
+      (M.S 0 0).natAbs * (M.S i 1).natAbs = scaledTail Q i := by
+    have eqn := twoRow_column_numerator Q i
+    rw [clear i hi, zero_mul, sub_zero] at eqn
+    exact (Int.natAbs_mul _ _).symm.trans ((congrArg Int.natAbs eqn).trans (Int.natAbs_mul _ _))
+  have first := visit_lower M 0 1 (by decide) 0 1 alive
+  rw [zero, Int.natAbs_zero, Nat.mul_zero, Nat.zero_add, prod 1 (by decide)] at first
+  have gcd := (reduceRows_correct M 0 1 (by decide) 0).2.1
+  change (R.S 0 0).natAbs = _ at gcd
+  have live : R.S 0 0 ≠ 0 := Int.natAbs_pos.mp (gcd ▸ Int.gcd_pos_of_ne_zero_left _ alive)
+  have small : (R.S 0 0).natAbs ≤ (M.S 0 0).natAbs := gcd ▸ Int.gcd_le_natAbs_left _ alive
+  have fixed := (reduceRows_correct M 0 1 (by decide) 0).2.2
+  have second := visit_lower R 0 2 (by decide) 0 1 live
+  change ((reduceRows R 0 2 (by decide) 0).S 0 1).natAbs ≤ _
+  rw [show R.S 2 0 = M.S 2 0 from fixed 2 0 (by decide) (by decide),
+      show R.S 2 1 = M.S 2 1 from fixed 2 1 (by decide) (by decide)] at second
+  apply second.trans
+  apply Nat.add_le_add
+  · exact Nat.mul_le_mul (max_le_max_left 1 (midpoint_top_le Q 2 hp (clear 2 (by decide)))) first
+  · exact (Nat.mul_le_mul_right _ small).trans_eq (prod 2 (by decide))
+
+#print axioms twoByThree_cross_lower
+
 #print axioms twoRow_column_minor
 #print axioms mixed_pivot_minor
 #print axioms sweep_parallel_minor

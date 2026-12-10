@@ -10867,3 +10867,20 @@ the 9 December projectless `work/`: `target-build.log`, `full-build.log`,
   evidence is in the 10 December projectless work directory. Failed intermediate
   diagnostics are excluded. Next: encoded input/truth tables and finite-machine
   compiler construction time.
+
+### 10 December 2026 UTC — Lower pivot growth during 2×3 isolation
+
+Can the lower pivot operand of the next pass be bounded from the two
+incoming trailing minors? The midpoint makes this coordinate zero. Applying
+the scaled Euclidean estimate to the two column visits in order gives
+max(1,D₂)D₁+D₂ when the incoming top row is cleared and its pivot is nonzero.
+The exact-division branch preserves the pivot coordinate. Lean checked
+`SmithOutsideMinor.twoByThree_cross_lower` with just propext, Classical.choice
+and Quot.sound. Both originally suggested second-stage candidates were
+already present in upstream main. The next step is to sum first-isolator
+charges using this bound, separately seeding the initial pass.
+
+The shared runtime check passed. Pinned Lean/Lake 4.35.0 built
+`PhdThesisLean.SmithOutsideMinor` and the full `PhdThesisLean` library
+with the guarded runner. The library-source prohibited-token scan and
+`git diff --check` passed.

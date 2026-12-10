@@ -86,6 +86,10 @@ On 2×3 inputs the second isolator therefore costs at most (17s+18)W+2
 multiplier bits, including the controller's zero-clearing pass when executed
 (`SmithOutsideMinor.twoByThree_second_isolate_budget`). The multiplier
 charges incurred during the first isolator of a 2×3 matrix remain open.
+For each subsequent sweep pair starting with a cleared top row and a nonzero
+pivot, `SmithOutsideMinor.twoByThree_cross_lower` bounds the lower pivot
+entry by max(1,D₂)D₁+D₂, where D₁ and D₂ are the incoming absolute pivot
+minors. This also covers divisible and zero targets.
 
 For the first cross of any two-row matrix with at least one column,
 `SmithMinorFamily.twoRow_mixed_cross_trailing_width` bounds the bottom-tail

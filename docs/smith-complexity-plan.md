@@ -3183,3 +3183,26 @@ structural costs from its arithmetic bound. This run uses the project's
 own signed reducer and minor replay. The dependency's
 `compositionMachine_outputsInTime` still requires time-bounded runs for
 each component. [Ji, arXiv:2607.22524v2, 1 August 2026](https://arxiv.org/html/2607.22524v2)
+
+### The lower pivot coordinate on a 2×3 pass (10 December 2026 UTC)
+
+Suppose a pass starts with top row (p,0,0), p nonzero. Write Dᵢ for
+|p| times the magnitude of bottom entry i, for i = 1,2. After the row
+reduction the lower pivot entry is zero. The midpoint pivot times each
+trailing bottom entry still has magnitude Dᵢ by the signed minor identity.
+The first column visit therefore leaves the lower pivot magnitude at most D₁.
+At the second visit the incoming pivot magnitude has only decreased, and the
+untouched top target has magnitude at most D₂. The scaled Euclidean estimate
+gives max(1,D₂)D₁+D₂ for the final lower pivot magnitude. The maximum
+accounts for an exact visit preserving the pivot, even for a zero target.
+Lean checks this statement for the actual cross in
+`SmithOutsideMinor.twoByThree_cross_lower`.
+
+Next combine this operand estimate with the two trailing-minor estimates at
+each pass and sum the actual first-isolator charges, treating the initial
+uncleared pass separately. A single polynomial for all dimensions, a uniform
+machine runtime including the five-matrix output, and optimizer composition
+remain open. The 21 November Sydney review is the latest Smith review
+located here. Ji's Theorem 2.1 covers nonsingular square input, with §6.2
+excluding structural work. [Ji, arXiv:2607.22524v2, accessed 10 December
+2026](https://arxiv.org/html/2607.22524v2).
