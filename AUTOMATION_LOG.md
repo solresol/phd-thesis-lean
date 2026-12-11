@@ -10932,3 +10932,79 @@ scan found only the existing word “axiom” in a documentation comment.
 Next seek dimension-independent control of the accumulated widths for
 third and later trailing columns. Uniform machine execution and optimizer
 composition remain separate.
+
+
+### 12 December 2026: finite-machine rational truth-table lookup
+
+`FiniteTableLookupMachine` closes a machine-runtime component of
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+The four-stack finite TM2 loads a query, compares each candidate word in full,
+restores the query between candidates, accumulates membership by Boolean
+disjunction, and clears all workspace before halting. Its finite control stores
+only Booleans and optional single symbols. Word lengths and row counts are not
+unbounded control-state data.
+
+`row_run` and `row_restored` charge full comparisons and query restoration;
+`table_run` charges traversal. `outputsInTime` proves initial-to-halted execution
+in at most 3(L+1)^2 transitions for L stored symbols, including query loading,
+all row boundaries, cleanup and halting. Empty tables, empty words, unequal
+lengths, repeated entries, and matches followed by nonmatches are covered.
+
+`tuple_membership` uses injectivity of the existing canonical rational tuple
+codec to identify word membership with exact rational tuple membership.
+`predicateOutputsInTime` emits exactly `Predicate.toCost.value` for the ordered
+coordinate values. Tuple lengths, order, rational signs and denominators matter;
+duplicate true rows do not multiply answers. Wrong-arity rows cannot match.
+`predicate_storage_le` bounds storage by Q+1+2P for Q query bits and P original
+predicate bits, and `predicateBitBound` bounds lookup by 12(Q+P+2)^2 transitions.
+These are actual finite-machine execution bounds, not arithmetic-operation counts.
+
+The storage alphabet is `Option Bool`: Boolean payloads and a separating symbol.
+The source query and true rows use unchanged canonical `encodeRats` payloads.
+The machine starts with the query followed by separated table rows already
+prepared. **Preparing this internal storage from `FiniteObjectiveInput.Input.encode`
+is not proved here.** The bit-length bound does not discharge that preparation
+cost. No rejection contract for malformed internal storage is claimed.
+The full compiler and `prop:sparse-compiled-subexp` remain **Partial**.
+Next: source parsing/routing, coordinate selection, palette/code construction,
+and clause emission, composed with this lookup. Conditional counter-based
+optimisation, counts, recovery, time/space transfer, sampling and applications
+remain open. No SAT-counter hypothesis was used; no external artifact
+compatibility or ETH-refutation verification is claimed.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This supplies exact finite-table access needed for the explicit bounded-arity
+predicates; it adds no assumptions to the thesis and requires no correction.
+
+Started clean at `52d90a6`, fetched and fast-forwarded `356af50`, preserving
+upstream Smith work. Exact predecessor/upstream CI runs 48640324579 and
+48857003335 passed. Read the historical 13 November literature checkpoint
+(29 days old); no fresh literature search or external-counter compatibility
+audit is claimed. Thesis, siblings, dependencies, adapters, toolchain and
+schedules are unchanged.
+
+Validation: targeted and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,406 jobs). Separate type/axiom audit covers
+all 32 new explicit declarations and the two prior positive-dimension rational
+NP-completeness endpoints: 26 standard-only and eight axiom-free reports.
+Only `propext`, `Classical.choice`, `Quot.sound` occur. Full-build reports are
+1,756 standard-only and 42 axiom-free; 555 warnings are inherited, none in the
+new module. All 276 project/adapter Lean sources pass the prohibited-token scan;
+all ten dependency pins and tracked sources remain unchanged/clean.
+
+Five kernel-checked examples pass. Actual execution of the new TM2 on 6,586
+inputs (6,002 binary-word cases and 584 rational-tuple cases) takes 196,033
+transitions in total. Independent Python validates the emitted membership bit,
+cleared workspace, reset finite control, exact transition count and quadratic
+bound for every execution. It independently parses rational payloads and compares
+exact fractions. Tests cover empty data, every binary word through length three
+against every table of at most three words of length at most two, duplicate
+rows, longer words, tuple order, negative/nonintegral values and mixed arities.
+Failed intermediate elaborations are excluded from validation evidence.
+Evidence is in the 12 December projectless `work/`: `target-build.log`,
+`full-build.log`, `LookupAudit.lean`, `final-axiom-audit.log`,
+`LookupExamples.lean`, `machine-executions.jsonl`, `check_lookup.py`,
+`oracle.log`, source/dependency audits and `validation-summary.json`.

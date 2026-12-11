@@ -545,6 +545,10 @@ source hash and separate semantic, size and machine milestones.
   (`FiniteObjectiveInput`): canonical round trips, function-table semantics on
   the domain product, exact threshold counts from binary input, and polynomial
   binary output length in the complete input word.
+- [x] Prove actual finite-machine truth-table lookup on canonical rational tuple
+  payloads (`FiniteTableLookupMachine`), including loading, comparisons,
+  restoration, traversal and cleanup; quadratic time in stored symbols and
+  in original predicate/query bits. Internal storage preparation remains open.
 - [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
@@ -558,9 +562,12 @@ canonical parsing, executable numbering, exact counts and complete input/output
 bit charges are proved. `tabulate` justifies replacing a mathematical predicate
 by its finite table; it does not supply a runtime bound for arbitrary Lean
 functions. The actual compiler input supplies those finite tables directly.
-Charge parsing, rational comparisons, code construction, finite table lookup
-and clause emission on these binary words. The current recursive parser and
-compiler are Lean functions, not yet verified finite machines.
+Reuse the proved lookup machine on separated canonical tuple words. Its
+`predicateBitBound` charges comparisons, query restoration, traversal and cleanup,
+but not preparing the storage from the original binary input. Charge source
+parsing/routing, coordinate selection, palette/code construction and clause
+emission, then compose these stages with lookup. The complete compiler remains
+a Lean function without an end-to-end finite-machine time bound.
 Then transfer the explicit
 fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment
 counting and witness recovery, accounting for time and space. Keep floor-counting
