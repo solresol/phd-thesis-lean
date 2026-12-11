@@ -10912,3 +10912,23 @@ InputExamples.lean, MalformedExamples.lean, check_input.py and validation-summar
 Next: actual finite-machine compiler runtime on these input/output words,
 then explicit-counter optimisation/counting/recovery time and space, sampling
 and the three applications. Failed intermediate diagnostics are excluded.
+
+## 12 December 2026 Sydney — complete signed 2×3 Smith trace budget
+
+Starting main 52d90a6 included the 10 December lower-pivot lemma. Could
+its two minor bounds pay for every first-stage multiplier? Summed actual
+exposed targets by induction, retaining pivot-width credit, then separately
+bounded the unrestricted seed by the original fields and first-turn width.
+Both branches of the executable pass counter and the second-stage budget
+give the full two-stage result. See the dated proof-plan entry for bounds,
+the human-literature comparison, and the dimension-uniform obstacle.
+
+Ran the published check.py before and after refresh, then guarded pinned
+`lake build PhdThesisLean.SmithOutsideMinor` and `lake build PhdThesisLean`.
+The three new SmithOutsideMinor declarations twoByThree_cleared_passes_budget,
+twoByThree_first_isolate_budget and twoByThree_decompose_budget audit to
+propext, Classical.choice and Quot.sound. The tracked Lean-source token
+scan found only the existing word “axiom” in a documentation comment.
+Next seek dimension-independent control of the accumulated widths for
+third and later trailing columns. Uniform machine execution and optimizer
+composition remain separate.

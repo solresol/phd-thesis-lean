@@ -2925,7 +2925,7 @@ Used the recorded 21 November weekly human review and its 22 November
 source check. No newer review was located. Ji v2, Theorem 2.1 and §7.4,
 bounds a nonsingular square algorithm in an arithmetic model. This
 visit count uses the project's rectangular controller. The pinned
-`MachineCompositionRuntime.compositionMachine_outputsInTime` still
+`MachineComposition.compositionMachine_outputsInTime` still
 requires component run bounds. [Ji v2, source checked 22 November 2026](https://arxiv.org/html/2607.22524v2).
 
 Commands used the shared `check.py`, guarded `lake build
@@ -2966,7 +2966,7 @@ square algorithm bounds arithmetic cost and uses a determinant to transfer
 width control between recursive stages. Those hypotheses do not supply an
 original-input bound on the widths c of successive arms here.
 [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
-Read-only inspection of the pinned `MachineCompositionRuntime.compositionMachine_outputsInTime`
+Read-only inspection of the pinned `MachineComposition.compositionMachine_outputsInTime`
 confirmed that its premises include both component run bounds.
 
 Verification used the shared readiness checker and guarded pinned
@@ -3058,7 +3058,7 @@ arithmetic trace and output size for a nonsingular square Kannan–Bachem
 implementation. Structural operations lie outside that trace. Its
 determinant argument transfers a width bound to its recursive call. The
 current proof uses this project's rectangular reducer directly. The pinned
-`MachineCompositionRuntime.compositionMachine_outputsInTime` takes
+`MachineComposition.compositionMachine_outputsInTime` takes
 time-bounded runs of both components as premises.
 [Ji, arXiv:2607.22524v2, accessed 7 December 2026 UTC](https://arxiv.org/html/2607.22524v2).
 
@@ -3206,3 +3206,35 @@ remain open. The 21 November Sydney review is the latest Smith review
 located here. Ji's Theorem 2.1 covers nonsingular square input, with §6.2
 excluding structural work. [Ji, arXiv:2607.22524v2, accessed 10 December
 2026](https://arxiv.org/html/2607.22524v2).
+
+### Total charge for signed 2×3 input (12 December 2026 Sydney)
+
+For input length s = m+n+2+Σ(2 size(|z|)+2), put W = 81s³+20s²+9s+1
+and K = (s+2)W+1. The first isolator pays at most 664s+37+s(51K+3)
+multiplier bits. Adding W+17(s+1)W+2 for the final isolator gives an
+explicit degree-five bound on the whole computed 2×3 trace at every rank.
+
+The incoming top row can be arbitrary. On that first pair, the initial
+lower target uses at most s bits and the two midpoint targets together
+use at most 2(19s+1). Sweep credit pays for the pair and reserves the
+outgoing pivot width. A zero seed ends isolation here. Otherwise the
+controller executes at most s further pairs, starting with a cleared top
+row. If the two incoming minors have widths at most w and d, the next
+pair retains w for the first and allows d+w for the second. The lower
+pivot bound from 10 December gives at most d+w+1 bits after the pair.
+Thus K covers all three targets across the remaining passes. Summing the
+actual trace charges the pivot once, even across exact and zero visits.
+The proof uses the existing integer controller and its signed binary cost.
+
+The latest Smith-specific human findings located were the 21 November
+Sydney review recorded above. Its 22 November source check records the
+nonsingular-square hypothesis of Ji's Theorem 2.1 and an arithmetic cost
+model. The present proof uses internal trace identities for rectangular,
+possibly singular input. [Ji v2, source checked 22 November 2026](https://arxiv.org/html/2607.22524v2).
+The pinned dependency's `MachineComposition.compositionMachine_outputsInTime`
+requires time-bounded component runs. The present charge counts row and
+column multipliers. Constructing those runs, accounting for five-matrix
+output, and composing the optimizer remain open. For 2×N, next seek a
+bound on later trailing minors whose polynomial degree is independent of
+N. Iterating the current two-minor width recurrence separately for each
+extra column does not supply such a bound.

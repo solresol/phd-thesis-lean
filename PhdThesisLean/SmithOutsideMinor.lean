@@ -344,6 +344,135 @@ theorem twoByThree_cross_lower (Q : State 2 3) (hp : Q.S 0 0 ≠ 0)
   · exact Nat.mul_le_mul (max_le_max_left 1 (midpoint_top_le Q 2 hp (clear 2 (by decide)))) first
   · exact (Nat.mul_le_mul_right _ small).trans_eq (prod 2 (by decide))
 
+/-- The actual charge of all requested pairs starting with a cleared top
+row. The allowance covers the incoming lower pivot and both minor widths
+over the whole remaining horizon. -/
+theorem twoByThree_cleared_passes_budget (Q : State 2 3) (t w d K : ℕ)
+    (hp : Q.S 0 0 ≠ 0) (clear : ∀ i ≠ 0, Q.S 0 i = 0)
+    (first : scaledTail Q 1 < 2^w) (second : scaledTail Q 2 < 2^d)
+    (lower : (Q.S 1 0).natAbs.size ≤ K) (room : d+t*w+w+1 ≤ K) :
+    budget (crossesTrace Q 0 t) + ((crosses Q 0 t).S 0 0).natAbs.size ≤
+      (Q.S 0 0).natAbs.size + t*(51*K+3) := by
+  apply (crosses_budget_credit Q 0 (by decide) (by decide) t).trans
+  apply Nat.add_le_add_left
+  induction t generalizing Q d with
+  | zero => simp [exposedCharge]
+  | succ t ih =>
+    have order : activeRows 3 0 = [1,2] := by decide
+    have a := cross_scaledTail Q 1 [] [2] order hp clear
+    have b := cross_scaledTail Q 2 [1] [] order hp clear
+    simp only [List.map_nil, List.prod_nil, Nat.mul_one] at a
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Nat.mul_one] at b
+    have b' : scaledTail (cross Q 0) 2 < 2^(d+w) := by
+      rw [pow_add]
+      exact b.trans_lt (Nat.mul_lt_mul_of_lt_of_le second
+        (max_le Nat.one_le_two_pow first.le) (by positivity))
+    have product : max 1 (scaledTail Q 2) * scaledTail Q 1 < 2^(d+w) := by
+      rw [pow_add]
+      exact Nat.mul_lt_mul_of_le_of_lt (max_le Nat.one_le_two_pow second.le) first (by positivity)
+    have small : scaledTail Q 2 < 2^(d+w) :=
+      second.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+    have bottom := twoByThree_cross_lower Q hp clear
+    have nextLower : ((cross Q 0).S 1 0).natAbs.size ≤ d+w+1 := by
+      apply Nat.size_le.mpr
+      rw [pow_succ]
+      omega
+    rw [Nat.succ_mul] at room
+    have tail := ih (cross Q 0) (d+w)
+      (cross_nonzero_le Q 0 (by decide) (by decide) hp).1 (cross_top_clear Q)
+      (a.trans_lt first) b' (nextLower.trans (by omega)) (by omega)
+    let M := clearActiveColumn Q 0
+    have m1 : (M.S 0 1).natAbs.size ≤ w :=
+      Nat.size_le.mpr ((midpoint_top_le Q 1 hp (clear 1 (by decide))).trans_lt first)
+    have m2 : (M.S 0 2).natAbs.size ≤ d :=
+      Nat.size_le.mpr ((midpoint_top_le Q 2 hp (clear 2 (by decide))).trans_lt second)
+    rw [exposedCharge, Nat.succ_mul]
+    change (17*(Q.S 1 0).natAbs.size+1+0) +
+      (17*(M.S 0 1).natAbs.size+1+(17*(M.S 0 2).natAbs.size+1+0)) + _ ≤ _
+    omega
+
+/-- The first isolator of every dense signed 2×3 input pays for an
+unrestricted seed, then for at most the input length in cleared passes. -/
+theorem twoByThree_first_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 3) :
+    let s := (encode A).length
+    let K := (s+2)*seedWidth s + 1
+    budget (isolateTrace (initial A.toMatrix) 0) ≤ 664*s+37+s*(51*K+3) := by
+  obtain ⟨m,n,entries,count⟩ := A
+  change m = 2 at hr
+  change n = 3 at hc
+  subst m
+  subst n
+  let A : Dense := ⟨2,3,entries,count⟩
+  let Q := initial A.toMatrix
+  let B := cross Q 0
+  let s := (encode A).length
+  let w := seedWidth s
+  let K := (s+2)*w+1
+  change budget (isolateTrace Q 0) ≤ 664*s+37+s*(51*K+3)
+  have pivotWidth := entry_size_le_input_length A 0 0
+  have lowerWidth := entry_size_le_input_length A 1 0
+  change (Q.S 0 0).natAbs.size ≤ s at pivotWidth
+  change (Q.S 1 0).natAbs.size ≤ s at lowerWidth
+  let M := clearActiveColumn Q 0
+  have turn := initial_turn_width A 0 0
+  change (M.S 0 1).natAbs.size + ((M.S 0 2).natAbs.size+0) ≤ 2*(19*s+1) at turn
+  have credit := crosses_budget_credit Q 0 (by decide : 0 < 2) (by decide : 0 < 3) 1
+  change budget (crossTrace Q 0 ++ []) + (B.S 0 0).natAbs.size ≤
+    (Q.S 0 0).natAbs.size + ((17*(Q.S 1 0).natAbs.size+1+0) +
+    (17*(M.S 0 1).natAbs.size+1+(17*(M.S 0 2).natAbs.size+1+0))+0) at credit
+  rw [List.append_nil] at credit
+  have seed : budget (crossTrace Q 0) + (B.S 0 0).natAbs.size ≤ 664*s+37 := by omega
+  rw [isolateTrace, isolationPasses, dite_eq_left (by decide : 0 < 2),
+    dite_eq_left (by decide : 0 < 3)]
+  change budget (crossesTrace Q 0 (if hz : B.S 0 0 = 0 then 1 else
+    1 + nonzeroPasses B 0 (by decide : 0 < 2) (by decide : 0 < 3) hz)) ≤ _
+  split_ifs with hz
+  · change budget (crossTrace Q 0 ++ []) ≤ _
+    rw [List.append_nil]
+    omega
+  · rw [Nat.add_comm 1, crossesTrace, budget_append]
+    let t := nonzeroPasses B 0 (by decide : 0 < 2) (by decide : 0 < 3) hz
+    have ht : t ≤ s := (nonzeroPasses_le_size B 0 _ _ hz).trans
+      (crossDense_pivot_size_le_input_length A 0 (by decide : 0 < 2) (by decide : 0 < 3))
+    have replay : run Q ((crossTrace Q 0).take (crossTrace Q 0).length) = B := by
+      rw [List.take_length, crossTrace_run]
+    have low : (B.S 1 0).natAbs.size ≤ w := by
+      apply Nat.size_le.mpr
+      rw [← replay]
+      exact dense_crossTrace_prefixWidth A 0 _ 1 0
+    have minor (i : Fin 3) (hi : i ≠ 0) : scaledTail B i < 2^w := by
+      have h := dense_crossTrace_prefix_minor_bits A 0 (crossTrace Q 0).length
+        (id : Fin 2 → Fin 2) ![0,i]
+      change (((run Q _).S.submatrix id ![0,i]).det).natAbs.size ≤ w at h
+      rw [replay, Matrix.det_fin_two] at h
+      apply Nat.size_le.mp
+      simpa [scaledTail, cross_top_clear Q i hi, B, Int.natAbs_mul] using h
+    have room : w+t*w+w+1 ≤ K := by
+      dsimp only [K]
+      rw [Nat.add_mul]
+      have := Nat.mul_le_mul_right w ht
+      omega
+    have rest := twoByThree_cleared_passes_budget B t w w K hz (cross_top_clear Q)
+      (minor 1 (by decide)) (minor 2 (by decide)) (low.trans (by omega)) room
+    have := Nat.mul_le_mul_right (51*K+3) ht
+    change budget (crossTrace Q 0) + budget (crossesTrace B 0 t) ≤ _
+    omega
+
+/-- Both diagonal stages of the computed 2×3 trace, in original wire bits. -/
+theorem twoByThree_decompose_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 3) :
+    let s := (encode A).length
+    let w := seedWidth s
+    budget (decomposeTrace A) ≤
+      664*s+37+s*(51*((s+2)*w+1)+3) + (w+17*((s+1)*w)+2) := by
+  have first := twoByThree_first_isolate_budget A hr hc
+  have second := twoByThree_second_isolate_budget A hr hc
+  rw [decomposeTrace, finishTrace, dif_pos (by omega), finishTrace, dif_pos (by omega),
+    finishTrace_of_done _ _ (by omega), List.append_nil, budget_append]
+  exact Nat.add_le_add first second
+
+#print axioms twoByThree_decompose_budget
+#print axioms twoByThree_first_isolate_budget
+#print axioms twoByThree_cleared_passes_budget
 #print axioms twoByThree_cross_lower
 
 #print axioms twoRow_column_minor
