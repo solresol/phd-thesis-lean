@@ -564,9 +564,14 @@ by its finite table; it does not supply a runtime bound for arbitrary Lean
 functions. The actual compiler input supplies those finite tables directly.
 Reuse the proved lookup machine on separated canonical tuple words. Its
 `predicateBitBound` charges comparisons, query restoration, traversal and cleanup,
-but not preparing the storage from the original binary input. Charge source
-parsing/routing, coordinate selection, palette/code construction and clause
-emission, then compose these stages with lookup. The complete compiler remains
+but not preparing the storage from the original binary input. Single-coordinate
+access is now proved by `FiniteCoordinate.originalOutputsInTime`, including
+binary-index expansion, counted rational-list parsing, transfers and suffix
+preservation; `select_out_of_range` rejects invalid indices. Reuse it rather
+than repeating that operation. Next compose repeated coordinate access and
+tuple assembly while preserving the assignment, prepare the complete query/table
+storage, and charge nested objective-input parsing, canonical validation,
+palette/code construction and clause emission. The complete compiler remains
 a Lean function without an end-to-end finite-machine time bound.
 Then transfer the explicit
 fixed-width SAT-counting hypothesis to exact optimisation, optimal-assignment

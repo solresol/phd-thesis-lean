@@ -11008,3 +11008,78 @@ Evidence is in the 12 December projectless `work/`: `target-build.log`,
 `full-build.log`, `LookupAudit.lean`, `final-axiom-audit.log`,
 `LookupExamples.lean`, `machine-executions.jsonl`, `check_lookup.py`,
 `oracle.log`, source/dependency audits and `validation-summary.json`.
+
+
+### 13 December 2026: binary coordinate selection with complete parser costs
+
+`FiniteCoordinateMachine` closes the coordinate-selection runtime component
+needed for explicit finite predicates in `prop:sparse-compiled-subexp`.
+`select_encode` starts with the existing binary natural index followed by
+`encodeRats` of a rational assignment and an arbitrary raw suffix. It returns
+the selected rational's unchanged canonical bits, a delimiter, and the exact
+suffix. Zero-based indices, signed/nonintegral values, duplicate values and
+empty suffixes are supported. `select_out_of_range` rejects every index at
+least the assignment length, including empty assignments and enormous binary
+indices. The bounded index parser prevents an oversized number from causing
+an uncharged unary expansion.
+
+`Machine.outputsInTime` is total on all tagged input words and proves at most
+3M+5 transitions for M symbols, including all failure cleanup. Its four stacks
+hold the input, unary count, saved output and final output. Control and alphabets
+are finite; the count is not hidden in finite control. `computableInPolyTime`
+and `originalOutputsInTime` compose the actual binary index parser and routing,
+counted rational-list parser, pair-preservation adapters, selection and all
+transfers. The complete time polynomial is evaluated in the original binary
+word length L. `select_length` bounds emitted storage by 4L+3 symbols.
+
+This is single-coordinate access from a serialized assignment, not a complete
+compiler. Repeated coordinate traversal and tuple assembly, preservation of the
+assignment for repeated lookups, nested objective-input parsing, palette/code
+construction and clause emission remain to be composed. In particular, this
+machine does not yet prepare the full query/table storage consumed by
+`FiniteTableLookup`. The reused fraction parser allows unreduced fractions;
+this module does not assert canonical rejection for arbitrary raw rationals.
+Its canonical rational-input theorem is exact. Complete canonical objective
+input validation remains a separate obligation.
+
+The headline remains Partial. Rational regression NP-completeness remains
+complete. Conditional counter-based optimisation/counting/recovery time and
+space, sampling and the three applications remain open. No external SAT-counter
+hypothesis or artifact compatibility claim is introduced.
+
+Thesis comparison: clean unchanged commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+The result supplies access to a listed assignment at a binary coordinate;
+it requires no correction to the thesis claim. Started clean at `60029c4`,
+fetched origin and confirmed parity. Its exact-commit CI run 48867798294 passed.
+Read the historical 13 November literature checkpoint (30 days old); no fresh
+literature search or external-counter audit is claimed. Thesis, siblings,
+dependencies, adapters, toolchain and schedules remain unchanged.
+
+Validation: full `lake build PhdThesisLean DiscreteMetricRegression` passes
+(9,407 jobs), including the warning-free new module. The separate type/axiom
+audit checks all 56 new explicit declarations and the two existing rational
+NP-completeness endpoints: 44 standard-only and 14 axiom-free reports. Only
+`propext`, `Classical.choice`, `Quot.sound` occur. Full-build reports are
+1,760 standard-only and 42 axiom-free; all 555 warnings are inherited. All 277
+project/adapter sources pass the prohibited-token scan. All ten dependency
+pins and tracked dependency sources remain unchanged/clean.
+
+Six kernel-checked examples pass. Actual selector-machine execution on 3,008
+inputs takes 66,668 transitions in total. Independent Python checks output,
+cleared workspace/reset control, the 3M+5 transition bound and both output-size
+bounds. Tests include all 1,555 words of at most four symbols over the six-symbol
+input alphabet and 1,453 original binary cases. The latter run the existing
+parser functions to prepare the physical selector input; Python independently
+parses the original binary words and checks the emitted value/suffix. These
+executions test the selector, not the entire composed machine. The universal
+composed-runtime theorem is established by Lean. There are 686 successful
+selections; empty/malformed data, out-of-range and oversized indices, negative
+and fractional values, repeated values and several suffixes are included.
+Failed intermediate elaborations are excluded from final validation evidence.
+Evidence: the 13 December projectless `work/` directory, including
+`full-build.log`, `CoordinateAudit.lean`, `final-axiom-audit.log`,
+`CoordinateExamples.lean`, `machine-executions.jsonl`, `check_coordinate.py`,
+`oracle.log`, source/dependency audits and `validation-summary.json`.
