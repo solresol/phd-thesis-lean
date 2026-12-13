@@ -233,3 +233,4 @@ import PhdThesisLean.CircuitBinaryCNF
 import PhdThesisLean.FiniteObjectiveInput
 import PhdThesisLean.FiniteTableLookupMachine
 import PhdThesisLean.FiniteCoordinateMachine
+import PhdThesisLean.FiniteTupleMachine

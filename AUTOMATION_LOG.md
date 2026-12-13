@@ -11083,3 +11083,80 @@ Evidence: the 13 December projectless `work/` directory, including
 `full-build.log`, `CoordinateAudit.lean`, `final-axiom-audit.log`,
 `CoordinateExamples.lean`, `machine-executions.jsonl`, `check_coordinate.py`,
 `oracle.log`, source/dependency audits and `validation-summary.json`.
+
+
+### 14 December 2026: repeated coordinate traversal and rational tuple assembly
+
+`FiniteTupleMachine` closes the repeated-selection runtime component for
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+The five-stack finite TM2 stores one assignment, scans to each requested
+coordinate, emits that field, and restores the consumed assignment prefix before
+continuing. `cycle` proves restoration for each lookup; `queries_run` proves
+ordered traversal of a runtime-length coordinate list. Repeated coordinates
+produce repeated tuple entries, and empty queries and zero-variable assignments
+are covered. The machine also supports empty word fields, although canonical
+rational encodings are nonempty. No unbounded index or word is stored in finite
+control.
+
+`outputsInTime` proves at most 3M²+8M+5 actual transitions in complete prepared
+storage length M. This includes assignment loading, all skips and copies,
+restoration, final output reversal, clearing every private stack and resetting
+control. `rationalOutputsInTime` emits exactly the ordered canonical rational
+fields selected from the original assignment. For assignment bit length A and
+k valid coordinates, `source_length_le` gives M≤2A+k(A+1). If S includes the
+original binary coordinate-list encoding as well as the assignment, then
+`binarySizeBound` bounds this machine's execution by
+3(S²+3S)²+8(S²+3S)+5.
+
+**The source is prepared storage, not the original binary objective word.**
+Coordinates in that storage are unary; the in-range hypothesis bounds them by
+the assignment length. The original-bit bound does not charge constructing the
+storage. The output is a delimited list of rational fields, not yet the canonical
+count-prefixed Boolean tuple used by `FiniteTableLookup`. This module does not
+claim malformed-input rejection. Next connect binary coordinate-list parsing to
+this traversal, frame its tuple output, and prepare the complete query/table
+storage. Nested objective parsing and canonical validation, palette/code
+construction, clause emission and full compiler composition remain open.
+
+The headline proposition remains Partial. Rational regression NP-completeness
+remains complete. Conditional counter-based optimisation/counting/recovery with
+time and space bounds, sampling and the three applications remain open. No
+external counter assumption or ETH-refutation verification is claimed.
+
+Thesis comparison: clean unchanged commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This supplies ordered coordinate access for the explicit bounded-arity predicates
+without changing their values or multiplicities. No mathematical correction was
+needed. Started clean at `1675b65`, fetched origin and confirmed parity. Its exact
+CI run 49023667457 passed. The historical literature checkpoint was inspected;
+no fresh literature or external-counter compatibility audit is claimed. Thesis,
+siblings, dependencies, adapters, toolchain and schedules are unchanged.
+
+Validation: targeted build and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,408 jobs), with no new-module warnings. The
+separate type/axiom audit covers all 42 new explicit declarations and the two
+existing positive-dimension rational NP-completeness endpoints: 31 standard-only
+and 13 axiom-free reports. Only `propext`, `Classical.choice`, `Quot.sound` occur.
+The full build reports 1,763 standard-only and 42 axiom-free declarations; its
+559 warning occurrences are inherited. All 278 project/adapter sources pass the
+prohibited-token scan. All ten dependency pins and tracked dependency sources
+remain unchanged and clean.
+
+Four kernel-checked examples pass. Actual execution on 3,777 prepared sources
+(2,817 word cases and 960 rational cases) takes 400,087 transitions. Independent
+Python checks exact ordered fields, repeated indices, cleared workspace/reset
+control, exact transition counts and the quadratic bound. It independently parses
+original rational and binary coordinate words for the rational cases and checks
+the storage and original-bit execution bounds. Cases include empty assignments,
+empty queries and word fields, negative and fractional rationals, repeated and
+reordered coordinates, and longer 50-entry assignments. These tests execute the
+new traversal machine, not a full binary-input preparation pipeline. Failed
+intermediate elaborations and test-harness diagnostics are excluded from final
+validation evidence.
+
+Evidence: the 14 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `TupleAudit.lean`, `final-axiom-audit.log`,
+`TupleExamples.lean`, `machine-executions.jsonl`, `check_tuple.py`,
+`execution-validation.json`, source/dependency audits and `validation-summary.json`.

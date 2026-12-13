@@ -549,6 +549,10 @@ source hash and separate semantic, size and machine milestones.
   payloads (`FiniteTableLookupMachine`), including loading, comparisons,
   restoration, traversal and cleanup; quadratic time in stored symbols and
   in original predicate/query bits. Internal storage preparation remains open.
+- [x] Execute repeated coordinate traversal and tuple assembly from one stored
+  assignment (`FiniteTupleMachine`). All restoration and cleanup are charged in
+  3M²+8M+5 transitions. Original-bit bounds are proved for this prepared-storage
+  execution; binary source preparation and tuple count framing remain separate.
 - [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
@@ -568,9 +572,12 @@ but not preparing the storage from the original binary input. Single-coordinate
 access is now proved by `FiniteCoordinate.originalOutputsInTime`, including
 binary-index expansion, counted rational-list parsing, transfers and suffix
 preservation; `select_out_of_range` rejects invalid indices. Reuse it rather
-than repeating that operation. Next compose repeated coordinate access and
-tuple assembly while preserving the assignment, prepare the complete query/table
-storage, and charge nested objective-input parsing, canonical validation,
+than repeating that operation. `FiniteTuple.rationalOutputsInTime` now proves
+repeated access and ordered field assembly while restoring the assignment after
+every lookup. Its source has delimited fields and unary coordinates; do not
+repeat this loop. Next construct that source from binary coordinates, frame the
+output with the tuple count, prepare the complete query/table storage, and charge
+nested objective-input parsing, canonical validation,
 palette/code construction and clause emission. The complete compiler remains
 a Lean function without an end-to-end finite-machine time bound.
 Then transfer the explicit
