@@ -552,7 +552,11 @@ source hash and separate semantic, size and machine milestones.
 - [x] Execute repeated coordinate traversal and tuple assembly from one stored
   assignment (`FiniteTupleMachine`). All restoration and cleanup are charged in
   3M²+8M+5 transitions. Original-bit bounds are proved for this prepared-storage
-  execution; binary source preparation and tuple count framing remain separate.
+  execution; binary source preparation remains separate.
+- [x] Compute canonical binary tuple framing (`FiniteTupleFraming`) in
+  8(L+1)² finite-machine transitions, and compose repeated traversal, intermediate
+  transfer and framing in 8(M²+1)²+7M²+8M+9 transitions. The input remains prepared
+  assignment fields and valid unary coordinates; all repeated values are retained.
 - [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
@@ -575,8 +579,10 @@ preservation; `select_out_of_range` rejects invalid indices. Reuse it rather
 than repeating that operation. `FiniteTuple.rationalOutputsInTime` now proves
 repeated access and ordered field assembly while restoring the assignment after
 every lookup. Its source has delimited fields and unary coordinates; do not
-repeat this loop. Next construct that source from binary coordinates, frame the
-output with the tuple count, prepare the complete query/table storage, and charge
+repeat this loop. `FiniteTupleFraming.tupleOutputsInTime` now composes traversal,
+transfer and exact canonical count framing on one finite machine; do not repeat
+that conversion. Next construct the prepared source from binary coordinates,
+prepare the complete query/table storage, and charge
 nested objective-input parsing, canonical validation,
 palette/code construction and clause emission. The complete compiler remains
 a Lean function without an end-to-end finite-machine time bound.

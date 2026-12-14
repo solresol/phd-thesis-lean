@@ -4876,3 +4876,79 @@ Evidence: the 14 December projectless `work/`, including `target-build.log`,
 `full-build.log`, `TupleAudit.lean`, `final-axiom-audit.log`,
 `TupleExamples.lean`, `machine-executions.jsonl`, `check_tuple.py`,
 `execution-validation.json`, source/dependency audits and `validation-summary.json`.
+
+
+### 15 December 2026: canonical tuple framing and traversal composition
+
+`FiniteTupleFraming` closes the tuple-framing runtime component of
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+The six-stack finite TM2 scans delimited fields, increments a binary counter
+at every field boundary, preserves every payload bit, and prepends the existing
+self-delimiting binary count. Carries, restoration, payload reversal, count
+framing and final cleanup all execute on finite control and finite alphabets.
+`outputsInTime` proves total execution on every raw `Option Bool` word in at
+most 8(L+1)² transitions. `output_length` bounds its Boolean output by 3L+1.
+`rationalOutputsInTime` emits exactly `RationalWitnessEncoding.encodeRats`,
+including empty tuples, signed/nonintegral values and repeated values.
+`computableInPolyTime` packages the total raw-storage pass for later composition.
+
+`tupleOutputsInTime` composes the previous repeated-coordinate traversal with
+this machine and charges the actual intermediate transfer. The resulting
+`tupleComputer` starts with delimited assignment fields and valid unary
+coordinates and emits the canonical Boolean tuple in coordinate order, with
+all multiplicities retained. `selected_length` bounds intermediate storage by
+M² in the complete prepared-source length M. The composed execution is bounded
+by 8(M²+1)²+7M²+8M+9 transitions, including transfer, framing and cleanup.
+
+This closes the previously missing conversion from traversal output to the
+lookup tuple codec. **Original binary coordinate-list parsing and prepared-source
+construction are still unproved.** The total framing function treats delimiters
+as boundaries and copies all payload bits; it does not reject malformed rational
+fields. No canonical-validation claim for arbitrary raw storage is made. Full
+query/table storage preparation, nested objective parsing, palette/code
+construction, clause emission and end-to-end compiler runtime remain open.
+The headline proposition remains Partial. Rational regression NP-completeness
+remains complete. Conditional counter-based optimisation, optimal counts,
+witness recovery, time/space transfer, sampling and applications remain open.
+No external counter assumption, compatibility audit or ETH-refutation
+verification is claimed.
+
+Thesis comparison: clean unchanged commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This is an encoding/runtime ingredient for explicit bounded-coordinate predicates,
+with exact rational tuple equality preserved; no thesis correction is needed.
+Started clean at `b42bc56`, fetched origin and confirmed parity. Its exact CI
+run 49159304382 passed. Read the historical 13 November literature checkpoint
+(32 days old); no fresh literature search or external-counter audit is claimed.
+Thesis, siblings, dependencies, adapters, toolchain and schedules are unchanged.
+
+Validation: targeted and full `lake build PhdThesisLean
+DiscreteMetricRegression` pass (9,409 jobs), with no new-module warnings.
+The separate type/axiom audit covers all 42 new explicit declarations and the
+two existing positive-dimension rational NP-completeness endpoints: 36
+standard-only and eight axiom-free reports. Only `propext`, `Classical.choice`
+and `Quot.sound` occur. Full-build reports are 1,768 standard-only and 42
+axiom-free declarations; all 559 warning occurrences are inherited. All 279
+project/adapter sources pass the prohibited-token scan. All ten dependency pins
+and tracked dependency sources remain unchanged and clean.
+
+Five kernel-checked examples pass. Actual finite-machine execution on 4,351
+inputs takes 380,678 transitions: 3,389 framing cases and 962 executions of the
+complete traversal/transfer/framing machine. Independent Python checks exact
+canonical bits and rational values, tuple count, coordinate order and repeated
+values, all private stacks cleared, reset control, exact transition counts
+(including composition transfer), and the polynomial time/output bounds.
+Cases include every raw three-symbol word through length seven, binary carry
+boundaries through 256 fields, empty fields/tuples, negative/nonintegral values,
+reordered/repeated coordinates and longer assignments. These execute the
+composed prepared-source machine, not the missing binary source parser.
+Failed intermediate elaborations and test-harness diagnostics are excluded
+from final validation evidence.
+
+Evidence: the 15 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `FramingAudit.lean`, `final-axiom-audit.log`,
+`FramingExamples.lean`, `machine-executions.jsonl`, `check_framing.py`,
+`oracle.log`, `execution-validation.json`, source/dependency audits and
+`validation-summary.json`.
