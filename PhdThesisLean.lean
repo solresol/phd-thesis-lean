@@ -29,6 +29,7 @@ import PhdThesisLean.SmithExposureLower
 import PhdThesisLean.SmithMixedLower
 import PhdThesisLean.SmithTwoByTwoBudget
 import PhdThesisLean.SmithOutsideMinor
+import PhdThesisLean.SmithTailCredit
 import PhdThesisLean.SmithOriginalMinorObstruction
 import PhdThesisLean.SmithPivotMinors
 import PhdThesisLean.AllDifferent

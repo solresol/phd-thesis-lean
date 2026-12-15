@@ -25,11 +25,11 @@ does not enable or modify any schedule.
 
 ## Active target: polynomial-bit-complexity Smith decomposition
 
-The latest standalone weekly checkpoint is dated [13 November 2026](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
-The plan also records [21 November Sydney review findings and the 22 November source check](docs/smith-complexity-plan.md#an-additive-target-across-all-sweep-pairs-and-stages-22-november-2026-utc).
-Review Ji's existing Kannan–Bachem artifact before duplicating its proof
-architecture; its nonsingular-square arithmetic model does not close our
-rectangular encoded-machine target. The headline status remains partial.
+The 12 December Sydney weekly review summary reported no change to the Smith plan. The latest standalone checkpoint in this
+checkout is [13 November](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+Ji's v2 result assumes a nonsingular square matrix and counts arithmetic leaves.
+The [16 December proof note](docs/smith-complexity-plan.md#pivot-weighted-trailing-widths-for-two-rows-16-december-2026-sydney)
+records the scope check against the rectangular encoded-machine target.
 
 `cor:all-different-csp` is complete. Do not reopen that compiler queue. The next
 target is the missing algorithmic ingredient of `thm:max-polytime`, on the existing
@@ -213,6 +213,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the first two bottom entries left by full first isolation on every two-row input with at least three columns. On 2×3 inputs this bounds the entire second-stage multiplier charge in the original encoded length, including mixed and zero pivots (`SmithOutsideMinor.dense_isolate_two_tail`, `twoByThree_second_isolate_budget`).
 - [x] Bound the lower pivot coordinate after each 2×3 sweep pair starting with a nonzero pivot and cleared top row (`SmithOutsideMinor.twoByThree_cross_lower`).
 - [x] Sum both isolators on every signed 2×3 input, measuring the computed additions in original wire bits (`SmithOutsideMinor.twoByThree_decompose_budget`).
+- [x] Bound every trailing bottom field across the complete first isolation of a signed two-row matrix, with a factor max(1,|p|) for pivot p after the first pair. If the positive gcd of the original first column is at most the input bit length, the second isolator costs at most a fixed degree-five polynomial for any column count of at least two (`SmithTailCredit.second_isolate_budget_of_small_gcd`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

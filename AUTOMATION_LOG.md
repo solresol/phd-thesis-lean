@@ -11236,3 +11236,36 @@ Evidence: the 15 December projectless `work/`, including `target-build.log`,
 `FramingExamples.lean`, `machine-executions.jsonl`, `check_framing.py`,
 `oracle.log`, `execution-validation.json`, source/dependency audits and
 `validation-summary.json`.
+
+## 16 December 2026 Sydney — trailing Smith widths at arbitrary two-row width
+
+Could one allowance cover every trailing column across the complete first
+isolation? The older product estimate can raise the polynomial degree at
+each new column. Weighting each minor's bit width by the current pivot
+magnitude pays for the possible doubling at a mixed visit. The proof
+follows the real visit order and the isolator's zero and nonzero seed
+branches. For 1 ≤ gcd(first column) ≤ input length, it gives a degree-five
+bound on the second isolator's multiplier bits for any N ≥ 2. The exact-turn
+bound and quadratic witness proposed for this run already existed.
+
+Started from clean origin/main at `9cc6b08`. Sourced the shared env and ran
+`python3 /workspace/shared/theorem-provers/check.py` successfully. All 225
+library outputs from the saved receipt's source revision were present. The
+49 missing library outputs on fetched main corresponded to sources added
+since that revision. Ordinary pinned Lake builds compiled those sources
+with the existing dependency caches.
+
+The guarded pinned `lake build PhdThesisLean.SmithTailCredit` and
+`lake build PhdThesisLean` passed (3,228 and 9,408 jobs). A separate
+`lake env lean` import audited all five public `SmithTailCredit` theorems,
+the four exposed `SmithOutsideMinor` helpers, `twoByThree_decompose_budget`,
+`decompose_valid` and `rhoMax_rational_smith`. Their only axioms were subsets
+of `propext`, `Classical.choice` and `Quot.sound`. A whole-word scan of the
+changed Lean sources found no prohibited tokens. Three kernel reductions
+checked that the example with rows (6,4,0) and (0,1,1) occupies 35 bits,
+has first-column gcd 6 and presents the nondividing pair (6,4) at the midpoint.
+The quantified theorems supply the proof for all eligible inputs.
+
+Next bound the accumulated Euclidean coefficients in the seed pivot's
+binary width and the lower pivot operand entering later passes. The general
+trace budget, uniform machine and optimizer composition remain open.

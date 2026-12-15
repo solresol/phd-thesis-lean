@@ -105,7 +105,8 @@ theorem sweep_parallel_minor (Q : State m n) (r i : Fin m) (j l : Fin n)
 def scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1)) : ℕ :=
   (Q.S 0 0).natAbs * (Q.S 1 i).natAbs
 
-private theorem midpoint_top_le {n : ℕ} (Q : State 2 (n+1)) (t : Fin (n+1))
+/-- At a cleared trailing column the incoming scaled entry bounds the midpoint top magnitude. -/
+theorem midpoint_top_le {n : ℕ} (Q : State 2 (n+1)) (t : Fin (n+1))
     (hp : Q.S 0 0 ≠ 0) (hz : Q.S 0 t = 0) :
     ((clearActiveColumn Q 0).S 0 t).natAbs ≤ scaledTail Q t := by
   let h : (0 : Fin 2) ≠ 1 := by decide
@@ -119,34 +120,24 @@ private theorem midpoint_top_le {n : ℕ} (Q : State 2 (n+1)) (t : Fin (n+1))
     exact (Nat.le_mul_of_pos_left _ (Int.gcd_pos_of_ne_zero_left _ hp)).trans
       (by simpa [reduceRows, hd, pivot, scaledTail] using bound)
 
-/-- At a nonzero two-row pass starting with the top row clear, the scaled
-bottom entry at the target grows by at most the product of the earlier
-scaled bottom entries, replacing zero factors by one. All fields on the right precede
-both sweeps. Later columns, the lower pivot coordinate and temporary
-Euclidean coefficients do not enter the bound. -/
-theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
+/-- At a trailing target, the final pivot magnitude is at most the incoming
+one. The final scaled entry is at most the minor immediately before this
+visit, even when subsequent column visits change the pivot. -/
+theorem cross_target_le_prefix {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
     (xs ys : List (Fin (n+1))) (order : activeRows (n+1) 0 = xs ++ i :: ys)
-    (hp : Q.S 0 0 ≠ 0) (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
-    scaledTail (cross Q 0) i ≤ scaledTail Q i * (xs.map fun t => max 1 (scaledTail Q t)).prod := by
-  let M := transposeState (clearActiveColumn Q 0)
-  let P := sweepRows M 0 0 xs
-  have hactive (t : Fin (n+1)) (ht : t ∈ xs ++ i :: ys) : t ≠ 0 := by
-    rw [← order, mem_activeRows] at ht
-    exact fun e => by simp [e] at ht
-  have hi := hactive i (by simp)
-  have alive := (clearActiveColumn_nonzero_le Q 0 (by decide) (by omega) hp).1
-  change M.S 0 0 ≠ 0 at alive
+    (hp : Q.S 0 0 ≠ 0) :
+    let M := transposeState (clearActiveColumn Q 0)
+    let P := sweepRows M 0 0 xs
+    ((cross Q 0).S 0 0).natAbs ≤ (P.S 0 0).natAbs ∧
+      scaledTail (cross Q 0) i ≤ (pairMinor P 0 i 0 1).natAbs := by
+  intro M P
+  have inActive : i ∈ activeRows (n+1) 0 := order ▸ (by simp)
+  have hi : i ≠ 0 := by
+    have h := (mem_activeRows i 0).mp inActive
+    exact fun e => by simp [e] at h
   have nd : (xs ++ i :: ys).Nodup := order ▸ (List.nodup_finRange _).filter _
-  obtain ⟨nx, ny, disj⟩ := List.nodup_append'.mp nd
-  have hix : i ∉ xs := fun h => disj h (by simp)
-  have hiy : i ∉ ys := (List.nodup_cons.mp ny).1
-  have allfixed (t : Fin (n+1)) (ht : t ∈ xs) := hactive t (by simp [ht])
-  have minor (u v : Fin (n+1)) : pairMinor M u v 0 1 =
-      Q.S 0 u * Q.S 1 v - Q.S 0 v * Q.S 1 u := twoRow_column_minor Q u v
-  have bound := sweep_parallel_minor M 0 i 0 1 xs nx
-    (fun h => allfixed 0 h rfl) hix hi alive (fun t ht => by
-      rw [minor, clear t (allfixed t ht), clear i hi, zero_mul, zero_mul, sub_zero])
-  rw [minor, clear i hi, zero_mul, sub_zero, Int.natAbs_mul] at bound
+  have hiy := (List.nodup_cons.mp (List.nodup_append'.mp nd).2.1).1
+  have alive : M.S 0 0 ≠ 0 := (clearActiveColumn_nonzero_le Q 0 (by decide) (by omega) hp).1
   let R := reduceRows P 0 i hi.symm 0
   have numerator := (SmithPivotMinors.reduceRows_target_numerators P 0 i hi.symm 0 1 0).1
   change R.S 0 0 * R.S i 1 = pairMinor P 0 i 0 1 at numerator
@@ -161,11 +152,42 @@ theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
     rw [clearActiveColumn, dite_eq_left (by omega), dite_eq_left (by decide)]
     change transposeState (sweepRows M 0 0 (activeRows (n+1) 0)) = _
     rw [order, sweepRows_append, sweepRows, dite_eq_right hi.symm]
+  refine ⟨?_, ?_⟩
+  · rw [finalState]
+    exact tail.2.trans ((reduceRows_correct P 0 i hi.symm 0).2.1 ▸ Int.gcd_le_natAbs_left _ pn)
   rw [finalState]
   change ((sweepRows R 0 0 ys).S 0 0).natAbs * ((sweepRows R 0 0 ys).S i 1).natAbs ≤ _
   rw [sweepRows_outside R 0 0 ys i hi hiy 1]
   apply (Nat.mul_le_mul_right _ tail.2).trans
   rw [← Int.natAbs_mul, numerator]
+
+/-- At a nonzero two-row pass starting with the top row clear, the scaled
+bottom entry at the target grows by at most the product of the earlier
+scaled bottom entries, replacing zero factors by one. All fields on the right precede
+both sweeps. Later columns, the lower pivot coordinate and temporary
+Euclidean coefficients do not enter the bound. -/
+theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
+    (xs ys : List (Fin (n+1))) (order : activeRows (n+1) 0 = xs ++ i :: ys)
+    (hp : Q.S 0 0 ≠ 0) (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
+    scaledTail (cross Q 0) i ≤ scaledTail Q i * (xs.map fun t => max 1 (scaledTail Q t)).prod := by
+  let M := transposeState (clearActiveColumn Q 0)
+  have hactive (t : Fin (n+1)) (ht : t ∈ xs ++ i :: ys) : t ≠ 0 := by
+    rw [← order, mem_activeRows] at ht
+    exact fun e => by simp [e] at ht
+  have hi := hactive i (by simp)
+  have alive := (clearActiveColumn_nonzero_le Q 0 (by decide) (by omega) hp).1
+  change M.S 0 0 ≠ 0 at alive
+  have nd : (xs ++ i :: ys).Nodup := order ▸ (List.nodup_finRange _).filter _
+  obtain ⟨nx, _, disj⟩ := List.nodup_append'.mp nd
+  have hix : i ∉ xs := fun h => disj h (by simp)
+  have allfixed (t : Fin (n+1)) (ht : t ∈ xs) := hactive t (by simp [ht])
+  have minor (u v : Fin (n+1)) : pairMinor M u v 0 1 =
+      Q.S 0 u * Q.S 1 v - Q.S 0 v * Q.S 1 u := twoRow_column_minor Q u v
+  have bound := sweep_parallel_minor M 0 i 0 1 xs nx
+    (fun h => allfixed 0 h rfl) hix hi alive (fun t ht => by
+      rw [minor, clear t (allfixed t ht), clear i hi, zero_mul, zero_mul, sub_zero])
+  rw [minor, clear i hi, zero_mul, sub_zero, Int.natAbs_mul] at bound
+  apply (cross_target_le_prefix Q i xs ys order hp).2.trans
   apply bound.trans
   apply Nat.mul_le_mul_left
   exact List.prod_le_prod (fun t ht => max_le_max_left 1 (midpoint_top_le Q t hp
@@ -174,7 +196,8 @@ theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
 open SmithIsolation SmithIsolationCount SmithEncoding SmithCrossMinorFamily
   SmithTraceCount SmithMultiplierBudget
 
-private theorem cross_top_clear {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1)) (hi : i ≠ 0) :
+/-- Every completed pair clears the top trailing entries. -/
+theorem cross_top_clear {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1)) (hi : i ≠ 0) :
     (cross Q 0).S 0 i = 0 :=
   clearActiveRow_clears (clearActiveColumn Q 0) 0 (by decide) (by omega) i
     (Nat.pos_of_ne_zero (fun h => hi (Fin.ext h)))
@@ -206,6 +229,24 @@ theorem crosses_two_tail {n : ℕ} (Q : State 2 (n+1)) (a b : Fin (n+1))
 /-- The existing dense bit bound for all minors during the seeding pair. -/
 def seedWidth (s : ℕ) := 81*s^3 + 20*s^2 + 9*s + 1
 
+/-- After the first pair, each trailing minor of a two-row input satisfies
+the cubic dense-input bound, including when the resulting pivot is zero. -/
+theorem dense_seed_scaledTail {n : ℕ} (entries : List ℤ)
+    (count : entries.length = 2*(n+1)) (i : Fin (n+1)) (hi : i ≠ 0) :
+    let A : Dense := ⟨2, n+1, entries, count⟩
+    let B := cross (initial A.toMatrix) 0
+    (scaledTail B i).size ≤ seedWidth (encode A).length := by
+  intro A B
+  let Q := initial A.toMatrix
+  have replay : run Q ((crossTrace Q 0).take (crossTrace Q 0).length) = B := by
+    rw [List.take_length, crossTrace_run]
+  have h := dense_crossTrace_prefix_minor_bits A 0 (crossTrace Q 0).length
+    (id : Fin 2 → Fin 2) ![0,i]
+  change (((run Q _).S.submatrix id ![0,i]).det).natAbs.size ≤ _ at h
+  rw [replay, Matrix.det_fin_two] at h
+  have zero : B.S 0 i = 0 := cross_top_clear Q i hi
+  simpa [scaledTail, zero, Int.natAbs_mul, seedWidth] using h
+
 /-- All passes of the first isolator, on a dense two-row input with at least
 three columns. The first two trailing fields have cubic and quartic bounds
 in the original wire length, including when the seeding pivot is zero. -/
@@ -229,15 +270,8 @@ theorem dense_isolate_two_tail {n : ℕ} (entries : List ℤ)
     apply Nat.size_le.mpr
     rw [← replay]
     exact dense_crossTrace_prefixWidth A 0 _ 1 i
-  have seed (i : Fin (n+3)) (hi : i ≠ 0) : scaledTail B i < 2^w := by
-    have h := dense_crossTrace_prefix_minor_bits A 0 (crossTrace Q 0).length
-      (id : Fin 2 → Fin 2) ![0,i]
-    change (((run Q _).S.submatrix id ![0,i]).det).natAbs.size ≤ w at h
-    rw [replay] at h
-    have zero : B.S 0 i = 0 := cross_top_clear Q i hi
-    apply Nat.size_le.mp
-    rw [Matrix.det_fin_two (B.S.submatrix (id : Fin 2 → Fin 2) ![0,i])] at h
-    simpa [scaledTail, zero, Int.natAbs_mul] using h
+  have seed (i : Fin (n+3)) (hi : i ≠ 0) : scaledTail B i < 2^w :=
+    Nat.size_le.mp (dense_seed_scaledTail entries count i hi)
   have wle : w ≤ (s+1)*w := Nat.le_mul_of_pos_left _ (by omega)
   by_cases hz : B.S 0 0 = 0
   · have eqn : T = B := by

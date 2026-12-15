@@ -7,12 +7,10 @@ whose off-diagonal entries vanish. It does **not** compute those matrices. The
 remaining target is a uniform polynomial-time algorithm, measured in encoded bits,
 not a theorem assuming its own runtime witness.
 
-The latest standalone weekly literature checkpoint is dated
-[13 November 2026 UTC](2026-11-06-literature-review.md#13-november-2026-checkpoint).
-The [22 November entry](#an-additive-target-across-all-sweep-pairs-and-stages-22-november-2026-utc)
-records findings from the 21 November Sydney review. Neither review identified
-a source proving the rectangular forward-map prefix invariant or the uniform
-machine bound for this controller.
+The 12 December Sydney weekly review summary reported no change to the Smith plan. The latest standalone checkpoint in
+this checkout is [13 November 2026 UTC](2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The [16 December proof note](#pivot-weighted-trailing-widths-for-two-rows-16-december-2026-sydney)
+compares Ji's theorem and cost model with the encoded-machine target.
 
 The [12 November computed-trace reduction](#computed-trace-growth-reduction-12-november-2026-utc)
 proves that a polynomial transformed-entry prefix width suffices for all five
@@ -3238,3 +3236,62 @@ output, and composing the optimizer remain open. For 2×N, next seek a
 bound on later trailing minors whose polynomial degree is independent of
 N. Iterating the current two-minor width recurrence separately for each
 extra column does not supply such a bound.
+
+### Pivot-weighted trailing widths for two rows (16 December 2026 Sydney)
+
+The first open growth theorem is
+`∃ P : Polynomial ℕ, ∀ A : Dense, budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The budget adds one plus the binary magnitude width of every multiplier in
+the actual trace. The wire length s counts both terminated unary dimensions
+and a sign, magnitude frame and binary magnitude payload for each row-major
+entry. Global control must pay for operands exposed after pivot changes and
+at subsequent diagonal positions. The exact-turn upper bound and its
+quadratic second-stage witness were already proved in `e95af3b` and `f846849`.
+
+For a two-row matrix with a cleared top row and nonzero pivot p, let Dᵢ be
+the absolute determinant of columns 0 and i, equal to |p| times the magnitude
+of the bottom entry at i. Suppose |p| size(Dᵢ) ≤ K for every trailing i.
+The same K works after each complete pair, at every column and for any
+number of pairs. To see the source of the bound, fix an unvisited column.
+At the midpoint the other unvisited columns are parallel to it. An exact
+visit leaves the pivot minor unchanged. On a nondividing visit the new
+minor's magnitude is at most the old minor's magnitude times the selected
+target magnitude. Its width is therefore at most twice the larger incoming
+width. The new pivot is a proper divisor of the old pivot and has at most
+half its magnitude. Multiplying the width by the current pivot magnitude
+pays for this possible doubling. At the selected column the numerator
+identity transfers the allowance to the bottom field. The subsequent pivot
+can only decrease. Lean checks the iteration in
+`SmithTailCredit.crosses_tail_credit`.
+
+Let p₁ be the pivot after the initial sweep pair on the original input and
+W = 81s³+20s²+9s+1. The checked seeding bound and the controller's exact
+stopping rule give width at most K = max(1,|p₁|)W for **every** trailing
+bottom field after first isolation. If p₁ = 0 the controller stops at the
+seeding pair, whose fields already satisfy W. For any N ≥ 2 columns,
+`dense_second_isolate_budget` gives K + N(17K+2) bits for the second
+isolator, including its zero-clearing pass when taken. For a nonzero first
+column with gcd g, the midpoint pivot has magnitude g and |p₁| ≤ g.
+With 1 ≤ g ≤ s, `second_isolate_budget_of_small_gcd` gives the degree-five
+bound sW + s(17sW+2), including mixed visits and arbitrary rank.
+The numerical factor |p₁| can be exponential in s. The cost of the first
+isolator and the uniform machine running time remain open for general 2×N.
+The integer controller and all four transformation and inverse identities
+are inherited from the existing correctness proof.
+
+The next question is whether the Euclidean coefficient multiplying an outside
+minor can be charged across successive mixed visits by a polynomial in the
+**binary width** of the seed pivot. The current argument spends a factor of
+two of numerical pivot magnitude for each possible width doubling. The lower
+pivot coordinate at the start of subsequent 2×N passes also needs an
+original-input allowance to bound the full trace. The pinned dependency's
+`MachineComposition.compositionMachine_outputsInTime` takes both component
+runs as premises and charges intermediate transfer. The full decomposition
+machine, its five-matrix output costs and the optimizer composition remain open.
+
+The 12 December Sydney weekly review summary reported no change to the Smith
+plan. A targeted reading on 16 December Sydney (15 December UTC) confirmed
+that Theorem 2.1 in Ji v2, dated 1 August 2026, assumes a nonsingular square
+matrix. Section 6.2 assigns zero arithmetic cost to structural operations
+including indexing and transposition. The proof above concerns the project's
+own signed rectangular trace. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
