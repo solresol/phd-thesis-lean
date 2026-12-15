@@ -4962,3 +4962,91 @@ Evidence: the 15 December projectless `work/`, including `target-build.log`,
 `FramingExamples.lean`, `machine-executions.jsonl`, `check_framing.py`,
 `oracle.log`, `execution-validation.json`, source/dependency audits and
 `validation-summary.json`.
+
+
+### 16 December 2026: binary tuple-source preparation for fixed arity
+
+`FiniteTuplePreparation` closes the fixed-arity source-preparation runtime
+component for `complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+For every fixed k, `computableInPolyTime` supplies one finite machine that reads
+k ordinary binary coordinate prefixes followed by a counted rational assignment.
+It executes all bounded prefix parsers, retains earlier coordinates during later
+parsing, parses the assignment, and routes the results into the storage consumed
+by `FiniteTuple`. Each unary expansion is bounded by the remaining payload;
+large binary integers cannot cause an uncharged expansion. The polynomial is
+in original binary input length, with k fixed as the thesis fixes the arity.
+No joint polynomial in an unbounded k is asserted.
+
+`prepare_encode` identifies the exact physical output on in-range coordinates,
+including zero arity, empty assignments, signed/nonintegral values, repeated
+coordinates and their order. `originalOutputsInTime` gives the corresponding
+initial-to-halted machine execution, charging the parsers, pair-preservation
+adapters, routing, transfers and cleanup. `prepare_length_le` bounds prepared
+storage on every raw word by (k+1)(2L+1) symbols for L original bits. The new
+routing machine itself takes exactly 2M+3 transitions on M intermediate symbols
+and clears all its private stacks and observations.
+
+The rational-list parser's final delimiter is retained as one extra empty field.
+`selected_guard` proves that every valid original coordinate still selects its
+original canonical rational field; the marker is beyond every such coordinate.
+This is a storage convention, not an extra domain value.
+
+**The machine parameter k is fixed; its input starts at the first coordinate,
+after the coordinate-list count header.** Selecting the right machine from
+that encoded count (bounded by the fixed arity limit), extracting this segment
+from `Input.encode`, range checking arbitrary raw indices, and composing the
+prepared source with traversal/framing still need a complete execution theorem.
+Although the preparation function is total on raw words, it does not have a
+whole-input rejection contract: earlier parsed coordinates can survive later
+parse failure, and the reused fraction parser permits unreduced fractions.
+No canonical objective validation is claimed. Full query/table preparation,
+palette/code construction, clause emission and the complete compiler runtime
+remain open. The headline stays Partial. Rational regression NP-completeness
+remains complete; counter-based time/space transfer, sampling and applications
+remain open. No external counter hypothesis or ETH verification claim is used.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This proves a fixed-arity binary data-access ingredient, retaining exact values
+and multiplicities. It does not change the thesis claim or its assumptions.
+Started clean at `9cc6b08`, fetched and fast-forwarded `9c22e85`, preserving its
+Smith-tail-credit work. Exact predecessor CI 49385661125 passed. Read the
+historical 13 November weekly checkpoint and the Smith plan's later recorded
+21/22 November findings; those are stale literature records, not a fresh search
+or external-counter compatibility audit. Thesis, siblings, dependencies,
+adapters, toolchain and schedules are unchanged.
+
+Validation: targeted and full `lake build PhdThesisLean DiscreteMetricRegression`
+pass (9,411 jobs), with no new-module warnings. A separate type/axiom audit covers
+all 42 new explicit declarations and both existing positive-dimension rational
+NP-completeness endpoints: 41 standard-only and three axiom-free reports. Only
+`propext`, `Classical.choice` and `Quot.sound` occur. Full-build reports are
+1,778 standard-only and 42 axiom-free; 559 warnings are inherited. All 281
+project/adapter sources pass the prohibited-token scan, and all ten dependency
+pins and tracked dependency sources remain unchanged and clean.
+
+Five kernel-checked examples pass. Executable validation runs the routing TM2
+8,710 times (4,865 arbitrary tagged words and 3,845 binary-source cases), taking
+249,970 transitions. Of the binary cases, 2,822 valid sources additionally run
+the complete existing traversal/transfer/framing machine, taking 1,062,011
+transitions. Independent Python checks original natural/rational parsing,
+bounded expansions, source size, coordinate order and multiplicity, the extra
+marker, canonical selected tuple bits, exact routing transition counts and
+cleared workspace/reset control. The 1,023 raw-binary cases include every word
+through seven bits at arities zero through three and oversized indices up to
+2^64. Valid cases include empty data, negative/fractional values, repeated
+coordinates, 30-entry assignments and arity 30.
+
+The executable checks run parser functions to prepare the routing machine's
+input; they do not execute the entire composed preparation machine. Its complete
+runtime is the universal Lean theorem. Downstream executions check compatibility
+with traversal/framing; a single composed original-input tuple execution theorem
+remains open. Failed intermediate elaborations and test-harness diagnostics are
+excluded from final validation evidence.
+
+Evidence: the 16 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `PreparationAudit.lean`, `final-axiom-audit.log`,
+`PreparationExamples.lean`, `machine-executions.jsonl`, `check_preparation.py`,
+`oracle.log`, source/dependency audits and `validation-summary.json`.

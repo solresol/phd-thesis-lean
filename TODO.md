@@ -558,6 +558,12 @@ source hash and separate semantic, size and machine milestones.
   8(L+1)² finite-machine transitions, and compose repeated traversal, intermediate
   transfer and framing in 8(M²+1)²+7M²+8M+9 transitions. The input remains prepared
   assignment fields and valid unary coordinates; all repeated values are retained.
+- [x] Prepare tuple source storage from k binary coordinate prefixes and a counted
+  rational assignment for every fixed arity k (`FiniteTuplePreparation`). All
+  parser, bounded unary expansion, preservation, routing and transfer costs are
+  charged in original bits; storage is at most (k+1)(2L+1). The final delimiter
+  is an inaccessible empty field. Count-header dispatch and full composition
+  remain separate.
 - [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
@@ -582,8 +588,13 @@ repeated access and ordered field assembly while restoring the assignment after
 every lookup. Its source has delimited fields and unary coordinates; do not
 repeat this loop. `FiniteTupleFraming.tupleOutputsInTime` now composes traversal,
 transfer and exact canonical count framing on one finite machine; do not repeat
-that conversion. Next construct the prepared source from binary coordinates,
-prepare the complete query/table storage, and charge
+that conversion. `FiniteTuplePreparation.originalOutputsInTime` now constructs
+its source from k original binary coordinate prefixes plus a counted assignment,
+for each fixed k. Reuse `prepare_encode`, `prepare_length_le` and `selected_guard`.
+The coordinate-list count header is not consumed by this machine. Next dispatch
+on that header within the fixed arity limit, route the relevant objective segment,
+check invalid indices/canonical inputs, and compose preparation with traversal
+and framing. Prepare the complete query/table storage, and charge
 nested objective-input parsing, canonical validation,
 palette/code construction and clause emission. The complete compiler remains
 a Lean function without an end-to-end finite-machine time bound.
