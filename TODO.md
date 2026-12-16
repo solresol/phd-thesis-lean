@@ -594,8 +594,11 @@ its source from k original binary coordinate prefixes plus a counted assignment,
 for each fixed k. Reuse `prepare_encode`, `prepare_length_le` and `selected_guard`.
 The coordinate-list count header is not consumed by this machine. Next dispatch
 on that header within the fixed arity limit, route the relevant objective segment,
-check invalid indices/canonical inputs, and compose preparation with traversal
-and framing. Prepare the complete query/table storage, and charge
+check invalid indices/canonical inputs. `FiniteTupleBinary.outputsInTime` now
+composes preparation, traversal and framing on one finite machine, with all
+transfers and cleanup charged in original binary bits. Its overhead beyond
+preparation is quadratic for each fixed arity; reuse it rather than repeating
+the composition. Prepare the complete query/table storage, and charge
 nested objective-input parsing, canonical validation,
 palette/code construction and clause emission. The complete compiler remains
 a Lean function without an end-to-end finite-machine time bound.

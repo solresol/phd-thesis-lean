@@ -5052,3 +5052,76 @@ Evidence: the 16 December projectless `work/`, including `target-build.log`,
 `full-build.log`, `PreparationAudit.lean`, `final-axiom-audit.log`,
 `PreparationExamples.lean`, `machine-executions.jsonl`, `check_preparation.py`,
 `oracle.log`, source/dependency audits and `validation-summary.json`.
+
+### 17 December 2026: one binary-input tuple machine
+
+`FiniteTupleBinary.outputsInTime` closes the original-input composition
+obligation for the fixed-arity coordinate-access component of
+`complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+For each fixed k, one finite TM2 starts with k binary natural prefixes followed
+by the original counted rational assignment and halts with exactly the canonical
+`encodeRats` word for the selected tuple. Binary parsing, bounded unary index
+construction, pair preservation, source routing, repeated traversal, all
+intermediate transfers, count framing and cleanup are included. Coordinates can
+repeat and appear in any order. Zero arity, empty assignments (at zero arity),
+negative and nonintegral values are covered. `selected_guard` discharges the
+parser's extra end marker: it never becomes a selected domain value.
+
+Let L be the original binary word length, M=(k+1)(2L+1), and P_k the already
+checked preparation machine's time polynomial. The complete execution takes
+at most P_k(L)+8(kM+1)^2+3M^2+12M+4kM+13 transitions. The added traversal/framing
+overhead is quadratic in L for fixed k. `wordsOutputsInTime` uses the sharper
+selected-storage bound kM instead of M² and supports empty word fields, which
+is needed for the end marker. `output_length` bounds the complete canonical
+output by 3kM+1 bits. The execution theorem uses `TM2OutputsInTime`, whose
+halted configuration includes reset control and empty private stacks.
+
+This is an actual machine composition theorem on valid fixed-arity inputs.
+**The arity is still a fixed program parameter, and the binary word starts after
+the coordinate-list count header.** Dispatch from that header, extraction from
+the nested objective record, arbitrary-index rejection, canonical validation,
+complete query/table storage, palette/code construction and clause emission
+remain open. The theorem does not give a whole-input rejection contract or a
+single polynomial uniform in unbounded k. The complete compiler, conditional
+counter time/space transfers, sampling and applications remain open. Rational
+NP-completeness remains complete. No external SAT-counter assumption or
+compatibility claim is used, and no ETH-refutation verification is claimed.
+
+Thesis comparison: unchanged clean commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`, agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This supplies fixed-arity binary coordinate access used by explicit predicates;
+it is a partial ingredient of the proposition and needs no thesis correction.
+Started clean at `a21572e`, fetched and fast-forwarded `58931e9`, preserving the
+Smith pivot-width obstruction. Exact predecessor CI 49639113881 passed. Read
+the historical 13 November literature checkpoint and the later scope notes in
+the Smith plan; these are historical records, not a fresh literature search or
+external-counter audit. Thesis, siblings, dependency pins, adapters, toolchain
+and automation schedules are unchanged.
+
+Validation: targeted and full `lake build PhdThesisLean DiscreteMetricRegression`
+pass (9,413 jobs); the new module is warning-free. Separate type/axiom audit
+covers all six explicit new declarations and both existing positive-dimension
+rational NP-completeness endpoints. All eight reports use only `propext`,
+`Classical.choice` and `Quot.sound`. Full-build reports comprise 1,782
+standard-only and 42 axiom-free reports; 559 warnings are inherited. All 283
+project/adapter sources pass the prohibited-token scan. All ten dependency pins
+and tracked dependency sources remain unchanged and clean.
+
+Three kernel-checked complete-machine examples pass. Six further kernel
+reductions execute the entire composed machine from original binary bits,
+including every parser, for 11,237 transitions in total (77, 257, 803, 1,139,
+3,857 and 5,104 steps). Independent Python re-encoding checks all six exact
+canonical outputs, input-stack exhaustion and output-size bounds. Cases cover
+empty and nonempty assignments at zero arity, zero, negative and fractional
+values, repeated and reordered coordinates. These reductions execute the whole
+machine, unlike the previous preparation tests that started from parser-function
+outputs. The universal theorem, rather than these finite cases, proves the
+polynomial runtime and canonical cleanup of all private stacks. Failed
+intermediate elaborations are excluded from final validation evidence.
+
+Evidence: the 17 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `BinaryTupleAudit.lean`, `final-axiom-audit.log`,
+`BinaryTupleExamples.lean`, `machine-executions.log`, `check_executions.py`,
+`oracle.log`, source/dependency audits and `validation-summary.json`.

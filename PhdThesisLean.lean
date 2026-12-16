@@ -238,3 +238,4 @@ import PhdThesisLean.FiniteCoordinateMachine
 import PhdThesisLean.FiniteTupleMachine
 import PhdThesisLean.FiniteTupleFraming
 import PhdThesisLean.FiniteTuplePreparation
+import PhdThesisLean.FiniteTupleBinary

@@ -11376,3 +11376,41 @@ token scan, `git diff --check`, and `#print axioms cleared_pass_increases_credit
 (propext and Quot.sound). Next try charging earlier targets' widths to
 the growing minor. A proof must account for reuse of those targets across
 passes. The general five-matrix bit bound and machine runtime remain open.
+
+
+## 17 December 2026: original binary tuple composition
+
+Closed the fixed-arity original-input execution obligation with
+`FiniteTupleBinary.outputsInTime`: one actual finite TM2 parses binary
+coordinates and the counted rational assignment, constructs the source,
+traverses it and frames the exact canonical selected tuple. All transfers and
+cleanup are charged. For L original bits and M=(k+1)(2L+1), the time bound is
+P_k(L)+8(kM+1)^2+3M²+12M+4kM+13, where P_k is the checked preparation
+polynomial. Output length is at most 3kM+1. Empty arity, signed fractions,
+reordered and repeated coordinates are covered. The inaccessible parser marker
+is handled by the general word-tuple execution theorem.
+
+The input still starts after the coordinate-list count header; k is a fixed
+program parameter. Dispatch, nested objective extraction, malformed/canonical
+validation, query/table preparation and complete compiler runtime remain open.
+No whole-input rejection, unbounded-k uniform polynomial, external-counter
+compatibility or ETH-refutation claim. Rational NP-completeness remains complete;
+conditional time/space transfers, sampling and applications remain open.
+
+Started clean a21572e; fetched/fast-forwarded 58931e9 and preserved Smith work.
+Predecessor CI 49639113881 succeeded. Thesis clean and unchanged at 3ed947f5;
+agenda/addendum hashes unchanged. Statement comparison needs no correction.
+Historical literature checkpoint and later Smith scope notes read; no fresh
+search or external artifact audit. Dependencies, siblings, thesis and schedules
+unchanged.
+
+Validation: warning-free new module, targeted/full build (9413 jobs), all six
+new declarations and both rational NP endpoints audited standard-only. Full
+build: 1782 standard-only/42 axiom-free reports, 559 inherited warnings. All
+283 project/adapter sources prohibited-token clean; ten dependency pins and
+tracked sources unchanged/clean. Three complete-machine kernel examples pass;
+six full machine reductions execute 11237 transitions. Independent Python
+checks exact canonical bits, input exhaustion and output bounds. Universal
+Lean proof supplies runtime and all-private-stack cleanup. Failed intermediate
+elaborations excluded. Evidence in the 17 December projectless work directory;
+see THEOREM_STATUS for exact theorem boundaries and evidence filenames.
