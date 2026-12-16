@@ -11357,3 +11357,22 @@ Evidence: the 16 December projectless `work/`, including `target-build.log`,
 `full-build.log`, `PreparationAudit.lean`, `final-axiom-audit.log`,
 `PreparationExamples.lean`, `machine-executions.jsonl`, `check_preparation.py`,
 `oracle.log`, source/dependency audits and `validation-summary.json`.
+
+### 16 December 2026 UTC — Smith pivot-width obstruction
+
+Reviewed 9c22e853 and the plan's 12 December Sydney literature summary.
+The latest standalone review in this checkout ends 13 November UTC. The
+question concerned this controller's mixed Euclidean visits and required no
+new external theorem. Tested the signed pair recurrence on several inputs,
+then replayed the distinguishing 2×3 input using Lean's actual `cross`.
+The new `SmithPivotWidthObstruction.cleared_pass_increases_credit` proves
+that both incoming credits are 200 while one outgoing credit is 216.
+The proof uses kernel reduction. An independent integer replay and Lean
+evaluation helped select the witness. Only the theorem is proof evidence.
+
+Commands: shared runtime `check.py`, guarded pinned Lake builds of
+`PhdThesisLean.SmithPivotWidthObstruction` and `PhdThesisLean`, changed-source
+token scan, `git diff --check`, and `#print axioms cleared_pass_increases_credit`
+(propext and Quot.sound). Next try charging earlier targets' widths to
+the growing minor. A proof must account for reuse of those targets across
+passes. The general five-matrix bit bound and machine runtime remain open.

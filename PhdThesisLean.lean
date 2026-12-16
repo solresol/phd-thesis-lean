@@ -30,6 +30,7 @@ import PhdThesisLean.SmithMixedLower
 import PhdThesisLean.SmithTwoByTwoBudget
 import PhdThesisLean.SmithOutsideMinor
 import PhdThesisLean.SmithTailCredit
+import PhdThesisLean.SmithPivotWidthObstruction
 import PhdThesisLean.SmithOriginalMinorObstruction
 import PhdThesisLean.SmithPivotMinors
 import PhdThesisLean.AllDifferent

@@ -3295,3 +3295,21 @@ that Theorem 2.1 in Ji v2, dated 1 August 2026, assumes a nonsingular square
 matrix. Section 6.2 assigns zero arithmetic cost to structural operations
 including indexing and transposition. The proof above concerns the project's
 own signed rectangular trace. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2).
+
+## Testing pivot width as a weight (16 December 2026 UTC)
+
+For a cleared top row with pivot p and bottom entries yᵢ, 9c22e853 bounds
+|p| times the binary width of |p yᵢ| through a computed pass. Can the
+weight |p| be replaced directly by its binary width? For the initial rows
+(16,0,0) and (8,v,v), where v = 2³⁵+4, both trailing columns start at
+5·40 = 200. After the actual column and row sweeps the last column costs
+3·72 = 216 by that measure. The witness is kernel-checked in
+`SmithPivotWidthObstruction.cleared_pass_increases_credit`. A falling pivot
+can leave a larger trailing determinant than this weight can pay for.
+
+This retires the direct substitution with the same cleared-row hypotheses.
+It leaves open a bound that charges growth to earlier column visits or uses
+stronger hypotheses on states reached after the initial pass. The global
+obligation remains a polynomial in the original dense binary encoding bounding
+the sum of signed multiplier widths in `decomposeTrace`, as characterized by
+`SmithMultiplierBudget.polynomial_budget_iff`. The example measures one pass.

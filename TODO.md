@@ -214,6 +214,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the lower pivot coordinate after each 2×3 sweep pair starting with a nonzero pivot and cleared top row (`SmithOutsideMinor.twoByThree_cross_lower`).
 - [x] Sum both isolators on every signed 2×3 input, measuring the computed additions in original wire bits (`SmithOutsideMinor.twoByThree_decompose_budget`).
 - [x] Bound every trailing bottom field across the complete first isolation of a signed two-row matrix, with a factor max(1,|p|) for pivot p after the first pair. If the positive gcd of the original first column is at most the input bit length, the second isolator costs at most a fixed degree-five polynomial for any column count of at least two (`SmithTailCredit.second_isolate_budget_of_small_gcd`).
+- [x] Test binary pivot width as a direct replacement for pivot magnitude in the cleared-pass allowance. The allowance can grow from 200 to 216 in one pass (`SmithPivotWidthObstruction.cleared_pass_increases_credit`).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

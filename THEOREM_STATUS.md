@@ -100,7 +100,9 @@ first-column entries is at most s, then K ≤ sW and N ≤ s. This gives a
 degree-five second-stage bound even when a perpendicular visit changes the
 pivot (`SmithTailCredit.second_isolate_budget_of_small_gcd`). The unrestricted
 allowance depends on the numerical value of the seed pivot, which can be
-exponential in its encoded width.
+exponential in its encoded width. A checked 2×3 example rules out directly
+substituting pivot width in this one-pass nonincrease argument
+(`SmithPivotWidthObstruction.cleared_pass_increases_credit`).
 
 For the first cross of any two-row matrix with at least one column,
 `SmithMinorFamily.twoRow_mixed_cross_trailing_width` bounds the bottom-tail
