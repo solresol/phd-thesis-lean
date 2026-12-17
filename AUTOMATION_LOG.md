@@ -11414,3 +11414,34 @@ checks exact canonical bits, input exhaustion and output bounds. Universal
 Lean proof supplies runtime and all-private-stack cleanup. Failed intermediate
 elaborations excluded. Evidence in the 17 December projectless work directory;
 see THEOREM_STATUS for exact theorem boundaries and evidence filenames.
+
+## 18 December 2026 Sydney — second-pivot multiplier cost for every signed 2×4 input
+
+Question: Can the third trailing column be bounded in the original input bits
+after arbitrary mixed passes, without a bound on the numerical first-column
+gcd? The optional exact-midpoint and example-family tasks were already
+settled in e95af3b and f846849. The 12 December literature summary reports
+no new applicable human theorem. The source/version, access date and scope
+are recorded in today's Smith plan entry.
+
+Used the ordered prefix product from `cross_scaledTail`. The first width
+allowance stays fixed, the second grows at most linearly in the pass count,
+and summing these two charges gives a quadratic allowance for the third.
+`crosses_three_tail` applies even with more columns following these three.
+`twoByFour_second_isolate_budget` uses the actual stopping count or immediate
+zero stop, the original dense 2×4 encoding and the complete last-isolator
+bound. The resulting degree-five polynomial covers every rank and gcd.
+
+Verification: sourced the saved runtime and ran
+`python3 /workspace/shared/theorem-provers/check.py`, then used pinned Lake
+4.35.0 with the guarded runner for `lake build PhdThesisLean.SmithOutsideMinor`
+and `lake build`. Both new declarations have explicit `#print axioms`
+audits (propext, Classical.choice, Quot.sound). No prohibited declaration
+or term in the 283 tracked Lean sources. Read the pinned dependency's
+`MachineComposition.compositionMachine_outputsInTime` contract: it takes
+both component runs as premises and charges intermediate transfer.
+
+Next: bound the lower pivot coordinate after three trailing visits in a
+cleared 2×4 pass to address the first-stage charge. For arbitrary dimensions,
+a degree independent of the column index, global prefix/output bounds and
+a uniform machine with optimizer composition are still required.

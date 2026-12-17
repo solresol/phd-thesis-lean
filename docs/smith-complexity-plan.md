@@ -3313,3 +3313,32 @@ stronger hypotheses on states reached after the initial pass. The global
 obligation remains a polynomial in the original dense binary encoding bounding
 the sum of signed multiplier widths in `decomposeTrace`, as characterized by
 `SmithMultiplierBudget.polynomial_budget_iff`. The example measures one pass.
+
+## A third trailing column across passes (18 December 2026 Sydney)
+
+The first unfinished obligation asks for one natural polynomial bounding
+`budget (decomposeTrace A)` at `(SmithEncoding.encode A).length` for every
+dense signed rectangular input. The 2×N exact-midpoint bound and matching
+second-pivot family were already checked. The next fixed-width case allows
+arbitrary mixed visits and an unrestricted first-column gcd.
+
+Start a two-row pass with nonzero pivot and cleared top row. For the first
+three trailing columns let the magnitudes of their determinants against the
+pivot column be strictly below 2ʷ, 2ᵈ and 2ᵉ. The existing ordered product
+estimate gives exponent allowances w, d+w and e+w+d after one pass. Iterating
+gives the third column allowance e+t(w+d)+t²w after t passes
+(`crosses_three_tail`). Later columns do not enter this estimate.
+
+For an original 2×4 wire of length s, the first pair seeds all three exponents
+with W = 81s³+20s²+9s+1. A zero seed pivot stops immediately. Otherwise the
+controller takes at most s further passes, so the third outgoing bottom
+entry has width at most (s+1)²W. The one-row trace at the second pivot then
+costs at most W+17(s+1)W+17(s+1)²W+4, including visits to cleared zeros.
+This is a local multiplier bound. The total first-stage charge still requires
+a bound on the lower pivot field at the start of each pass. For variable
+column count this induction also needs a degree independent of column position.
+
+The 12 December weekly summary and 16 December source check remain the
+available literature record. Ji v2 assumes a nonsingular square matrix and
+counts arithmetic leaves (Theorem 2.1 and §6.2, accessed 16 December Sydney).
+Its hypotheses do not cover these signed rectangular traces. [Ji, v2](https://arxiv.org/html/2607.22524v2).

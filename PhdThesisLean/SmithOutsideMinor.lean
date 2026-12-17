@@ -226,6 +226,40 @@ theorem crosses_two_tail {n : ℕ} (Q : State 2 (n+1)) (a b : Fin (n+1))
       (cross_top_clear Q) (first.trans_lt ha) hb'
     simpa only [crosses, Nat.succ_mul, Nat.add_assoc, Nat.add_comm w (t*w)] using step
 
+/-- The third trailing minor has a quadratic width allowance in the number
+of complete passes, independent of all later columns. -/
+theorem crosses_three_tail {n : ℕ} (Q : State 2 (n+1)) (a b c : Fin (n+1))
+    (rest : List (Fin (n+1))) (order : activeRows (n+1) 0 = a :: b :: c :: rest)
+    (t w d e : ℕ) (hp : Q.S 0 0 ≠ 0) (clear : ∀ i ≠ 0, Q.S 0 i = 0)
+    (ha : scaledTail Q a < 2^w) (hb : scaledTail Q b < 2^d)
+    (hc : scaledTail Q c < 2^e) :
+    scaledTail (crosses Q 0 t) c < 2^(e + t*(w+d) + t*t*w) := by
+  induction t generalizing Q d e with
+  | zero => simpa [crosses] using hc
+  | succ t ih =>
+    have first := cross_scaledTail Q a [] (b :: c :: rest) order hp clear
+    have second := cross_scaledTail Q b [a] (c :: rest) order hp clear
+    have third := cross_scaledTail Q c [a,b] rest order hp clear
+    simp only [List.map_nil, List.map_cons, List.prod_nil, List.prod_cons, Nat.mul_one]
+      at first second third
+    have aw : max 1 (scaledTail Q a) ≤ 2^w := max_le Nat.one_le_two_pow ha.le
+    have bd : max 1 (scaledTail Q b) ≤ 2^d := max_le Nat.one_le_two_pow hb.le
+    have h₂ : scaledTail (cross Q 0) b < 2^(d+w) := by
+      rw [pow_add]
+      exact second.trans_lt (Nat.mul_lt_mul_of_lt_of_le hb aw (by positivity))
+    have h₃ : scaledTail (cross Q 0) c < 2^(e+(w+d)) := by
+      rw [pow_add, pow_add]
+      exact third.trans_lt (Nat.mul_lt_mul_of_lt_of_le hc (Nat.mul_le_mul aw bd)
+        (by positivity))
+    have step := ih (cross Q 0) (d+w) (e+(w+d))
+      (cross_nonzero_le Q 0 (by decide) (by omega) hp).1
+      (cross_top_clear Q) (first.trans_lt ha) h₂ h₃
+    apply step.trans_le
+    apply Nat.pow_le_pow_right (by decide)
+    nlinarith
+
+#print axioms crosses_three_tail
+
 /-- The existing dense bit bound for all minors during the seeding pair. -/
 def seedWidth (s : ℕ) := 81*s^3 + 20*s^2 + 9*s + 1
 
@@ -331,6 +365,57 @@ theorem twoByThree_second_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.c
     (17*(T.S 1 2).natAbs.size+1+0) + 1 at charge
   change budget (isolateTrace T 1) ≤ seedWidth s + 17*((s+1)*seedWidth s) + 2
   omega
+
+/-- Original-wire multiplier charge for the second isolator on signed 2×4
+inputs, including its pass over cleared zeros. -/
+theorem twoByFour_second_isolate_budget (entries : List ℤ) (count : entries.length = 8) :
+    let A : Dense := ⟨2, 4, entries, count⟩
+    let T := isolate (initial A.toMatrix) 0
+    let s := (encode A).length
+    let w := seedWidth s
+    budget (isolateTrace T 1) ≤ w + 17*((s+1)*w) + 17*((s+1)^2*w) + 4 := by
+  intro A T s w
+  let Q := initial A.toMatrix
+  let B := cross Q 0
+  have fields := dense_isolate_two_tail (n := 1) entries count
+  change (T.S 1 1).natAbs.size ≤ w ∧ (T.S 1 2).natAbs.size ≤ (s+1)*w at fields
+  have third : (T.S 1 3).natAbs.size ≤ (s+1)^2*w := by
+    by_cases hz : B.S 0 0 = 0
+    · have eqn : T = B := by
+        change isolate Q 0 = B
+        rw [isolate, dite_eq_left (by decide : 0 < 2), dite_eq_left (by decide : 0 < 4)]
+        exact dite_eq_left hz
+      rw [eqn]
+      have width := dense_crossTrace_prefixWidth A 0 (crossTrace Q 0).length 1 3
+      change ((run Q ((crossTrace Q 0).take (crossTrace Q 0).length)).S 1 3).natAbs < 2^w at width
+      rw [List.take_length, crossTrace_run] at width
+      exact (Nat.size_le.mpr width).trans (Nat.le_mul_of_pos_left _ (by positivity))
+    · let t := nonzeroPasses B 0 (by decide : 0 < 2) (by decide : 0 < 4) hz
+      have ht : t ≤ s := (nonzeroPasses_le_size B 0 _ _ hz).trans
+        (crossDense_pivot_size_le_input_length A 0 (by decide : 0 < 2) (by decide : 0 < 4))
+      have eqn : crosses B 0 t = T := by
+        change _ = isolate Q 0
+        rw [isolate, dite_eq_left (by decide : 0 < 2), dite_eq_left (by decide : 0 < 4)]
+        exact (nonzeroPasses_replay B 0 _ _ hz).trans (dite_eq_right hz).symm
+      have seed (i : Fin 4) (hi : i ≠ 0) : scaledTail B i < 2^w :=
+        Nat.size_le.mp (dense_seed_scaledTail (n := 3) entries count i hi)
+      have cap := crosses_three_tail B 1 2 3 [] (by decide) t w w w hz (cross_top_clear Q)
+        (seed 1 (by decide)) (seed 2 (by decide)) (seed 3 (by decide))
+      have pos := (crosses_two_tail B 1 2 [3] (by decide) t w w hz (cross_top_clear Q)
+        (seed 1 (by decide)) (seed 2 (by decide))).1
+      rw [eqn] at cap pos
+      have le : (T.S 1 3).natAbs ≤ scaledTail T 3 :=
+        Nat.le_mul_of_pos_left _ (Int.natAbs_pos.mpr pos)
+      apply (Nat.size_le.mpr (le.trans_lt cap)).trans
+      calc
+        w + t*(w+w) + t*t*w = (t+1)^2*w := by ring
+        _ ≤ _ := by gcongr
+  have charge := twoRow_last_isolate_budget (n := 2) T
+  change budget (isolateTrace T 1) ≤ (T.S 1 1).natAbs.size +
+    ((17*(T.S 1 2).natAbs.size+1) + ((17*(T.S 1 3).natAbs.size+1) + 0)) + 2 at charge
+  omega
+
+#print axioms twoByFour_second_isolate_budget
 
 /-- One column visit with a live pivot. Exact division retains the pivot
 coordinate, including when the target is zero. -/
