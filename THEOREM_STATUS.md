@@ -5130,3 +5130,75 @@ Evidence: the 17 December projectless `work/`, including `target-build.log`,
 `full-build.log`, `BinaryTupleAudit.lean`, `final-axiom-audit.log`,
 `BinaryTupleExamples.lean`, `machine-executions.log`, `check_executions.py`,
 `oracle.log`, source/dependency audits and `validation-summary.json`.
+
+### 18 December 2026: total bounded arity-header decoding
+
+`FiniteArityHeader` closes the bounded coordinate-list header-decoding component
+of `complexity-regimes/eth-addendum.tex`, `prop:sparse-compiled-subexp`.
+For each fixed arity bound a, `computableInPolyTime` supplies one finite TM2
+on arbitrary original binary words. It consumes a canonical count header,
+checks the count against a, and emits a `Fin (a+1)` tag followed by the exact
+unchanged suffix. The composed execution charges canonical parsing, bounded
+unary expansion, routing, transfers, the finite arity guard and cleanup.
+`outputsInTime` gives its polynomial time bound in original input bits.
+
+`output_success_iff` and `output_nil_iff` characterize all accepted/rejected
+words: input must be `encodeNat n ++ rest`, with n≤a and n≤rest.length.
+The payload-length guard prevents an uncharged expansion. `coordinates_output`
+and `coordinatesOutputsInTime` prove that this extra guard always holds for
+an actual encoded coordinate list and retain every coordinate bit and following
+field in order. No range check on coordinate values is asserted. Zero arity
+works, including an empty suffix; failure remains distinct from a valid zero
+count. Noncanonical, truncated and oversized headers are rejected. The output
+has at most L+1 symbols for L original bits. The new finite guard takes at most
+2M+2 transitions on any M-symbol intermediate word, clears private stacks and
+resets control, including on rejection. The arity bound is a fixed machine
+parameter; no unbounded integer is kept in finite control.
+
+**Dispatch from the finite tag into the appropriate tuple program remains open.**
+This machine prepares that dispatch but does not perform tuple selection or
+validate its suffix. Extraction from the nested objective record, invalid-index
+and canonical-payload rejection, complete query/table storage, palette/code
+construction, clause emission and whole-compiler runtime remain open. The
+headline proposition stays Partial. Rational NP-completeness and the balanced
+counting circuit remain complete; conditional counter time/space transfers,
+sampling and applications remain open. No external SAT-counter hypothesis or
+compatibility claim was introduced, and no ETH-refutation verification is claimed.
+
+Thesis comparison: clean unchanged commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`; agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This is a partial encoding/runtime ingredient for explicit bounded-arity
+predicates, with no change to the mathematical claim. Started clean at
+`85e7a75`, fetched and fast-forwarded `f792360`, preserving its Smith work.
+Predecessor CI run 49895087014 passed. Read the historical 13 November literature
+checkpoint; no fresh literature search or external-counter audit is claimed.
+Thesis, siblings, dependency pins, adapters, toolchain and schedules are unchanged.
+
+Validation: targeted and full `lake build PhdThesisLean DiscreteMetricRegression`
+pass (9,414 jobs); the new module is warning-free. Separate type/axiom audit
+covers all 38 new explicit declarations plus both positive-dimension rational
+NP-completeness endpoints: 28 standard-only and 12 axiom-free reports. Only
+`propext`, `Classical.choice`, `Quot.sound` occur. Full-build reports are 1,788
+standard-only and 42 axiom-free; all 559 warning occurrences are inherited.
+All 284 project/adapter sources pass the prohibited-token scan. All ten dependency
+pins and tracked dependency sources are unchanged and clean. Diff check passes.
+
+Four kernel-checked complete-machine examples pass. Ten further kernel reductions
+execute the entire composed binary-input decoder, including the parsers, in
+1,857 transitions total. Independent Python checks canonical acceptance/rejection,
+exact finite tags, suffix bits, input exhaustion and output-size bounds.
+Executable checks additionally run the new guard on all 15,624 tagged words
+through length five at arity bounds zero through three, taking 135,156 transitions.
+An independent recognizer checks every output, exact transition count, the
+linear bound, cleared input/workspace and reset control. The universal theorem
+proves cleanup for the complete composition; the ten complete-machine tests
+check input exhaustion, not every private stack. Failed intermediate elaborations
+and test-harness diagnostics are excluded from final validation evidence.
+
+Evidence: the 18 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `HeaderAudit.lean`, `final-axiom-audit.log`,
+`HeaderExamples.lean`, `machine-executions.log`, `check_executions.py`,
+`oracle.log`, `execution-validation.json`, source/dependency audits and
+`validation-summary.json`.

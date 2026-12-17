@@ -593,9 +593,13 @@ transfer and exact canonical count framing on one finite machine; do not repeat
 that conversion. `FiniteTuplePreparation.originalOutputsInTime` now constructs
 its source from k original binary coordinate prefixes plus a counted assignment,
 for each fixed k. Reuse `prepare_encode`, `prepare_length_le` and `selected_guard`.
-The coordinate-list count header is not consumed by this machine. Next dispatch
-on that header within the fixed arity limit, route the relevant objective segment,
-check invalid indices/canonical inputs. `FiniteTupleBinary.outputsInTime` now
+The preparation machine itself starts after the coordinate-list count header.
+`FiniteArityHeader.computableInPolyTime` now consumes that canonical header, checks
+the fixed arity limit and returns a finite tag plus the unchanged suffix, with
+a total rejection contract and original-bit polynomial runtime. Reuse
+`coordinatesOutputsInTime`; do not repeat header decoding. Next dispatch from
+the finite tag into the appropriate tuple machine, route the relevant objective
+segment, and check invalid indices/canonical payloads. `FiniteTupleBinary.outputsInTime` now
 composes preparation, traversal and framing on one finite machine, with all
 transfers and cleanup charged in original binary bits. Its overhead beyond
 preparation is quadratic for each fixed arity; reuse it rather than repeating
