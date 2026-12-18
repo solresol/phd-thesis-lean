@@ -567,6 +567,13 @@ source hash and separate semantic, size and machine milestones.
   charged in original bits; storage is at most (k+1)(2L+1). The final delimiter
   is an inaccessible empty field. Count-header dispatch and full composition
   remain separate.
+- [x] Dispatch from the original binary arity header into one of the fixed
+  tuple programs (`FiniteTupleDispatch.outputsInTime`). One finite machine
+  covers all k≤a, charges the header, selected parser/traversal/framing, and
+  all transfers in original bits. `FiniteMachineDispatch.outputsInTime`
+  proves dispatch overhead exactly 2B+2R+5 beyond the selected component run.
+  Correctness assumes canonical rational data and valid indices; whole-input
+  rejection and nested objective extraction remain separate.
 - [ ] Prove the complete rational-domain threshold compiler machine runtime.
 - [ ] Transfer an explicit fixed-width counter hypothesis to optimisation,
   optimum counts and witness recovery, with time and space bounds.
@@ -598,9 +605,13 @@ The preparation machine itself starts after the coordinate-list count header.
 `FiniteArityHeader.computableInPolyTime` now consumes that canonical header, checks
 the fixed arity limit and returns a finite tag plus the unchanged suffix, with
 a total rejection contract and original-bit polynomial runtime. Reuse
-`coordinatesOutputsInTime`; do not repeat header decoding. Next dispatch from
-the finite tag into the appropriate tuple machine, route the relevant objective
-segment, and check invalid indices/canonical payloads. `FiniteTupleBinary.outputsInTime` now
+`coordinatesOutputsInTime`; do not repeat header decoding.
+`FiniteTupleDispatch.outputsInTime` now executes the header and dispatches to
+one of all arities k≤a on ONE finite machine. Reuse its original-bit polynomial
+and exact canonical output; do not repeat dispatch or its transfer proof.
+Next route the relevant nested objective segment and check invalid
+indices/canonical payloads. The dispatch theorem is for valid sources and
+makes no whole-input rejection claim. `FiniteTupleBinary.outputsInTime` now
 composes preparation, traversal and framing on one finite machine, with all
 transfers and cleanup charged in original binary bits. Its overhead beyond
 preparation is quadratic for each fixed arity; reuse it rather than repeating

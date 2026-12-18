@@ -240,3 +240,5 @@ import PhdThesisLean.FiniteTupleFraming
 import PhdThesisLean.FiniteTuplePreparation
 import PhdThesisLean.FiniteTupleBinary
 import PhdThesisLean.FiniteArityHeader
+import PhdThesisLean.FiniteMachineDispatch
+import PhdThesisLean.FiniteTupleDispatch

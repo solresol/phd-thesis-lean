@@ -11538,3 +11538,81 @@ new declaration (propext, Classical.choice, Quot.sound).
 Next combine this lower-entry estimate with the existing three-minor
 width bounds and pass count to bound the first isolator's full charge.
 The arbitrary-shape bit and runtime bounds remain open.
+
+### 19 December 2026: dispatch from the binary arity header
+
+`FiniteTupleDispatch.outputsInTime` closes bounded-arity dispatch for the
+coordinate-access ingredient of `complexity-regimes/eth-addendum.tex`,
+`prop:sparse-compiled-subexp`. For each fixed a, ONE finite TM2 accepts a
+canonical binary coordinate-list count and coordinates followed by a counted
+rational assignment. For every valid coordinate list of length k≤a, it emits
+exactly the canonical `encodeRats` of the selected values, in order and with
+repeats retained. The header is now part of the original input; k is selected
+at runtime, rather than being a parameter chosen outside the execution.
+
+`FiniteMachineDispatch.outputsInTime` supplies the actual dispatch program for
+a fixed finite family. It consumes the selector, copies the suffix into the
+selected program, simulates every component transition, transfers the result,
+and clears all private stacks and resets all control. Its overhead is exactly
+2B+2R+5 transitions beyond the supplied component execution, where B and R are
+its binary input and output lengths. The finite family, its stack indices,
+labels and states are built into the machine; no unbounded index or rational
+value is stored in finite control.
+
+For L original input bits, let H_a be the header decoder polynomial and P_k the
+existing fixed-arity tuple polynomial. The complete execution is bounded by
+H_a(L) + sum_{k=0}^a P_k(L) + 6L + 6a(a+1)(2L+1) + 15.
+The finite sum is a polynomial for each fixed a. Parsing, bounded unary
+construction, arity selection, repeated traversal, framing, all transfers and
+cleanup are included. This supplies no polynomial uniform in an unbounded a.
+
+The execution theorem assumes canonical rational data and in-range coordinates.
+It does not assert rejection of arbitrary malformed payloads, nor does it
+preserve the preceding decoder's rejection contract through dispatch. Extraction
+from `FiniteObjectiveInput.Input.encode`, invalid-index/canonical-payload
+rejection, complete query/table storage, palette/code construction and clause
+emission remain open. The headline proposition remains Partial. Rational
+NP-completeness and balanced counting circuits remain complete; conditional
+counter time/space transfers, sampling and applications remain open. No external
+counter hypothesis, compatibility audit or ETH-refutation verification is used.
+
+Thesis comparison: clean unchanged commit
+`3ed947f5c3f82710ab2e253d235e604e3a9e97de`; agenda SHA-256
+`9a1de32f9ee6c359fd92447f4492671f8a7dbbaac90b665b611223408a3b3768`,
+addendum SHA-256 `25fa65a1b097da0b35a83074b9d4515d9a84aac7d4ea74dd45f267edee77b3c6`.
+This is a partial machine-runtime ingredient for explicit bounded-arity
+predicates, with no change to the mathematical claim. Started clean at
+`42c4a8f`, fetched and fast-forwarded `efd4908`, preserving its Smith work.
+Read the historical 13 November literature checkpoint and the current TODO's
+12 December review summary; these are historical records, not a fresh literature
+search or external-counter audit. Thesis, siblings, dependencies, adapters,
+toolchain and all schedules are unchanged.
+
+Validation: full `lake build PhdThesisLean DiscreteMetricRegression` passes
+(9,416 jobs). Both new modules are warning-free. The separate type/axiom audit
+checks all 35 explicit named declarations plus both positive-dimension rational
+NP-completeness endpoints: 34 standard-only and three axiom-free reports.
+Only `propext`, `Classical.choice` and `Quot.sound` occur. Full-build reports
+comprise 1,791 standard-only and 42 axiom-free reports; all 559 warning
+occurrences are inherited. All 286 project/adapter sources pass the prohibited
+token scan. All ten dependency pins and tracked sources remain unchanged and
+clean. Diff check passes. Failed intermediate elaborations are excluded from
+final evidence.
+
+Two kernel-checked complete-machine examples pass. Seven further kernel
+reductions execute the complete composed machine, including header parsing and
+dispatch, in 15,076 transitions (168, 537, 1,153, 2,839, 4,244, 5,967 and 168).
+Independent Python re-encoding confirms every output bit, coordinate order and
+multiplicity, and checks input-stack exhaustion and output-size bounds. The
+same machine at a=3 exercises all four branches; cases also include a=0, empty
+assignments, zero, negative and fractional values. The universal theorem proves
+all private-stack cleanup and the polynomial bound; finite checks inspect input
+exhaustion. Two larger `decide` checks encountered reduction limitations and
+were excluded; their executions are covered by the successful full kernel
+reductions and independent oracle in the clean final harness run.
+
+Evidence: the 19 December projectless `work/`, including `target-build.log`,
+`full-build.log`, `DispatchAudit.lean`, `final-axiom-audit.log`,
+`DispatchExamples.lean`, `machine-executions.log`, `check_executions.py`,
+`oracle.log`, `execution-validation.json`, source/dependency audits and
+`validation-summary.json`.
