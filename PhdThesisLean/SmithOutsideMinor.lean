@@ -463,6 +463,53 @@ theorem twoByThree_cross_lower (Q : State 2 3) (hp : Q.S 0 0 ≠ 0)
   · exact Nat.mul_le_mul (max_le_max_left 1 (midpoint_top_le Q 2 hp (clear 2 (by decide)))) first
   · exact (Nat.mul_le_mul_right _ small).trans_eq (prod 2 (by decide))
 
+/-- Lower pivot coordinate after the three column visits of a 2×4 pass.
+All determinant magnitudes are taken before the pass. -/
+theorem twoByFour_cross_lower (Q : State 2 4) (hp : Q.S 0 0 ≠ 0)
+    (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
+    ((cross Q 0).S 1 0).natAbs ≤
+      max 1 (scaledTail Q 3) * (max 1 (scaledTail Q 2) * scaledTail Q 1 + scaledTail Q 2) +
+        scaledTail Q 3 := by
+  let M := transposeState (clearActiveColumn Q 0)
+  let R := reduceRows M 0 1 (by decide) 0
+  have alive : M.S 0 0 ≠ 0 := (clearActiveColumn_nonzero_le Q 0 (by decide) (by decide) hp).1
+  have zero : M.S 0 1 = 0 := clearActiveColumn_clears Q 0 (by decide) (by decide) 1 (by decide)
+  have prod (i : Fin 4) (hi : i ≠ 0) :
+      (M.S 0 0).natAbs * (M.S i 1).natAbs = scaledTail Q i := by
+    have eqn := twoRow_column_numerator Q i
+    rw [clear i hi, zero_mul, sub_zero] at eqn
+    exact (Int.natAbs_mul _ _).symm.trans ((congrArg Int.natAbs eqn).trans (Int.natAbs_mul _ _))
+  have first := visit_lower M 0 1 (by decide) 0 1 alive
+  rw [zero, Int.natAbs_zero, Nat.mul_zero, Nat.zero_add, prod 1 (by decide)] at first
+  have gcd := (reduceRows_correct M 0 1 (by decide) 0).2.1
+  change (R.S 0 0).natAbs = _ at gcd
+  have live : R.S 0 0 ≠ 0 := Int.natAbs_pos.mp (gcd ▸ Int.gcd_pos_of_ne_zero_left _ alive)
+  have small : (R.S 0 0).natAbs ≤ (M.S 0 0).natAbs := gcd ▸ Int.gcd_le_natAbs_left _ alive
+  have fixed := (reduceRows_correct M 0 1 (by decide) 0).2.2
+  have second := visit_lower R 0 2 (by decide) 0 1 live
+  let T := reduceRows R 0 2 (by decide) 0
+  rw [show R.S 2 0 = M.S 2 0 from fixed 2 0 (by decide) (by decide),
+      show R.S 2 1 = M.S 2 1 from fixed 2 1 (by decide) (by decide)] at second
+  have mid : (T.S 0 1).natAbs ≤ max 1 (scaledTail Q 2) * scaledTail Q 1 + scaledTail Q 2 :=
+    second.trans (Nat.add_le_add
+      (Nat.mul_le_mul (max_le_max_left 1 (midpoint_top_le Q 2 hp (clear 2 (by decide)))) first)
+      ((Nat.mul_le_mul_right _ small).trans_eq (prod 2 (by decide))))
+  have step := reduceRows_correct R 0 2 (by decide) 0
+  have gcdT : (T.S 0 0).natAbs = _ := step.2.1
+  have liveT : T.S 0 0 ≠ 0 := Int.natAbs_pos.mp (gcdT ▸ Int.gcd_pos_of_ne_zero_left _ live)
+  have smallT : (T.S 0 0).natAbs ≤ (M.S 0 0).natAbs :=
+    (gcdT ▸ Int.gcd_le_natAbs_left _ live).trans small
+  have untouched (j : Fin 2) : T.S 3 j = M.S 3 j :=
+    (step.2.2 3 j (by decide) (by decide)).trans (fixed 3 j (by decide) (by decide))
+  have third := visit_lower T 0 3 (by decide) 0 1 liveT
+  rw [untouched 0, untouched 1] at third
+  change ((reduceRows T 0 3 (by decide) 0).S 0 1).natAbs ≤ _
+  exact third.trans (Nat.add_le_add
+    (Nat.mul_le_mul (max_le_max_left 1 (midpoint_top_le Q 3 hp (clear 3 (by decide)))) mid)
+    ((Nat.mul_le_mul_right _ smallT).trans_eq (prod 3 (by decide))))
+
+#print axioms twoByFour_cross_lower
+
 /-- The actual charge of all requested pairs starting with a cleared top
 row. The allowance covers the incoming lower pivot and both minor widths
 over the whole remaining horizon. -/

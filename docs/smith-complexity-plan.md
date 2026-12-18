@@ -3342,3 +3342,22 @@ The 12 December weekly summary and 16 December source check remain the
 available literature record. Ji v2 assumes a nonsingular square matrix and
 counts arithmetic leaves (Theorem 2.1 and §6.2, accessed 16 December Sydney).
 Its hypotheses do not cover these signed rectangular traces. [Ji, v2](https://arxiv.org/html/2607.22524v2).
+
+## Lower pivot entry after a cleared 2×4 pass (18 December 2026 UTC)
+
+Write the top row as (p,0,0,0) with p ≠ 0, and put Dᵢ = |p Q₁ᵢ|.
+These are the absolute determinants of column zero paired with columns
+1, 2 and 3. The lower entry in column zero after the controller's full
+pass has magnitude at most max(1,D₃)(max(1,D₂)D₁+D₂)+D₃.
+The column sweep initially clears that entry. On each of the following
+three visits the pivot magnitude can only decrease, and the unvisited
+columns still have their midpoint values. The midpoint determinant identity
+therefore pays for the additive term Dᵢ at each visit. Exact division
+and visits to zero targets are included in the existing visit estimate.
+
+The open goal still quantifies a single polynomial P over all dense signed
+rectangular inputs A, with budget(decomposeTrace A) ≤ P(length(encode A)).
+The wire counts both unary dimension headers and all row-major sign and
+framed binary magnitude fields. For 2×4 the next step is to convert this
+one-pass recurrence to a width bound over the actual pass horizon, then
+charge the unrestricted seed and remaining visits.

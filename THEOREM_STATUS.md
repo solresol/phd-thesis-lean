@@ -85,7 +85,10 @@ bits. This covers arbitrary signs, rank and seeding pivots.
 On signed 2×4 inputs, including singular inputs and zero seeds,
 `SmithOutsideMinor.twoByFour_second_isolate_budget` bounds the complete second
 isolator by W + 17(s+1)W + 17(s+1)²W + 4, independently of the first-column gcd.
-The first-stage multiplier sum for this shape remains open.
+For a later first-stage pass with a cleared top row and a nonzero pivot,
+`SmithOutsideMinor.twoByFour_cross_lower` bounds the outgoing lower pivot
+entry by the three incoming pivot minors. The first-stage multiplier sum
+for this shape remains open.
 
 On 2×3 inputs the second isolator therefore costs at most (17s+18)W+2
 multiplier bits, including the controller's zero-clearing pass when executed

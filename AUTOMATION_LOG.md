@@ -11517,3 +11517,24 @@ Evidence: the 18 December projectless `work/`, including `target-build.log`,
 `HeaderExamples.lean`, `machine-executions.log`, `check_executions.py`,
 `oracle.log`, `execution-validation.json`, source/dependency audits and
 `validation-summary.json`.
+
+## 2026-12-18 UTC — lower pivot entry of a 2×4 pass
+
+Can the three incoming pivot minors control the lower pivot coordinate
+after all three trailing visits? Applied the signed one-visit estimate
+successively, retaining the untouched third column and the decreasing
+pivot magnitude. Lean checked `SmithOutsideMinor.twoByFour_cross_lower`.
+The 12 December weekly summary and the 16 December Sydney source check
+in the plan remain the literature basis. [Ji v2](https://arxiv.org/html/2607.22524v2),
+Theorem 2.1 and §6.2, treats nonsingular square inputs and arithmetic
+leaves. The present bound uses the project's rectangular controller.
+Read-only inspection of the pinned `compositionMachine_outputsInTime`
+confirmed it requires time bounds for both component runs.
+
+Checks: sourced the saved runtime, ran `check.py`, guarded
+`lake build PhdThesisLean.SmithOutsideMinor PhdThesisLean`, scanned
+new Lean lines for prohibited tokens, and used `#print axioms` on the
+new declaration (propext, Classical.choice, Quot.sound).
+Next combine this lower-entry estimate with the existing three-minor
+width bounds and pass count to bound the first isolator's full charge.
+The arbitrary-shape bit and runtime bounds remain open.
