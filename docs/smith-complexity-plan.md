@@ -3361,3 +3361,27 @@ The wire counts both unary dimension headers and all row-major sign and
 framed binary magnitude fields. For 2×4 the next step is to convert this
 one-pass recurrence to a width bound over the actual pass horizon, then
 charge the unrestricted seed and remaining visits.
+
+## Summing cleared 2×4 passes (20 December 2026 Sydney)
+
+Let w, d, e bound the binary magnitude widths of the three pivot-column
+minors at the start of a cleared pass with nonzero pivot. Let K bound the
+lower pivot entry's width and be at least e+(t+1)(w+d)+(t+1)²w+2.
+For t actual pass pairs, the signed multiplier budget plus the final pivot
+width is at most the initial pivot width plus t(68K+4).
+`twoByFour_cleared_passes_budget` proves this by induction. The lower pivot
+after one pass fits in e+d+w+2 bits. The next three minor widths fit in w,
+d+w and e+w+d bits. Together these estimates pay for each of the four
+visits, including visits to zero targets.
+
+Next substitute the dense seed-width and pass-count bounds and charge the
+unrestricted first pair, including the zero seed exit. The all-shapes
+target remains a single polynomial in the dense signed binary wire length
+bounding the entire decomposition trace. A concrete machine and its time
+bound are separate obligations.
+
+The supplied 19 December weekly digest summary reported no change to this
+plan. Its full text and primary-source checks were unavailable here. The
+plan's last directly documented source check is Ji v2 (16 December Sydney),
+which assumes square nonsingular input and counts arithmetic leaves.
+[Ji v2](https://arxiv.org/html/2607.22524v2).

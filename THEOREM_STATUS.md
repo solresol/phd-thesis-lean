@@ -87,8 +87,10 @@ On signed 2×4 inputs, including singular inputs and zero seeds,
 isolator by W + 17(s+1)W + 17(s+1)²W + 4, independently of the first-column gcd.
 For a later first-stage pass with a cleared top row and a nonzero pivot,
 `SmithOutsideMinor.twoByFour_cross_lower` bounds the outgoing lower pivot
-entry by the three incoming pivot minors. The first-stage multiplier sum
-for this shape remains open.
+entry by the three incoming pivot minors. `twoByFour_cleared_passes_budget`
+sums the multiplier charge over every subsequent cleared pass, with an explicit
+polynomial allowance in the seed widths and pass count. An original-wire bound
+for the full first stage still requires charging the unrestricted initial pass.
 
 On 2×3 inputs the second isolator therefore costs at most (17s+18)W+2
 multiplier bits, including the controller's zero-clearing pass when executed

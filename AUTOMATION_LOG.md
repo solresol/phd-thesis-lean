@@ -11616,3 +11616,21 @@ Evidence: the 19 December projectless `work/`, including `target-build.log`,
 `DispatchExamples.lean`, `machine-executions.log`, `check_executions.py`,
 `oracle.log`, `execution-validation.json`, source/dependency audits and
 `validation-summary.json`.
+
+### 20 December 2026 Sydney — cleared 2×4 pass budget
+
+Can the one-pass lower-pivot estimate pay for all later visits? The checked
+induction in `SmithOutsideMinor.twoByFour_cleared_passes_budget` propagates
+three determinant widths and a lower-pivot width through the actual trace.
+Starting with a cleared top row and nonzero pivot, t pairs cost at most
+t(68K+4) plus the released pivot width. The polynomial K allowance and
+all hypotheses appear in the Smith plan. Next handle the unrestricted seed
+and substitute the pass-count bound in the original dense wire length.
+
+Verified the runtime with `check.py` before and after refreshing main.
+Guarded pinned Lake builds of `PhdThesisLean.SmithOutsideMinor` and
+`PhdThesisLean` passed. The added Lean lines passed the prohibited-token
+scan. The headline axiom report contains propext, Classical.choice and
+Quot.sound. The 19 December digest summary supplied to the run reported no
+change; its full source record was unavailable. No external computation
+was used as proof.

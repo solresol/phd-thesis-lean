@@ -217,6 +217,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Test binary pivot width as a direct replacement for pivot magnitude in the cleared-pass allowance. The allowance can grow from 200 to 216 in one pass (`SmithPivotWidthObstruction.cleared_pass_increases_credit`).
 - [x] Bound the complete second isolator on every signed 2×4 input in degree five in the original wire length, by controlling the third trailing minor across passes (`SmithOutsideMinor.twoByFour_second_isolate_budget`). The full first-stage charge remains open.
 - [x] Bound the lower pivot entry after one cleared-top, nonzero-pivot 2×4 pass by its three incoming pivot minors (`SmithOutsideMinor.twoByFour_cross_lower`). Next sum the charges across passes, including the unrestricted seed.
+- [x] Bound the trace of all subsequent cleared 2×4 passes by their initial minor widths, lower-pivot width and pass horizon (`twoByFour_cleared_passes_budget`). Next charge the unrestricted seed and substitute original-wire bounds.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

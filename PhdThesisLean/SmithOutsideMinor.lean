@@ -510,6 +510,72 @@ theorem twoByFour_cross_lower (Q : State 2 4) (hp : Q.S 0 0 ≠ 0)
 
 #print axioms twoByFour_cross_lower
 
+/-- Total signed multiplier charge along a cleared 2×4 pass horizon.
+The common width allowance pays for the lower pivot and three midpoint visits. -/
+theorem twoByFour_cleared_passes_budget (Q : State 2 4) (t w d e K : ℕ)
+    (hp : Q.S 0 0 ≠ 0) (clear : ∀ i ≠ 0, Q.S 0 i = 0)
+    (ha : scaledTail Q 1 < 2^w) (hb : scaledTail Q 2 < 2^d)
+    (hc : scaledTail Q 3 < 2^e) (lower : (Q.S 1 0).natAbs.size ≤ K)
+    (room : e+(t+1)*(w+d)+(t+1)^2*w+2 ≤ K) :
+    budget (crossesTrace Q 0 t) + ((crosses Q 0 t).S 0 0).natAbs.size ≤
+      (Q.S 0 0).natAbs.size + t*(68*K+4) := by
+  apply (crosses_budget_credit Q 0 (by decide) (by decide) t).trans
+  apply Nat.add_le_add_left
+  induction t generalizing Q d e with
+  | zero => simp [exposedCharge]
+  | succ t ih =>
+    have order : activeRows 4 0 = [1,2,3] := by decide
+    have a := cross_scaledTail Q 1 [] [2,3] order hp clear
+    have b := cross_scaledTail Q 2 [1] [3] order hp clear
+    have c := cross_scaledTail Q 3 [1,2] [] order hp clear
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Nat.mul_one] at a b c
+    have aw : max 1 (scaledTail Q 1) ≤ 2^w := max_le Nat.one_le_two_pow ha.le
+    have bd : max 1 (scaledTail Q 2) ≤ 2^d := max_le Nat.one_le_two_pow hb.le
+    have ce : max 1 (scaledTail Q 3) ≤ 2^e := max_le Nat.one_le_two_pow hc.le
+    have b' : scaledTail (cross Q 0) 2 < 2^(d+w) := by
+      rw [pow_add]
+      exact b.trans_lt (Nat.mul_lt_mul_of_lt_of_le hb aw (by positivity))
+    have c' : scaledTail (cross Q 0) 3 < 2^(e+(w+d)) := by
+      rw [pow_add, pow_add]
+      exact c.trans_lt (Nat.mul_lt_mul_of_lt_of_le hc (Nat.mul_le_mul aw bd) (by positivity))
+    have prod : max 1 (scaledTail Q 2) * scaledTail Q 1 < 2^(d+w) := by
+      rw [pow_add]
+      exact Nat.mul_lt_mul_of_le_of_lt bd ha (by positivity)
+    have hb' : scaledTail Q 2 < 2^(d+w) :=
+      hb.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+    have mid : max 1 (scaledTail Q 2) * scaledTail Q 1 + scaledTail Q 2 < 2^(d+w+1) := by
+      rw [pow_succ]
+      omega
+    have total : max 1 (scaledTail Q 3) *
+        (max 1 (scaledTail Q 2) * scaledTail Q 1 + scaledTail Q 2) < 2^(e+(d+w+1)) := by
+      rw [pow_add]
+      exact Nat.mul_lt_mul_of_le_of_lt ce mid (by positivity)
+    have hc' : scaledTail Q 3 < 2^(e+(d+w+1)) :=
+      hc.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+    have bottom := twoByFour_cross_lower Q hp clear
+    have width : ((cross Q 0).S 1 0).natAbs.size ≤ e+(d+w+1)+1 := by
+      apply Nat.size_le.mpr
+      rw [pow_succ]
+      omega
+    have fits : e+w+d+2 ≤ K := by nlinarith [room]
+    have tail := ih (cross Q 0) (d+w) (e+(w+d))
+      (cross_nonzero_le Q 0 (by decide) (by decide) hp).1 (cross_top_clear Q)
+      (a.trans_lt ha) b' c' (width.trans (by omega)) (by nlinarith [room])
+    let M := clearActiveColumn Q 0
+    have top (i : Fin 4) (hi : i ≠ 0) (u : ℕ) (h : scaledTail Q i < 2^u) :
+        (M.S 0 i).natAbs.size ≤ u :=
+      Nat.size_le.mpr ((midpoint_top_le Q i hp (clear i hi)).trans_lt h)
+    have m1 := top 1 (by decide) w ha
+    have m2 := top 2 (by decide) d hb
+    have m3 := top 3 (by decide) e hc
+    rw [exposedCharge, Nat.succ_mul]
+    change (17*(Q.S 1 0).natAbs.size+1+0) +
+      (17*(M.S 0 1).natAbs.size+1+(17*(M.S 0 2).natAbs.size+1+
+        (17*(M.S 0 3).natAbs.size+1+0))) + _ ≤ _
+    omega
+
+#print axioms twoByFour_cleared_passes_budget
+
 /-- The actual charge of all requested pairs starting with a cleared top
 row. The allowance covers the incoming lower pivot and both minor widths
 over the whole remaining horizon. -/
