@@ -3385,3 +3385,26 @@ plan. Its full text and primary-source checks were unavailable here. The
 plan's last directly documented source check is Ji v2 (16 December Sydney),
 which assumes square nonsingular input and counts arithmetic leaves.
 [Ji v2](https://arxiv.org/html/2607.22524v2).
+
+## Unrestricted opening pair (21 December 2026 Sydney)
+
+For a dense signed integer matrix with wire length s, let a be the number of
+columns strictly after an in-bounds pivot index k. Starting from the original
+matrix, the opening pair's actual trace budget plus its final pivot magnitude
+width is at most 18s + a(17(19s+1)+1). The original pivot width and the first
+sweep's active target charges together fit in 18s. At the turn the sum of the
+a target widths is at most a(19s+1). Expanding their actual charges gives
+17 times that sum plus a, including zero targets. The argument requires no
+nonzero entry or divisibility hypothesis. Empty matrices have no active pivot.
+
+At k=0 on 2×4 inputs a=3, giving 987s+54. Next instantiate the cleared-pass
+bound with the seed widths and the actual pass horizon, including the zero
+seed branch. A single polynomial for the complete trace at arbitrary
+dimensions, the binary cost of producing all five output matrices, and the
+uniform machine and optimizer composition remain open.
+
+The project record consulted on 21 December contains the 19 December summary
+reporting no change, but no full review for that week. The project's 16 December
+scope check records a square nonsingular hypothesis and an arithmetic-leaf
+bound for [Ji v2](https://arxiv.org/html/2607.22524v2). The opening-pair proof
+uses only the existing Lean sweep and encoding results.

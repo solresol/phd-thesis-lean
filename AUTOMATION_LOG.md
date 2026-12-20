@@ -11634,3 +11634,24 @@ scan. The headline axiom report contains propext, Classical.choice and
 Quot.sound. The 19 December digest summary supplied to the run reported no
 change; its full source record was unavailable. No external computation
 was used as proof.
+
+### 21 December 2026 Sydney — unrestricted opening Smith pass
+
+Can the initial column and row sweeps be charged before assuming a cleared
+top row? Starting at 96e937f, applied the one-pair pivot credit to the dense
+input and expanded the transpose sweep's charge as 17 times the exposed
+width sum plus the number of targets. Explicitly identified the one-pair
+replay with the completed cross. Lean checked
+`SmithMultiplierBudget.initial_cross_budget_credit`, retaining the final
+pivot width for the subsequent passes. For 2×4 at k=0 this costs at most
+987s+54 in original wire bits. No computational sampling was used.
+
+Commands: sourced the shared environment, ran its check.py, fetched origin
+main, and used the guarded pinned Lake runner for
+`lake build PhdThesisLean.SmithMultiplierBudget PhdThesisLean`.
+The declaration's #print axioms lists propext, Classical.choice and Quot.sound.
+The changed module has no prohibited tokens. The dependency's
+compositionMachine_outputsInTime requires time bounds for both component
+runs. It supplies no missing Smith runtime. The project records only the
+19 December literature summary. Next instantiate the cleared 2×4 horizon
+and handle the zero seed exit to obtain the full first-isolator bound.

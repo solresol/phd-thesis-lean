@@ -89,8 +89,11 @@ For a later first-stage pass with a cleared top row and a nonzero pivot,
 `SmithOutsideMinor.twoByFour_cross_lower` bounds the outgoing lower pivot
 entry by the three incoming pivot minors. `twoByFour_cleared_passes_budget`
 sums the multiplier charge over every subsequent cleared pass, with an explicit
-polynomial allowance in the seed widths and pass count. An original-wire bound
-for the full first stage still requires charging the unrestricted initial pass.
+polynomial allowance in the seed widths and pass count. For any valid pivot on an original dense input,
+`SmithMultiplierBudget.initial_cross_budget_credit` charges the unrestricted opening
+pair and its outgoing pivot width. At the first pivot of a 2×4 matrix this
+is at most 987s+54. The full first-stage bound still needs the cleared-pass
+allowances instantiated with the seed widths and actual stopping time.
 
 On 2×3 inputs the second isolator therefore costs at most (17s+18)W+2
 multiplier bits, including the controller's zero-clearing pass when executed

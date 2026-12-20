@@ -379,6 +379,38 @@ theorem isolate_budget_credit (Q : State m n) (k : ℕ) (hr : k < m) (hc : k < n
   simpa only [isolateTrace, isolationPasses_replay] using
     crosses_budget_credit Q k hr hc (isolationPasses Q k)
 
+open SmithIsolationCount in
+/-- Charge the unrestricted opening pair on the dense wire, retaining its pivot credit. -/
+theorem initial_cross_budget_credit (A : Dense) (k : ℕ) (hr : k < A.rows) (hc : k < A.cols) :
+    let s := (SmithEncoding.encode A).length
+    let Q := initial A.toMatrix
+    budget (crossTrace Q k) + ((cross Q k).S ⟨k, hr⟩ ⟨k, hc⟩).natAbs.size ≤
+      18*s + (activeRows A.cols k).length * (17*(19*s+1)+1) := by
+  let Q := initial A.toMatrix
+  let r : Fin A.rows := ⟨k, hr⟩
+  let j : Fin A.cols := ⟨k, hc⟩
+  let width := fun i => ((clearActiveColumn Q k).S r i).natAbs.size
+  have sumCharge (xs : List (Fin A.cols)) :
+      (xs.map fun i => 17 * width i + 1).sum = 17 * (xs.map width).sum + xs.length := by
+    induction xs with
+    | nil => simp
+    | cons i xs ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih, Nat.mul_add]; omega
+  have h := crosses_budget_credit Q k hr hc 1
+  rw [show crossesTrace Q k 1 = crossTrace Q k ++ [] from rfl, List.append_nil] at h
+  change _ ≤ (A.toMatrix r j).natAbs.size + (columnCharge Q k j +
+    ((activeRows A.cols k).map fun i => 17 * width i + 1).sum + 0) at h
+  rw [sumCharge] at h
+  change budget (crossTrace Q k) + ((cross Q k).S r j).natAbs.size ≤ _ at h
+  have col : columnCharge Q k j ≤ _ := active_charge A j k
+  have pivot := entry_size_le_input_length A r j
+  have turn := initial_turn_width A k r
+  change ((activeRows A.cols k).map width).sum ≤ _ at turn
+  dsimp only
+  change budget (crossTrace Q k) + ((cross Q k).S r j).natAbs.size ≤ _
+  rw [Nat.mul_add, Nat.mul_one, ← Nat.mul_assoc, Nat.mul_comm _ 17, Nat.mul_assoc]
+  omega
+
+#print axioms initial_cross_budget_credit
 #print axioms isolate_budget_credit
 #print axioms crosses_budget_credit
 #print axioms initial_column_budget
