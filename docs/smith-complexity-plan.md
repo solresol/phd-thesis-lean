@@ -3408,3 +3408,25 @@ reporting no change, but no full review for that week. The project's 16 December
 scope check records a square nonsingular hypothesis and an arithmetic-leaf
 bound for [Ji v2](https://arxiv.org/html/2607.22524v2). The opening-pair proof
 uses only the existing Lean sweep and encoding results.
+
+## Complete first isolator on 2×4 inputs (22 December 2026 Sydney)
+
+For any dense signed 2×4 matrix, let s count its encoded bits, including
+dimension headers and all eight framed signed entries. Write W = seedWidth(s)
+and K = (s+2)²W+2. The first isolator's actual signed multiplier budget is
+at most 987s+54+s(68K+4). After the opening pair all three pivot minors and
+the lower pivot entry have width at most W. If the new pivot is zero, the
+controller returns immediately. Otherwise the actual remaining pass count
+t is at most s. The cleared-pass allowance W+(t+1)(W+W)+(t+1)²W+2 fits
+in K. Adding the two trace budgets cancels the seed pivot width already
+paid for by the opening pair. This proves a degree-six bound for this stage.
+
+Next combine both stage charges on the actual 2×4 decomposition and apply
+the trace-to-output bounds. Arbitrary dimensions, a uniform machine runtime
+and composition with the optimizer remain open.
+
+The latest weekly summary available in this checkout is dated 19 December.
+Its full source record was unavailable. The project's 16 December Sydney
+check of [Ji v2](https://arxiv.org/html/2607.22524v2) records nonsingular
+square input and arithmetic-leaf costs. The proof above depends only on
+the project's checked dense-encoding and trace lemmas.

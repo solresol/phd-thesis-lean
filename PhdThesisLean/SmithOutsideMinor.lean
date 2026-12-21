@@ -623,6 +623,60 @@ theorem twoByThree_cleared_passes_budget (Q : State 2 3) (t w d K : ℕ)
       (17*(M.S 0 1).natAbs.size+1+(17*(M.S 0 2).natAbs.size+1+0)) + _ ≤ _
     omega
 
+/-- The first isolator of every dense signed 2×4 input pays for an
+unrestricted seed, then for at most the input length in cleared passes. -/
+theorem twoByFour_first_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 4) :
+    let s := (encode A).length
+    let K := (s+2)^2*seedWidth s + 2
+    budget (isolateTrace (initial A.toMatrix) 0) ≤ 987*s+54+s*(68*K+4) := by
+  obtain ⟨m,n,entries,count⟩ := A
+  change m = 2 at hr
+  change n = 4 at hc
+  subst m
+  subst n
+  let A : Dense := ⟨2,4,entries,count⟩
+  let Q := initial A.toMatrix
+  let B := cross Q 0
+  let s := (encode A).length
+  let w := seedWidth s
+  let K := (s+2)^2*w+2
+  change budget (isolateTrace Q 0) ≤ 987*s+54+s*(68*K+4)
+  have seed := initial_cross_budget_credit A 0 (by decide : 0 < 2) (by decide : 0 < 4)
+  change budget (crossTrace Q 0) + (B.S 0 0).natAbs.size ≤ 18*s + 3*(17*(19*s+1)+1) at seed
+  rw [isolateTrace, isolationPasses, dite_eq_left (by decide : 0 < 2),
+    dite_eq_left (by decide : 0 < 4)]
+  change budget (crossesTrace Q 0 (if hz : B.S 0 0 = 0 then 1 else
+    1 + nonzeroPasses B 0 (by decide : 0 < 2) (by decide : 0 < 4) hz)) ≤ _
+  split_ifs with hz
+  · change budget (crossTrace Q 0 ++ []) ≤ _
+    rw [List.append_nil]
+    omega
+  · rw [Nat.add_comm 1, crossesTrace, budget_append]
+    let t := nonzeroPasses B 0 (by decide : 0 < 2) (by decide : 0 < 4) hz
+    have ht : t ≤ s := (nonzeroPasses_le_size B 0 _ _ hz).trans
+      (crossDense_pivot_size_le_input_length A 0 (by decide : 0 < 2) (by decide : 0 < 4))
+    have replay : run Q ((crossTrace Q 0).take (crossTrace Q 0).length) = B := by
+      rw [List.take_length, crossTrace_run]
+    have low : (B.S 1 0).natAbs.size ≤ w := by
+      apply Nat.size_le.mpr
+      rw [← replay]
+      exact dense_crossTrace_prefixWidth A 0 _ 1 0
+    have minor (i : Fin 4) (hi : i ≠ 0) : scaledTail B i < 2^w :=
+      Nat.size_le.mp (dense_seed_scaledTail (n := 3) entries count i hi)
+    have room : w+(t+1)*(w+w)+(t+1)^2*w+2 ≤ K := by
+      dsimp only [K]
+      calc
+        _ ≤ w+(s+1)*(w+w)+(s+1)^2*w+2 := by gcongr
+        _ = _ := by ring
+    have rest := twoByFour_cleared_passes_budget B t w w w K hz (cross_top_clear Q)
+      (minor 1 (by decide)) (minor 2 (by decide)) (minor 3 (by decide))
+      (low.trans (by omega)) room
+    have := Nat.mul_le_mul_right (68*K+4) ht
+    change budget (crossTrace Q 0) + budget (crossesTrace B 0 t) ≤ _
+    omega
+
+#print axioms twoByFour_first_isolate_budget
+
 /-- The first isolator of every dense signed 2×3 input pays for an
 unrestricted seed, then for at most the input length in cleared passes. -/
 theorem twoByThree_first_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 3) :

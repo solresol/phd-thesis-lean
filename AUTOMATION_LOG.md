@@ -11655,3 +11655,21 @@ compositionMachine_outputsInTime requires time bounds for both component
 runs. It supplies no missing Smith runtime. The project records only the
 19 December literature summary. Next instantiate the cleared 2×4 horizon
 and handle the zero seed exit to obtain the full first-isolator bound.
+
+### 22 December 2026 Sydney — complete first isolator on 2×4 inputs
+
+Can the cleared-pass recurrence be paid in original wire bits for every seed?
+Starting at 47cbfbd, used the controller's zero-seed exit and its nonzero pass
+count t ≤ s. Three dense seed minor bounds at W = seedWidth(s) give the
+common allowance K = (s+2)²W+2. The opening credit pays the incoming pivot
+width for the remaining passes. Lean checked
+SmithOutsideMinor.twoByFour_first_isolate_budget with bound 987s+54+s(68K+4).
+The first build needed explicit types for the two dimension checks.
+Sourced the shared environment and ran check.py. Guarded pinned
+`lake build PhdThesisLean.SmithOutsideMinor PhdThesisLean` passed (9414 jobs).
+The changed module passed the prohibited-token scan. The headline
+`#print axioms` listed propext, Classical.choice and Quot.sound.
+The dependency's compositionMachine_outputsInTime requires a timed run
+for each component. This proof supplies a trace charge only. The latest
+weekly summary in the checkout is from 19 December; its full review was
+unavailable. Next combine both 2×4 stage bounds and bound the encoded output.

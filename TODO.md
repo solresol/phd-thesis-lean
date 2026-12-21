@@ -215,10 +215,11 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Sum both isolators on every signed 2×3 input, measuring the computed additions in original wire bits (`SmithOutsideMinor.twoByThree_decompose_budget`).
 - [x] Bound every trailing bottom field across the complete first isolation of a signed two-row matrix, with a factor max(1,|p|) for pivot p after the first pair. If the positive gcd of the original first column is at most the input bit length, the second isolator costs at most a fixed degree-five polynomial for any column count of at least two (`SmithTailCredit.second_isolate_budget_of_small_gcd`).
 - [x] Test binary pivot width as a direct replacement for pivot magnitude in the cleared-pass allowance. The allowance can grow from 200 to 216 in one pass (`SmithPivotWidthObstruction.cleared_pass_increases_credit`).
-- [x] Bound the complete second isolator on every signed 2×4 input in degree five in the original wire length, by controlling the third trailing minor across passes (`SmithOutsideMinor.twoByFour_second_isolate_budget`). The full first-stage charge remains open.
-- [x] Bound the lower pivot entry after one cleared-top, nonzero-pivot 2×4 pass by its three incoming pivot minors (`SmithOutsideMinor.twoByFour_cross_lower`). Next sum the charges across passes, including the unrestricted seed.
+- [x] Bound the complete second isolator on every signed 2×4 input in degree five in the original wire length, by controlling the third trailing minor across passes (`SmithOutsideMinor.twoByFour_second_isolate_budget`).
+- [x] Bound the lower pivot entry after one cleared-top, nonzero-pivot 2×4 pass by its three incoming pivot minors (`SmithOutsideMinor.twoByFour_cross_lower`).
 - [x] Bound the trace of all subsequent cleared 2×4 passes by their initial minor widths, lower-pivot width and pass horizon (`twoByFour_cleared_passes_budget`).
-- [x] Charge the unrestricted opening pair on all dense shapes with an in-bounds pivot, retaining the outgoing pivot width (`initial_cross_budget_credit`). Next substitute the seed widths and actual pass horizon into the cleared 2×4 bound.
+- [x] Charge the unrestricted opening pair on all dense shapes with an in-bounds pivot, retaining the outgoing pivot width (`initial_cross_budget_credit`).
+- [x] Bound the complete first isolator on signed 2×4 inputs in the original wire length, including its zero-seed exit (`SmithOutsideMinor.twoByFour_first_isolate_budget`). Next compose both stage bounds for the actual decomposition and transfer to the five-matrix encoding.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded
