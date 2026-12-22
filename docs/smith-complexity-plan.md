@@ -3430,3 +3430,23 @@ Its full source record was unavailable. The project's 16 December Sydney
 check of [Ji v2](https://arxiv.org/html/2607.22524v2) records nonsingular
 square input and arithmetic-leaf costs. The proof above depends only on
 the project's checked dense-encoding and trace lemmas.
+
+## Five-matrix output length on 2×4 inputs (23 December 2026 Sydney)
+
+Let s be the dense input length, including the two unary dimensions and eight
+framed signed integers. Put W = 81s³+20s²+9s+1, K = (s+2)²W+2, and
+B = 987s+54+s(68K+4) + W+17(s+1)W+17(s+1)²W+4.
+The actual first and second isolator traces concatenate, and the controller
+stops at index 2. Thus their summed multiplier charge is at most B, including
+singular inputs. The existing trace bound gives magnitude at most 2^(s+B)
+for every entry of U, its inverse, V, its inverse and S. Applying the output
+framing theorem to their 4+4+16+16+8 entries gives at most 192(s+B+1)+277
+bits. Both bounds are degree six in s. These are theorems about the existing
+decomposition with integral inverses and UAV=S.
+
+The 19 December weekly summary reported no change. The full weekly-review
+output was unavailable. This step uses existing project lemmas. The next
+growth problem is to bound the sum of exposed target widths across the actual
+passes for variable dimensions by a single polynomial in the input length.
+Uniform arithmetic, controller and serialization time, followed by composition
+with the optimizer, remain separate obligations.

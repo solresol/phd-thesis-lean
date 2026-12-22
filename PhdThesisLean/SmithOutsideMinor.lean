@@ -744,6 +744,48 @@ theorem twoByThree_first_isolate_budget (A : Dense) (hr : A.rows = 2) (hc : A.co
     change budget (crossTrace Q 0) + budget (crossesTrace B 0 t) ≤ _
     omega
 
+/-- Sum of the two stage allowances for dense signed 2×4 inputs. -/
+def twoByFourBudgetBound (s : ℕ) : ℕ :=
+  let w := seedWidth s
+  let K := (s+2)^2*w + 2
+  (987*s + 54 + s*(68*K+4)) + (w + 17*((s+1)*w) + 17*((s+1)^2*w) + 4)
+
+/-- The two stages charge the original input length, including for singular inputs. -/
+theorem twoByFour_decompose_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 4) :
+    budget (decomposeTrace A) ≤ twoByFourBudgetBound (encode A).length := by
+  obtain ⟨m,n,entries,count⟩ := A
+  change m = 2 at hr
+  change n = 4 at hc
+  subst m
+  subst n
+  let A : Dense := ⟨2,4,entries,count⟩
+  change budget (decomposeTrace A) ≤ _
+  rw [decomposeTrace, finishTrace, dite_eq_left (by decide : 0 < min 2 4), finishTrace, dite_eq_left (by decide : 1 < min 2 4),
+    finishTrace_of_done _ _ (by decide : min 2 4 ≤ 2), List.append_nil, budget_append]
+  exact Nat.add_le_add (twoByFour_first_isolate_budget A rfl rfl)
+    (twoByFour_second_isolate_budget entries count)
+
+/-- Wire length of the computed diagonal matrix and the four basis maps. -/
+theorem twoByFour_decompose_output_length (A : Dense) (hr : A.rows = 2) (hc : A.cols = 4) :
+    let s := (encode A).length
+    (SmithDecomposition.encode (SmithDiagonalization.decompose A)).length ≤
+      192 * (s + twoByFourBudgetBound s + 1) + 277 := by
+  intro s
+  have start := SmithPivotBounds.initial_pow_bound A.toMatrix s (fun i j =>
+    (Nat.size_le.mp (entry_size_le_input_length A i j)).le)
+  have h := run_budget_bound _ (decomposeTrace A) s start
+  have charge := twoByFour_decompose_budget A hr hc
+  have cap := h.mono (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.add_le_add_left charge s))
+  have bits := SmithDecomposition.encode_length_le_of_entry_bits _ _ cap.result_entry_bits
+  rw [decomposeTrace_result] at bits
+  apply bits.trans
+  rw [hr, hc]
+  dsimp only [s]
+  omega
+
+#print axioms twoByFour_decompose_budget
+#print axioms twoByFour_decompose_output_length
+
 /-- Both diagonal stages of the computed 2×3 trace, in original wire bits. -/
 theorem twoByThree_decompose_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols = 3) :
     let s := (encode A).length

@@ -219,7 +219,8 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the lower pivot entry after one cleared-top, nonzero-pivot 2×4 pass by its three incoming pivot minors (`SmithOutsideMinor.twoByFour_cross_lower`).
 - [x] Bound the trace of all subsequent cleared 2×4 passes by their initial minor widths, lower-pivot width and pass horizon (`twoByFour_cleared_passes_budget`).
 - [x] Charge the unrestricted opening pair on all dense shapes with an in-bounds pivot, retaining the outgoing pivot width (`initial_cross_budget_credit`).
-- [x] Bound the complete first isolator on signed 2×4 inputs in the original wire length, including its zero-seed exit (`SmithOutsideMinor.twoByFour_first_isolate_budget`). Next compose both stage bounds for the actual decomposition and transfer to the five-matrix encoding.
+- [x] Bound the complete first isolator on signed 2×4 inputs in the original wire length, including its zero-seed exit (`SmithOutsideMinor.twoByFour_first_isolate_budget`).
+- [x] Compose both actual stages on signed 2×4 inputs and bound the five-matrix encoding (`SmithOutsideMinor.twoByFour_decompose_output_length`). A dimension-independent polynomial for all trace charges remains open.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded
