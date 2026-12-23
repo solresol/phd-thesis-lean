@@ -11673,3 +11673,27 @@ The dependency's compositionMachine_outputsInTime requires a timed run
 for each component. This proof supplies a trace charge only. The latest
 weekly summary in the checkout is from 19 December; its full review was
 unavailable. Next combine both 2×4 stage bounds and bound the encoded output.
+
+### 24 December 2026 Sydney — second-stage charge with a large surviving pivot
+
+Can the final pivot pay for trailing entry widths even when the opening
+pivot is larger than the input length? On main at 4a69c0b both optional
+exact-turn candidates were already proved. Retained the final pivot factor
+in the existing two-row minor credit through the actual stopping time,
+including the zero branch. Cancelling that positive factor bounds the
+complete second-stage multiplier charge by K+s(17K+2) when P ≤ F·s,
+with K=s·seedWidth(s) and pivot magnitudes floored at one. This is a
+conditional degree-five bound at variable column count. The next obstacle
+is large pivot loss, which can make this multiplicative allowance too weak.
+The 19 December literature summary survives in the plan; its full review
+was unavailable. No external theorem was needed.
+
+Sourced the saved environment and ran check.py. Verified the unchanged
+pins after refreshing main. The guarded Lean 4.35 build checked
+`SmithTailCredit.dense_isolate_tail_credit` and
+`SmithTailCredit.second_isolate_budget_of_pivot_ratio`. Both axiom audits
+listed propext, Classical.choice and Quot.sound. The changed Lean file
+passed the prohibited-token scan. Read the dependency's
+`compositionMachine_outputsInTime`: its two timed runs remain separate
+machine obligations.
+The guarded `lake build PhdThesisLean.SmithTailCredit PhdThesisLean` completed successfully (9414 jobs).

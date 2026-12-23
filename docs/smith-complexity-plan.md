@@ -3450,3 +3450,29 @@ growth problem is to bound the sum of exposed target widths across the actual
 passes for variable dimensions by a single polynomial in the input length.
 Uniform arithmetic, controller and serialization time, followed by composition
 with the optimizer, remain separate obligations.
+
+## Final pivot credit for variable-width two-row inputs (24 December 2026 Sydney)
+
+Let s be the actual dense wire length, counting unary dimensions and all
+framed signed entries. For the first stage write P for the absolute pivot
+after the opening sweep pair and F for the absolute pivot at the controller's
+stopping time, flooring both magnitudes at one. For every trailing bottom
+entry x, `dense_isolate_tail_credit` proves F · bitLength(|x|) ≤ P · seedWidth(s).
+For a zero opening pivot the controller stops immediately. For a live pivot
+the existing repeated-pass minor credit bounds the width of the scaled entry;
+its magnitude dominates |x| since the final pivot is nonzero.
+
+For any two-row input with at least two columns, if P ≤ F · s, cancellation
+bounds each trailing width by K = s · seedWidth(s). The actual second isolator
+then pays at most K + s(17K+2), including the sweep over cleared zeros.
+This degree-five bound allows large absolute pivots. Its hypothesis is on
+the computed first stage. The next obstacle is the large-drop case P > F · s:
+the retained credit alone can permit exponentially large widths there.
+The general first-stage and total machine costs remain open.
+
+Both optional exact-midpoint results were already checked by 4 December.
+The 19 December weekly summary reported no change, and its full source
+record was unavailable. The project's last recorded scope check (16 December
+Sydney) found that [Ji v2](https://arxiv.org/html/2607.22524v2) requires
+nonsingular square input and counts arithmetic leaves. The new proof uses
+only existing Lean results.

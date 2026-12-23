@@ -115,15 +115,13 @@ theorem crosses_tail_credit {n : ℕ} (Q : State 2 (n+1)) (t K : ℕ)
     · exact cross_top_clear Q
     · exact cross_tail_credit Q K hp clear tail
 
-/-- The actual first isolation charges every trailing bottom field at most
-the cubic seeding width times the magnitude of the first pair's pivot.
-The factor is one for a zero seed, when the controller stops immediately. -/
-theorem dense_isolate_tail_width {n : ℕ} (entries : List ℤ)
+/-- Retain the final pivot credit at the actual stopping time, including a zero seed. -/
+theorem dense_isolate_tail_credit {n : ℕ} (entries : List ℤ)
     (count : entries.length = 2*(n+1)) (i : Fin (n+1)) (hi : i ≠ 0) :
     let A : Dense := ⟨2, n+1, entries, count⟩
     let Q := initial A.toMatrix
     let p := (cross Q 0).S 0 0
-    ((isolate Q 0).S 1 i).natAbs.size ≤ max 1 p.natAbs * seedWidth (encode A).length := by
+    max 1 ((isolate Q 0).S 0 0).natAbs * ((isolate Q 0).S 1 i).natAbs.size ≤ max 1 p.natAbs * seedWidth (encode A).length := by
   intro A Q p
   let B := cross Q 0
   let w := seedWidth (encode A).length
@@ -139,7 +137,7 @@ theorem dense_isolate_tail_width {n : ℕ} (entries : List ℤ)
     have field := dense_crossTrace_prefixWidth A 0 (crossTrace Q 0).length 1 i
     change ((run Q _).S 1 i).natAbs < _ at field
     rw [replay] at field
-    change (B.S 1 i).natAbs.size ≤ max 1 (B.S 0 0).natAbs * w
+    change max 1 (B.S 0 0).natAbs * (B.S 1 i).natAbs.size ≤ max 1 (B.S 0 0).natAbs * w
     simpa [hz, w, seedWidth] using (Nat.size_le.mpr field)
   · have eqn : crosses B 0 (nonzeroPasses B 0 hr hc hz) = isolate Q 0 := by
       rw [isolate, dite_eq_left hr, dite_eq_left hc]
@@ -152,23 +150,27 @@ theorem dense_isolate_tail_width {n : ℕ} (entries : List ℤ)
       Nat.mul_le_mul_left _ (dense_seed_scaledTail entries count u hu)
     obtain ⟨live, bound⟩ := crosses_tail_credit B t _ hz (cross_top_clear Q) seed i hi
     have pos : 0 < (T.S 0 0).natAbs := Int.natAbs_pos.mpr live
-    exact (Nat.size_le_size (Nat.le_mul_of_pos_left _ pos)).trans
-      ((Nat.le_mul_of_pos_left (scaledTail T i).size pos).trans
-      (bound.trans (Nat.mul_le_mul_right w (le_max_right _ _))))
+    change max 1 (T.S 0 0).natAbs * (T.S 1 i).natAbs.size ≤ _
+    rw [max_eq_right pos]
+    exact (Nat.mul_le_mul_left _ (Nat.size_le_size (Nat.le_mul_of_pos_left _ pos))).trans
+      (bound.trans (Nat.mul_le_mul_right w (le_max_right _ _)))
 
-/-- Charge of the actual second isolator for any two-row input with a second
-position. The last term includes the controller's extra pass over cleared zeros. -/
-theorem dense_second_isolate_budget {n : ℕ} (entries : List ℤ)
-    (count : entries.length = 2*(n+2)) :
-    let A : Dense := ⟨2, n+2, entries, count⟩
+/-- The actual first isolation charges every trailing bottom field at most
+the cubic seeding width times the magnitude of the first pair's pivot.
+The factor is one for a zero seed, when the controller stops immediately. -/
+theorem dense_isolate_tail_width {n : ℕ} (entries : List ℤ)
+    (count : entries.length = 2*(n+1)) (i : Fin (n+1)) (hi : i ≠ 0) :
+    let A : Dense := ⟨2, n+1, entries, count⟩
     let Q := initial A.toMatrix
     let p := (cross Q 0).S 0 0
-    let K := max 1 p.natAbs * seedWidth (encode A).length
-    budget (isolateTrace (isolate Q 0) 1) ≤ K + (n+2)*(17*K+2) := by
-  intro A Q p K
-  let T := isolate Q 0
-  have width (i : Fin (n+2)) (hi : i ≠ 0) : (T.S 1 i).natAbs.size ≤ K :=
-    dense_isolate_tail_width entries count i hi
+    ((isolate Q 0).S 1 i).natAbs.size ≤ max 1 p.natAbs * seedWidth (encode A).length := by
+  intro A Q p
+  exact (Nat.le_mul_of_pos_left _ (Nat.zero_lt_one.trans_le (le_max_left 1 _))).trans
+    (dense_isolate_tail_credit entries count i hi)
+
+private theorem second_budget_of_width {n : ℕ} (T : State 2 (n+2)) (K : ℕ)
+    (width : ∀ i : Fin (n+2), i ≠ 0 → (T.S 1 i).natAbs.size ≤ K) :
+    budget (isolateTrace T 1) ≤ K + (n+2)*(17*K+2) := by
   have one : (1 : Fin (n+2)) ≠ 0 := Fin.ne_of_val_ne (by simp)
   have rows := activeRows_length_le (n+2) 1
   have targets : columnCharge (transposeState T) 1 1 ≤ (n+2)*(17*K+1) := by
@@ -184,6 +186,43 @@ theorem dense_second_isolate_budget {n : ℕ} (entries : List ℤ)
   have charge := twoRow_last_isolate_budget T
   have cap := Nat.add_le_add (Nat.add_le_add (width 1 one) targets) rows
   exact charge.trans (cap.trans_eq (by ring))
+
+/-- Charge of the actual second isolator for any two-row input with a second
+position. The last term includes the controller's extra pass over cleared zeros. -/
+theorem dense_second_isolate_budget {n : ℕ} (entries : List ℤ)
+    (count : entries.length = 2*(n+2)) :
+    let A : Dense := ⟨2, n+2, entries, count⟩
+    let Q := initial A.toMatrix
+    let p := (cross Q 0).S 0 0
+    let K := max 1 p.natAbs * seedWidth (encode A).length
+    budget (isolateTrace (isolate Q 0) 1) ≤ K + (n+2)*(17*K+2) := by
+  intro A Q p K
+  exact second_budget_of_width _ K (dense_isolate_tail_width entries count)
+
+/-- If the opening pivot loses at most a factor of the wire length before
+the first isolation stops, the entire second trace has degree-five charge.
+The two pivot magnitudes themselves may exceed the wire length. -/
+theorem second_isolate_budget_of_pivot_ratio {n : ℕ} (entries : List ℤ)
+    (count : entries.length = 2*(n+2)) :
+    let A : Dense := ⟨2, n+2, entries, count⟩
+    let Q := initial A.toMatrix
+    let T := isolate Q 0
+    let s := (encode A).length
+    max 1 ((cross Q 0).S 0 0).natAbs ≤ max 1 (T.S 0 0).natAbs * s →
+      budget (isolateTrace T 1) ≤ s*seedWidth s + s*(17*(s*seedWidth s)+2) := by
+  intro A Q T s ratio
+  have width (i : Fin (n+2)) (hi : i ≠ 0) : (T.S 1 i).natAbs.size ≤ s * seedWidth s := by
+    have credit := (dense_isolate_tail_credit entries count i hi).trans
+      (Nat.mul_le_mul_right (seedWidth s) ratio)
+    rw [Nat.mul_assoc] at credit
+    exact Nat.le_of_mul_le_mul_left credit (Nat.zero_lt_one.trans_le (le_max_left 1 _))
+  have dims := dimensions_le_length A
+  change 2+(n+2)+2 ≤ s at dims
+  exact (second_budget_of_width T _ width).trans
+    (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega : n+2 ≤ s)) _)
+
+#print axioms dense_isolate_tail_credit
+#print axioms second_isolate_budget_of_pivot_ratio
 
 /-- A degree-five bound in the original wire length when the positive gcd
 of the two original first-column entries is at most that length. The first
