@@ -7,10 +7,11 @@ whose off-diagonal entries vanish. It does **not** compute those matrices. The
 remaining target is a uniform polynomial-time algorithm, measured in encoded bits,
 not a theorem assuming its own runtime witness.
 
-The 12 December Sydney weekly review summary reported no change to the Smith plan. The latest standalone checkpoint in
-this checkout is [13 November 2026 UTC](2026-11-06-literature-review.md#13-november-2026-checkpoint).
-The [16 December proof note](#pivot-weighted-trailing-widths-for-two-rows-16-december-2026-sydney)
-compares Ji's theorem and cost model with the encoded-machine target.
+The 19 December Sydney weekly review summary reported no change to the Smith
+plan. Its full record was unavailable on 26 December. The latest standalone
+checkpoint in this checkout is [13 November 2026 UTC](2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The [26 December proof note](#repeated-charges-at-one-target-26-december-2026-sydney)
+records a targeted primary-source recheck.
 
 The [12 November computed-trace reduction](#computed-trace-growth-reduction-12-november-2026-utc)
 proves that a polynomial transformed-entry prefix width suffices for all five
@@ -3476,3 +3477,58 @@ record was unavailable. The project's last recorded scope check (16 December
 Sydney) found that [Ji v2](https://arxiv.org/html/2607.22524v2) requires
 nonsingular square input and counts arithmetic leaves. The new proof uses
 only existing Lean results.
+
+## Repeated charges at one target (26 December 2026 Sydney)
+
+The first open step is to bound the sum of `exposedCharge` at the actual
+stopping time of each isolation, in the original wire length, and carry the
+bound between stages. The corresponding multiplier theorem asks for a single
+polynomial P such that
+`budget (decomposeTrace A) ≤ P.eval (encode A).length` for every dense input A.
+The input pays for two unary dimensions and every signed, framed binary entry.
+The output contract includes both integral maps, both inverses and the
+rectangular diagonal matrix. The following bound concerns one summand of the
+perpendicular arm of the first isolation on a signed two-row matrix.
+
+Fix a trailing column with d earlier targets in sweep order. Let s be the
+complete input length, W = 81s³+20s²+9s+1, and t the number of pairs the
+controller executes **after** the opening pair. The opening midpoint exposes
+at most 19s+1 magnitude bits at this target. At subsequent midpoint j, with
+j starting at zero, the target width is at most W·choose(j+d,d). In a cleared
+pass, its scaled minor inherits at most its own incoming width and the widths
+of the earlier targets. Summing the earlier allowances gives Pascal's
+recurrence. This argument works for any number of later columns and any
+pivot loss.
+
+At each visit the sweep's charge allowance is 17 times the target width plus
+one. Summing to the actual stopping time gives
+
+    17 (19s+1 + W·choose(t+d,d+1)) + (t+1).
+
+For the first target the coefficient of W is t. For the second it is
+t(t+1)/2. When the opening pivot is zero the controller stops with t=0,
+and the later term vanishes. Since t ≤ s, the checked original-wire bound is
+17(19s+1 + W·(s+d)^(d+1)) + s+1. For fixed d its degree is d+4.
+Allowing d and t to grow together can give a binomial coefficient exponential
+in their sum. This bounds the exposed-width allowance from above and gives
+no lower bound on the controller's actual work.
+
+The checked declarations are `SmithTargetExposure.midpoint_target_width`,
+`dense_isolate_target_charge` and `dense_isolate_target_charge_wire`.
+The next question is which earlier nondividing visits can actually transmit
+a width repeatedly to later targets across passes. Exact visits preserve the
+pivot minor against an untouched target. Tracking the visits that can change
+that minor could sharpen the binomial allowance. Global width bounds,
+encoded-machine time and optimizer composition remain open.
+
+The 19 December weekly summary was accessible through the project record.
+The full weekly source record was unavailable. On 26 December Sydney we
+rechecked Theorem 2.1 and §6.2 of Ji v2, dated 1 August 2026. The theorem
+assumes square integer input with nonzero determinant. It bounds the five
+encoded outputs and its algorithm's charged arithmetic primitives. Indexing,
+decoding and serialization lie outside that cost. The paper therefore supplies
+neither a bound for this controller on rectangular inputs nor a timed machine
+for the thesis. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2)
+
+This was a source check only. The Lean proof above uses the project's checked
+transfer lemmas and mathlib's binomial identities.

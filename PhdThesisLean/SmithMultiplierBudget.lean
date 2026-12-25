@@ -310,6 +310,21 @@ theorem initial_column_budget (A : Dense) (k : ℕ) :
     omega
   all_goals simp [budget]
 
+/-- Pointwise magnitude width at the turn from an original dense matrix. -/
+theorem initial_turn_entry_width (A : Dense) (k : ℕ) (r : Fin A.rows) (i : Fin A.cols) :
+    ((clearActiveColumn (initial A.toMatrix) k).S r i).natAbs.size ≤
+      19 * (encode A).length + 1 := by
+  let s := (encode A).length
+  have init := initial_pow_bound A.toMatrix s (fun a b =>
+    (Nat.size_le.mp (SmithIsolationCount.entry_size_le_input_length A a b)).le)
+  have bound := run_budget_bound _ (columnTrace (initial A.toMatrix) k) s init
+  rw [columnTrace_run] at bound
+  have width := Nat.size_le_size (bound.S r i)
+  rw [Nat.size_pow] at width
+  have charge := initial_column_budget A k
+  dsimp [s] at *
+  omega
+
 /-- Total binary magnitude width exposed to the perpendicular sweep at the first turn. -/
 theorem initial_turn_width (A : Dense) (k : ℕ) (r : Fin A.rows) :
     let L := (SmithEncoding.encode A).length
@@ -317,20 +332,11 @@ theorem initial_turn_width (A : Dense) (k : ℕ) (r : Fin A.rows) :
       ((clearActiveColumn (initial A.toMatrix) k).S r j).natAbs.size).sum ≤
         (activeRows A.cols k).length * (19 * L + 1) := by
   dsimp only
-  let L := (SmithEncoding.encode A).length
-  have hA := initial_pow_bound A.toMatrix L (fun i j =>
-    (Nat.size_le.mp (SmithIsolationCount.entry_size_le_input_length A i j)).le)
-  have h := run_budget_bound _ (columnTrace (initial A.toMatrix) k) L hA
-  rw [columnTrace_run] at h
-  have hb := initial_column_budget A k
-  apply (List.sum_le_length_nsmul _ (19 * L + 1) ?_).trans_eq
-  · simp [L]
+  apply (List.sum_le_length_nsmul _ (19 * (SmithEncoding.encode A).length + 1) ?_).trans_eq
+  · simp
   · intro x hx
     obtain ⟨j, _, rfl⟩ := List.mem_map.mp hx
-    have hw := Nat.size_le_size (h.S r j)
-    rw [Nat.size_pow] at hw
-    dsimp [L] at *
-    omega
+    exact initial_turn_entry_width A k r j
 
 /-- Target charges at their actual time of exposure in one column sweep. -/
 def columnCharge (Q : State m n) (k : ℕ) (j : Fin n) : ℕ :=

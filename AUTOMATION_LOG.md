@@ -11697,3 +11697,36 @@ passed the prohibited-token scan. Read the dependency's
 `compositionMachine_outputsInTime`: its two timed runs remain separate
 machine obligations.
 The guarded `lake build PhdThesisLean.SmithTailCredit PhdThesisLean` completed successfully (9414 jobs).
+
+### 26 December 2026 Sydney — repeated first-isolator target charges
+
+How much width can the same perpendicular target expose across passes?
+Refreshed the clean checkout to edaedcd. Both optional exact-midpoint
+candidates were already checked there. Used the earlier-target product in
+`cross_scaledTail`. Summing its binary-width contributions over earlier
+targets gives Pascal's recurrence, and summing over the controller's actual
+passes gives the binomial bound in the proof plan. This takes account of a
+zero opening pivot and the per-visit charge even when the target is zero.
+
+Lean checked `midpoint_target_width`, `dense_isolate_target_charge` and
+`dense_isolate_target_charge_wire` in `SmithTargetExposure`. For a target
+with d predecessors, the original-input bound has degree d+4, regardless
+of the number of later columns. Next track which earlier mixed visits can
+actually contribute to successive passes. The present estimate permits
+exponential growth when both position and pass count vary.
+
+Consulted the 19 December review summary. Its full source record was
+unavailable. The targeted Ji v2 scope check is recorded in the Smith plan.
+The pinned dependency's `compositionMachine_outputsInTime` requires timed
+runs for both component machines. The present proof measures an exposed
+target and supplies no such machine execution.
+
+Sourced the saved environment and ran `python3 /workspace/shared/theorem-provers/check.py`
+before and after refreshing main. The guarded pinned command
+`lake build PhdThesisLean.SmithMultiplierBudget PhdThesisLean.SmithTargetExposure PhdThesisLean`
+passed (9,415 jobs). A separate `lake env lean` audit ran `#print axioms`
+on the three declarations above, both opening-width lemmas,
+`polynomial_budget_iff` and `decompose_valid`. All seven reported only
+propext, Classical.choice and Quot.sound. The prohibited-code-token scan
+passed for all 287 repository Lean sources. The final staged diff passed
+`git diff --cached --check`.

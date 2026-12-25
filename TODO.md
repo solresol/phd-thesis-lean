@@ -25,11 +25,11 @@ does not enable or modify any schedule.
 
 ## Active target: polynomial-bit-complexity Smith decomposition
 
-The 12 December Sydney weekly review summary reported no change to the Smith plan. The latest standalone checkpoint in this
-checkout is [13 November](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
-Ji's v2 result assumes a nonsingular square matrix and counts arithmetic leaves.
-The [16 December proof note](docs/smith-complexity-plan.md#pivot-weighted-trailing-widths-for-two-rows-16-december-2026-sydney)
-records the scope check against the rectangular encoded-machine target.
+The 19 December Sydney weekly summary reported no change to the Smith plan.
+Its full source record was unavailable on 26 December. The latest standalone
+checkpoint in this checkout is [13 November](docs/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+The [26 December proof note](docs/smith-complexity-plan.md#repeated-charges-at-one-target-26-december-2026-sydney)
+records the targeted recheck of Ji's theorem and its cost model.
 
 `cor:all-different-csp` is complete. Do not reopen that compiler queue. The next
 target is the missing algorithmic ingredient of `thm:max-polytime`, on the existing
@@ -222,6 +222,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Charge the unrestricted opening pair on all dense shapes with an in-bounds pivot, retaining the outgoing pivot width (`initial_cross_budget_credit`).
 - [x] Bound the complete first isolator on signed 2×4 inputs in the original wire length, including its zero-seed exit (`SmithOutsideMinor.twoByFour_first_isolate_budget`).
 - [x] Compose both actual stages on signed 2×4 inputs and bound the five-matrix encoding (`SmithOutsideMinor.twoByFour_decompose_output_length`). A dimension-independent polynomial for all trace charges remains open.
+- [x] Bound the repeated perpendicular charge to any fixed target position through the actual first two-row isolation, uniformly over all later columns (`SmithTargetExposure.dense_isolate_target_charge_wire`). The polynomial degree depends on the number of earlier targets.
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded
