@@ -53,14 +53,16 @@ private theorem minor_unchanged (Q R : State m n) (s i : Fin m) (j l : Fin n)
     (hs : ∀ k, R.S s k = Q.S s k) (hi : ∀ k, R.S i k = Q.S i k) :
     pairMinor R s i j l = pairMinor Q s i j l := by simp [pairMinor, hs, hi]
 
-/-- With parallel target rows in the two selected coordinates, only the
-old pivot's minor can contribute to the new pivot's minor. Each earlier
-target contributes a factor bounded by its incoming selected magnitude (or one). -/
-theorem sweep_parallel_minor (Q : State m n) (r i : Fin m) (j l : Fin n)
+/-- A prefix with parallel target rows accepts any positive multiplicative
+weight covering the magnitudes of entries not divisible by its opening pivot.
+In particular every opening-divisible target can receive weight one. -/
+theorem sweep_parallel_minor_weighted (Q : State m n) (r i : Fin m) (j l : Fin n)
     (xs : List (Fin m)) (hnd : xs.Nodup) (hr : r ∉ xs) (hi : i ∉ xs) (hir : i ≠ r)
+    (weight : Fin m → ℕ) (positive : ∀ s ∈ xs, 1 ≤ weight s)
+    (covers : ∀ s ∈ xs, ¬ Q.S r j ∣ Q.S s j → (Q.S s j).natAbs ≤ weight s)
     (hp : Q.S r j ≠ 0) (hz : ∀ s ∈ xs, pairMinor Q s i j l = 0) :
     (pairMinor (sweepRows Q r j xs) r i j l).natAbs ≤
-      (pairMinor Q r i j l).natAbs * (xs.map fun s => max 1 (Q.S s j).natAbs).prod := by
+      (pairMinor Q r i j l).natAbs * (xs.map weight).prod := by
   induction xs generalizing Q with
   | nil => simp [sweepRows]
   | cons s xs ih =>
@@ -79,27 +81,45 @@ theorem sweep_parallel_minor (Q : State m n) (r i : Fin m) (j l : Fin n)
     have zero (t) (ht : t ∈ xs) : pairMinor R t i j l = 0 := by
       rw [minor_unchanged Q R t i j l (fixed t ht) (fun k => outside i k hir his)]
       exact hz t (List.mem_cons_of_mem s ht)
+    have divides : R.S r j ∣ Q.S r j :=
+      Int.natAbs_dvd_natAbs.mp (SmithIsolationCount.reduceRows_pivot_dvd Q r s hrs j)
     have tail := ih R hxs (fun h => hr (List.mem_cons_of_mem s h))
-      (fun h => hi (List.mem_cons_of_mem s h)) nz zero
-    have hmap : (xs.map fun t => max 1 (R.S t j).natAbs) =
-        xs.map fun t => max 1 (Q.S t j).natAbs :=
-      List.map_congr_left (fun t ht => by rw [fixed t ht j])
-    rw [hmap] at tail
+      (fun h => hi (List.mem_cons_of_mem s h))
+      (fun t ht => positive t (List.mem_cons_of_mem s ht))
+      (fun t ht hn => by
+        rw [fixed t ht j] at hn ⊢
+        exact covers t (List.mem_cons_of_mem s ht) (fun h => hn (dvd_trans divides h)))
+      nz zero
     have visit : (pairMinor R r i j l).natAbs ≤
-        (pairMinor Q r i j l).natAbs * max 1 (Q.S s j).natAbs := by
+        (pairMinor Q r i j l).natAbs * weight s := by
       by_cases hd : Q.S r j ∣ Q.S s j
       · rw [minor_unchanged Q R r i j l (reduceRows_pivot_of_dvd Q r s hrs j hd)
             (fun k => outside i k hir his)]
-        exact Nat.le_mul_of_pos_right _ (Nat.zero_lt_one.trans_le (le_max_left _ _))
+        exact Nat.le_mul_of_pos_right _ (positive s List.mem_cons_self)
       · have h := mixed_pivot_minor Q r s i j l hrs hir his hp hd
         rw [hz s List.mem_cons_self, Int.natAbs_zero, mul_zero, add_zero] at h
         have le := (Nat.le_mul_of_pos_left (pairMinor R r i j l).natAbs
           (Int.natAbs_pos.mpr nz)).trans h
         exact le.trans ((Nat.mul_comm _ _).le.trans
-          (Nat.mul_le_mul_left _ (le_max_right _ _)))
+          (Nat.mul_le_mul_left _ (covers s List.mem_cons_self hd)))
     rw [sweepRows, dite_eq_right hrs]
     simp only [List.map_cons, List.prod_cons, ← Nat.mul_assoc]
     exact tail.trans (Nat.mul_le_mul_right _ visit)
+
+/-- With parallel target rows in the two selected coordinates, only the
+old pivot's minor can contribute to the new pivot's minor. Each earlier
+target contributes a factor bounded by its incoming selected magnitude (or one). -/
+theorem sweep_parallel_minor (Q : State m n) (r i : Fin m) (j l : Fin n)
+    (xs : List (Fin m)) (hnd : xs.Nodup) (hr : r ∉ xs) (hi : i ∉ xs) (hir : i ≠ r)
+    (hp : Q.S r j ≠ 0) (hz : ∀ s ∈ xs, pairMinor Q s i j l = 0) :
+    (pairMinor (sweepRows Q r j xs) r i j l).natAbs ≤
+      (pairMinor Q r i j l).natAbs * (xs.map fun s => max 1 (Q.S s j).natAbs).prod := by
+  apply sweep_parallel_minor_weighted Q r i j l xs hnd hr hi hir
+    (fun s => max 1 (Q.S s j).natAbs)
+  · exact fun _ _ => le_max_left _ _
+  · exact fun _ _ _ => le_max_right _ _
+  · exact hp
+  · exact hz
 
 /-- For a trailing column i of a cleared top row, this is the magnitude of the minor of columns 0 and i. -/
 def scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1)) : ℕ :=
@@ -161,15 +181,15 @@ theorem cross_target_le_prefix {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
   apply (Nat.mul_le_mul_right _ tail.2).trans
   rw [← Int.natAbs_mul, numerator]
 
-/-- At a nonzero two-row pass starting with the top row clear, the scaled
-bottom entry at the target grows by at most the product of the earlier
-scaled bottom entries, replacing zero factors by one. All fields on the right precede
-both sweeps. Later columns, the lower pivot coordinate and temporary
-Euclidean coefficients do not enter the bound. -/
-theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
+/-- Opening-divisible midpoint entries contribute a factor of one to the
+transfer into a later column, even if the pivot changes before their visit. -/
+theorem cross_scaledTail_midpoint {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
     (xs ys : List (Fin (n+1))) (order : activeRows (n+1) 0 = xs ++ i :: ys)
     (hp : Q.S 0 0 ≠ 0) (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
-    scaledTail (cross Q 0) i ≤ scaledTail Q i * (xs.map fun t => max 1 (scaledTail Q t)).prod := by
+    let M := clearActiveColumn Q 0
+    scaledTail (cross Q 0) i ≤ scaledTail Q i *
+      (xs.map fun t => if M.S 0 0 ∣ M.S 0 t then 1 else (M.S 0 t).natAbs).prod := by
+  dsimp only
   let M := transposeState (clearActiveColumn Q 0)
   have hactive (t : Fin (n+1)) (ht : t ∈ xs ++ i :: ys) : t ≠ 0 := by
     rw [← order, mem_activeRows] at ht
@@ -183,15 +203,36 @@ theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
   have allfixed (t : Fin (n+1)) (ht : t ∈ xs) := hactive t (by simp [ht])
   have minor (u v : Fin (n+1)) : pairMinor M u v 0 1 =
       Q.S 0 u * Q.S 1 v - Q.S 0 v * Q.S 1 u := twoRow_column_minor Q u v
-  have bound := sweep_parallel_minor M 0 i 0 1 xs nx
-    (fun h => allfixed 0 h rfl) hix hi alive (fun t ht => by
+  have bound := sweep_parallel_minor_weighted M 0 i 0 1 xs nx
+    (fun h => allfixed 0 h rfl) hix hi
+    (fun t => if M.S 0 0 ∣ M.S t 0 then 1 else (M.S t 0).natAbs)
+    (fun t _ => by
+      split_ifs with h
+      · exact le_rfl
+      · exact Int.natAbs_pos.mpr (fun e => h (e ▸ dvd_zero _)))
+    (fun t _ h => by simp [h]) alive (fun t ht => by
       rw [minor, clear t (allfixed t ht), clear i hi, zero_mul, zero_mul, sub_zero])
   rw [minor, clear i hi, zero_mul, sub_zero, Int.natAbs_mul] at bound
-  apply (cross_target_le_prefix Q i xs ys order hp).2.trans
-  apply bound.trans
+  exact (cross_target_le_prefix Q i xs ys order hp).2.trans bound
+
+/-- At a nonzero two-row pass starting with the top row clear, the scaled
+bottom entry at the target grows by at most the product of the earlier
+scaled bottom entries, replacing zero factors by one. All fields on the right precede
+both sweeps. Later columns, the lower pivot coordinate and temporary
+Euclidean coefficients do not enter the bound. -/
+theorem cross_scaledTail {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
+    (xs ys : List (Fin (n+1))) (order : activeRows (n+1) 0 = xs ++ i :: ys)
+    (hp : Q.S 0 0 ≠ 0) (clear : ∀ t ≠ 0, Q.S 0 t = 0) :
+    scaledTail (cross Q 0) i ≤ scaledTail Q i * (xs.map fun t => max 1 (scaledTail Q t)).prod := by
+  apply (cross_scaledTail_midpoint Q i xs ys order hp clear).trans
   apply Nat.mul_le_mul_left
-  exact List.prod_le_prod (fun t ht => max_le_max_left 1 (midpoint_top_le Q t hp
-    (clear t (allfixed t ht))))
+  apply List.prod_le_prod
+  intro t ht
+  have active : t ∈ activeRows (n+1) 0 := order ▸ (by simp [ht])
+  have hn : t ≠ 0 := fun e => by simp [e, mem_activeRows] at active
+  split_ifs
+  · exact le_max_left _ _
+  · exact (midpoint_top_le Q t hp (clear t hn)).trans (le_max_right _ _)
 
 open SmithIsolation SmithIsolationCount SmithEncoding SmithCrossMinorFamily
   SmithTraceCount SmithMultiplierBudget
@@ -805,6 +846,8 @@ theorem twoByThree_decompose_budget (A : Dense) (hr : A.rows = 2) (hc : A.cols =
 
 #print axioms twoRow_column_minor
 #print axioms mixed_pivot_minor
+#print axioms sweep_parallel_minor_weighted
+#print axioms cross_scaledTail_midpoint
 #print axioms sweep_parallel_minor
 #print axioms cross_scaledTail
 #print axioms crosses_two_tail

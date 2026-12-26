@@ -3532,3 +3532,30 @@ for the thesis. [Ji, arXiv:2607.22524v2](https://arxiv.org/html/2607.22524v2)
 
 This was a source check only. The Lean proof above uses the project's checked
 transfer lemmas and mathlib's binomial identities.
+
+## Divisibility at the midpoint (27 December 2026 Sydney)
+
+Consider a two-row state with a nonzero top-left pivot and zeros to its
+right. Let M be the actual midpoint after clearing the first column. Write
+D(i) for the absolute value of the product of the top-left pivot and bottom
+entry in column i, evaluated at the indicated state. For any trailing i,
+`SmithOutsideMinor.cross_scaledTail_midpoint` bounds D(i) after the complete
+pair by its incoming value times a product over columns before i in sweep
+order. Each factor is one if M[0,0] divides M[0,t], and |M[0,t]| otherwise.
+Every intermediate pivot divides the opening pivot. Thus an opening-divisible
+entry is still divisible when visited, and the exact reducer fixes the
+pivot's minor with the untouched column. An initially nondivisible entry
+can become divisible later. The new product can still overcharge such a visit.
+
+The original input is the existing dimensioned dense binary matrix encoding.
+This theorem measures one pass on the transformed matrix. To bound cumulative
+charge in original bits, the widths of the surviving factors must be controlled
+across passes, uniformly in the target position. Neither that invariant nor
+the cost of computing divisibility tests on a machine is supplied here.
+
+The handoff dates the latest weekly literature review to 26 December. Its full
+text was unavailable in the checkout. The repository records a 26 December
+source check of Ji v2 (1 August 2026), Theorem 2.1 and §6.2. Its nonsingular
+square hypothesis and arithmetic cost model leave the rectangular encoded
+machine target open. The proof above uses existing Lean reducer identities.
+[Ji v2](https://arxiv.org/html/2607.22524v2)

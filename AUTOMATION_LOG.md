@@ -11730,3 +11730,23 @@ on the three declarations above, both opening-width lemmas,
 propext, Classical.choice and Quot.sound. The prohibited-code-token scan
 passed for all 287 repository Lean sources. The final staged diff passed
 `git diff --cached --check`.
+
+### 27 December 2026 Sydney — divisible midpoint entries in a sweep prefix
+
+Can an earlier column be large but irrelevant to growth at a later target?
+Both proposed second-stage examples already had proofs. Starting from
+fdbaa18, generalized the prefix product to positive weights. Its induction
+uses divisibility of each new pivot into its predecessor. Specializing to
+weight one for midpoint-divisible entries gives a bound for the actual
+cross pair. The older unfiltered bounds follow as corollaries.
+
+Checked `SmithOutsideMinor.sweep_parallel_minor_weighted` and
+`SmithOutsideMinor.cross_scaledTail_midpoint` with the pinned Lean 4.35.0
+`lake build PhdThesisLean.SmithOutsideMinor`. Both axiom reports contain
+only propext, Classical.choice and Quot.sound. The shared runtime check passed,
+the edited Lean file passed the prohibited-token scan, and the dependency
+encoding API was inspected read-only. The plan records the available
+literature handoff and its limitation. Next, bound the total width of factors
+from initially nondivisible entries over successive midpoint sweeps using
+the original dense input length. The optimizer theorem remains partial.
+The guarded full library build (`lake build`) passed with 9415 jobs.

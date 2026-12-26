@@ -223,6 +223,7 @@ exact interface, encoding obligations, daily prompt and stopping criteria.
 - [x] Bound the complete first isolator on signed 2×4 inputs in the original wire length, including its zero-seed exit (`SmithOutsideMinor.twoByFour_first_isolate_budget`).
 - [x] Compose both actual stages on signed 2×4 inputs and bound the five-matrix encoding (`SmithOutsideMinor.twoByFour_decompose_output_length`). A dimension-independent polynomial for all trace charges remains open.
 - [x] Bound the repeated perpendicular charge to any fixed target position through the actual first two-row isolation, uniformly over all later columns (`SmithTargetExposure.dense_isolate_target_charge_wire`). The polynomial degree depends on the number of earlier targets.
+- [x] Remove opening-divisible midpoint entries from the multiplicative growth bound for a later two-row target (SmithOutsideMinor.cross_scaledTail_midpoint).
 - [ ] Bound the cumulative exposed target charges in original input bits, then control transfer between diagonal stages.
 - [ ] Prove correctness and termination of the chosen controlled-growth algorithm.
 - [ ] Bound all intermediate coefficients, operation count and complete encoded

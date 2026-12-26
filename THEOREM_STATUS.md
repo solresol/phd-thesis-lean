@@ -11,6 +11,8 @@ that no statement-faithful Lean theorem is currently present.
 
 ## Next algorithmic ingredient
 
+On 27 December, `SmithOutsideMinor.cross_scaledTail_midpoint` sharpened the one-pass bound on a trailing two-row minor. A midpoint entry divisible by the midpoint pivot contributes a factor of one. The cumulative width of the remaining entries over repeated passes remains open, and `thm:max-polytime` stays Partial.
+
 The checked rectangular counterexample in `SmithOriginalMinorObstruction` has every original minor bounded in magnitude by 10 and a completed-pair entry of magnitude 20. A polynomial bound on the binary widths of all trace prefixes remains open.
 
 `SmithMultiplierBudget.polynomial_budget_iff` proves that the open prefix bound is equivalent to a polynomial bound on the sum of one plus the binary magnitude length of each multiplier in the computed trace. A witness polynomial for either side is still missing.
