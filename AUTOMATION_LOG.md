@@ -11750,3 +11750,22 @@ literature handoff and its limitation. Next, bound the total width of factors
 from initially nondivisible entries over successive midpoint sweeps using
 the original dense input length. The optimizer theorem remains partial.
 The guarded full library build (`lake build`) passed with 9415 jobs.
+
+## 28 December 2026 (Sydney) — actual visits in a Smith sweep prefix
+
+Can a midpoint entry lose its growth charge after the pivot changes?
+On main at 600199f, proved a prefix estimate by following the reducer through
+each visit. An exact step leaves the outside minor unchanged. A mixed step
+spends one power of the magnitude cap. The completed-pass bound now uses
+the existing pivot-credit visit counter; see the proof plan for hypotheses
+and the scope of the 19/26 December literature handoffs.
+
+Checked declarations in SmithOutsideMinor: sweep_parallel_minor_mixedVisits
+and cross_scaledTail_mixedVisits. Commands: shared env.sh and check.py;
+guarded pinned lake build PhdThesisLean.SmithOutsideMinor and lake build;
+#print axioms on both declarations; prohibited-token scan of the changed
+Lean module and git diff --check. The dependency's BinaryArithmetic API was
+inspected read-only. Next: bound the cumulative widths of the large entries
+at actual mixed visits in original encoded bits, uniformly in column count.
+Final module and library builds passed (3227 and 9415 jobs). Both axiom
+reports contained only propext, Classical.choice and Quot.sound.

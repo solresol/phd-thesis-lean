@@ -11,6 +11,14 @@ that no statement-faithful Lean theorem is currently present.
 
 ## Next algorithmic ingredient
 
+On 28 December (Sydney), `SmithOutsideMinor.cross_scaledTail_mixedVisits`
+bounded one cleared two-row pass by the incoming scaled minor times
+`c ^ v`. Here `c` bounds the magnitudes of opening-nondivisible earlier
+midpoint entries, and `v` counts the earlier targets still nondivisible at
+their actual visit. The existing pivot-width credit bounds this count. A
+fixed-degree bound on the cumulative bit widths and a uniform machine for
+`thm:max-polytime` remain open.
+
 On 27 December, `SmithOutsideMinor.cross_scaledTail_midpoint` sharpened the one-pass bound on a trailing two-row minor. A midpoint entry divisible by the midpoint pivot contributes a factor of one. The cumulative width of the remaining entries over repeated passes remains open, and `thm:max-polytime` stays Partial.
 
 The checked rectangular counterexample in `SmithOriginalMinorObstruction` has every original minor bounded in magnitude by 10 and a completed-pair entry of magnitude 20. A polynomial bound on the binary widths of all trace prefixes remains open.

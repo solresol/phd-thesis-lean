@@ -106,6 +106,61 @@ theorem sweep_parallel_minor_weighted (Q : State m n) (r i : Fin m) (j l : Fin n
     simp only [List.map_cons, List.prod_cons, ← Nat.mul_assoc]
     exact tail.trans (Nat.mul_le_mul_right _ visit)
 
+/-- Parallel targets amplify the outside minor only at visits where the
+current pivot fails to divide the target. The exponent counts these visits
+on the actual sweep, including when earlier reductions change the pivot. -/
+theorem sweep_parallel_minor_mixedVisits (Q : State m n) (r i : Fin m) (j l : Fin n)
+    (xs : List (Fin m)) (hnd : xs.Nodup) (hr : r ∉ xs) (hi : i ∉ xs) (hir : i ≠ r)
+    (c : ℕ) (covers : ∀ s ∈ xs, ¬ Q.S r j ∣ Q.S s j → (Q.S s j).natAbs ≤ c)
+    (hp : Q.S r j ≠ 0) (hz : ∀ s ∈ xs, pairMinor Q s i j l = 0) :
+    (pairMinor (sweepRows Q r j xs) r i j l).natAbs ≤
+      (pairMinor Q r i j l).natAbs * c ^ mixedVisits Q r j xs := by
+  induction xs generalizing Q with
+  | nil => simp [sweepRows, mixedVisits]
+  | cons s xs ih =>
+    have hrs : r ≠ s := fun e => hr (List.mem_cons.mpr (Or.inl e))
+    have his : i ≠ s := fun e => hi (List.mem_cons.mpr (Or.inl e))
+    obtain ⟨hs, hxs⟩ := List.nodup_cons.mp hnd
+    let R := reduceRows Q r s hrs j
+    have outside := (reduceRows_correct Q r s hrs j).2.2
+    have fixed (t) (ht : t ∈ xs) (k) : R.S t k = Q.S t k :=
+      outside t k (fun e => hr (List.mem_cons_of_mem s (e ▸ ht)))
+        (fun e => hs (e ▸ ht))
+    have nz : R.S r j ≠ 0 := by
+      apply Int.natAbs_pos.mp
+      rw [(reduceRows_correct Q r s hrs j).2.1]
+      exact Int.gcd_pos_of_ne_zero_left _ hp
+    have zero (t) (ht : t ∈ xs) : pairMinor R t i j l = 0 := by
+      rw [minor_unchanged Q R t i j l (fixed t ht) (fun k => outside i k hir his)]
+      exact hz t (List.mem_cons_of_mem s ht)
+    have divides : R.S r j ∣ Q.S r j :=
+      Int.natAbs_dvd_natAbs.mp (SmithIsolationCount.reduceRows_pivot_dvd Q r s hrs j)
+    have tail := ih R hxs (fun h => hr (List.mem_cons_of_mem s h))
+      (fun h => hi (List.mem_cons_of_mem s h))
+      (fun t ht hn => by
+        rw [fixed t ht j] at hn ⊢
+        exact covers t (List.mem_cons_of_mem s ht) (fun h => hn (dvd_trans divides h)))
+      nz zero
+    rw [sweepRows, mixedVisits, dite_eq_right hrs, dite_eq_right hrs]
+    by_cases hd : Q.S r j ∣ Q.S s j
+    · have hd' := Int.natAbs_dvd_natAbs.mpr hd
+      simp only [ite_eq_left hd', zero_add]
+      rw [minor_unchanged Q R r i j l (reduceRows_pivot_of_dvd Q r s hrs j hd)
+        (fun k => outside i k hir his)] at tail
+      exact tail
+    · have hd' : ¬ (Q.S r j).natAbs ∣ (Q.S s j).natAbs := fun h =>
+        hd (Int.natAbs_dvd_natAbs.mp h)
+      simp only [ite_eq_right hd', pow_add, pow_one, ← Nat.mul_assoc]
+      have h := mixed_pivot_minor Q r s i j l hrs hir his hp hd
+      rw [hz s List.mem_cons_self, Int.natAbs_zero, mul_zero, add_zero] at h
+      have le := (Nat.le_mul_of_pos_left (pairMinor R r i j l).natAbs
+        (Int.natAbs_pos.mpr nz)).trans h
+      have visit := le.trans ((Nat.mul_comm _ _).le.trans
+        (Nat.mul_le_mul_left _ (covers s List.mem_cons_self hd)))
+      exact tail.trans (Nat.mul_le_mul_right _ visit)
+
+#print axioms sweep_parallel_minor_mixedVisits
+
 /-- With parallel target rows in the two selected coordinates, only the
 old pivot's minor can contribute to the new pivot's minor. Each earlier
 target contributes a factor bounded by its incoming selected magnitude (or one). -/
@@ -214,6 +269,38 @@ theorem cross_scaledTail_midpoint {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
       rw [minor, clear t (allfixed t ht), clear i hi, zero_mul, zero_mul, sub_zero])
   rw [minor, clear i hi, zero_mul, sub_zero, Int.natAbs_mul] at bound
   exact (cross_target_le_prefix Q i xs ys order hp).2.trans bound
+
+/-- A completed cleared pass charges a common magnitude cap only at prefix
+visits that are nondivisible when reached. The visit count is the one in
+`mixedVisits_credit`, so its exponent also spends pivot width. -/
+theorem cross_scaledTail_mixedVisits {n : ℕ} (Q : State 2 (n+1)) (i : Fin (n+1))
+    (xs ys : List (Fin (n+1))) (order : activeRows (n+1) 0 = xs ++ i :: ys)
+    (hp : Q.S 0 0 ≠ 0) (clear : ∀ t ≠ 0, Q.S 0 t = 0)
+    (c : ℕ) (covers : ∀ t ∈ xs, ¬ (clearActiveColumn Q 0).S 0 0 ∣
+      (clearActiveColumn Q 0).S 0 t → ((clearActiveColumn Q 0).S 0 t).natAbs ≤ c) :
+    scaledTail (cross Q 0) i ≤ scaledTail Q i *
+      c ^ mixedVisits (transposeState (clearActiveColumn Q 0)) 0 0 xs := by
+  let M := transposeState (clearActiveColumn Q 0)
+  have hactive (t : Fin (n+1)) (ht : t ∈ xs ++ i :: ys) : t ≠ 0 := by
+    rw [← order, mem_activeRows] at ht
+    exact fun e => by simp [e] at ht
+  have hi := hactive i (by simp)
+  have alive := (clearActiveColumn_nonzero_le Q 0 (by decide) (by omega) hp).1
+  change M.S 0 0 ≠ 0 at alive
+  have nd : (xs ++ i :: ys).Nodup := order ▸ (List.nodup_finRange _).filter _
+  obtain ⟨nx, _, disj⟩ := List.nodup_append'.mp nd
+  have hix : i ∉ xs := fun h => disj h (by simp)
+  have allfixed (t : Fin (n+1)) (ht : t ∈ xs) := hactive t (by simp [ht])
+  have minor (u v : Fin (n+1)) : pairMinor M u v 0 1 =
+      Q.S 0 u * Q.S 1 v - Q.S 0 v * Q.S 1 u := twoRow_column_minor Q u v
+  have bound := sweep_parallel_minor_mixedVisits M 0 i 0 1 xs nx
+    (fun h => allfixed 0 h rfl) hix hi
+    c covers alive (fun t ht => by
+      rw [minor, clear t (allfixed t ht), clear i hi, zero_mul, zero_mul, sub_zero])
+  rw [minor, clear i hi, zero_mul, sub_zero, Int.natAbs_mul] at bound
+  exact (cross_target_le_prefix Q i xs ys order hp).2.trans bound
+
+#print axioms cross_scaledTail_mixedVisits
 
 /-- At a nonzero two-row pass starting with the top row clear, the scaled
 bottom entry at the target grows by at most the product of the earlier

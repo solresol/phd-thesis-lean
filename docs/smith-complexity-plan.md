@@ -3559,3 +3559,35 @@ source check of Ji v2 (1 August 2026), Theorem 2.1 and §6.2. Its nonsingular
 square hypothesis and arithmetic cost model leave the rectangular encoded
 machine target open. The proof above uses existing Lean reducer identities.
 [Ji v2](https://arxiv.org/html/2607.22524v2)
+
+## Counting actual nondivisible factors (28 December 2026 Sydney)
+
+For a two-row state with nonzero top-left pivot and cleared top row to its
+right, split the controller's active columns as `xs ++ i :: ys`. Let M
+be the midpoint after the column sweep, and let c bound |M[0,t]| for t in
+xs with M[0,0] not dividing M[0,t]. If v counts nondivisibility at the
+actual visits of xs in the transposed midpoint, Lean proves
+
+    scaledTail (cross Q 0) i ≤ scaledTail Q i * c ^ v.
+
+The sweep induction fixes rows outside the current pair. Exact visits
+preserve the pivot minor. A mixed visit multiplies its magnitude by at most
+c because the earlier target has zero minor against the untouched target.
+Every later pivot divides the opening pivot, so any actual failure was also
+an opening failure. This explains both the hypothesis on c and the use of
+the actual count in the exponent. The count already has a telescoping
+pivot-width credit. For the first unfinished obligation, the remaining
+quantity is the sum across passes of v times the binary width of the cap
+(or a sharper sum using individual mixed-visit widths). A fixed-degree
+original-input bound for this quantity would control this source of minor
+growth. The target includes all signed rectangular and empty inputs and
+all five encoded output matrices. This proof concerns one restricted pass.
+
+The latest thesis-specific weekly summary identified in TODO.md is
+19 December. The 26 December weekly update supplied to this run concerned
+other projects. Its full thesis review was unavailable. The existing thesis
+source check accessed Ji v2 (1 August 2026) on 26 December. Theorem 2.1
+assumes a nonsingular square input, and §6.2 counts arithmetic leaves. Its
+proof concerns a different algorithm and does not supply this pass invariant.
+No external theorem or numerical replay is used in the new proof.
+[Ji v2](https://arxiv.org/html/2607.22524v2)
