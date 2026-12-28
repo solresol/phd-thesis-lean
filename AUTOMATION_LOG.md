@@ -11769,3 +11769,23 @@ inspected read-only. Next: bound the cumulative widths of the large entries
 at actual mixed visits in original encoded bits, uniformly in column count.
 Final module and library builds passed (3227 and 9415 jobs). Both axiom
 reports contained only propext, Classical.choice and Quot.sound.
+
+## 29 December 2026 (Sydney) — individual mixed-visit quotients
+
+Question: after replacing prefix length by actual mixed visits on 28
+December, can each such visit pay only its own target-to-gcd quotient?
+The mixed-coordinate inequality and exact gcd division give
+`sweep_parallel_minor_gain`. The determinant identity and the existing
+prefix-to-pass estimate give `cross_scaledTail_gain`. These bounds hold for
+parallel prefixes and cleared two-row passes respectively. Next bound the
+sum of binary widths of the resulting products across passes and stages.
+The exact-first-pivot upper bound and matching family are already checked.
+
+Used the saved Start instructions, shared `check.py`, verified the clean
+checkout and fetched main, then inspected the pinned MachineCompositionRuntime
+component-time hypotheses read-only. The latest available weekly Smith
+handoff and source limitations are recorded in the proof plan. In-module
+`#print axioms` reports propext, Classical.choice, and Quot.sound for both
+theorems. The changed Lean source passed the prohibited-token scan.
+The guarded pinned `lake build PhdThesisLean.SmithOutsideMinor PhdThesisLean`
+completed successfully for the changed module and full library.

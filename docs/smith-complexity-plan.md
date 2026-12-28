@@ -3591,3 +3591,34 @@ assumes a nonsingular square input, and §6.2 counts arithmetic leaves. Its
 proof concerns a different algorithm and does not supply this pass invariant.
 No external theorem or numerical replay is used in the new proof.
 [Ji v2](https://arxiv.org/html/2607.22524v2)
+
+## Quotients at actual mixed visits (29 December 2026 Sydney)
+
+The first unfinished obligation is a single polynomial P over the naturals
+such that every dense integer input A satisfies
+`budget (decomposeTrace A) ≤ P.eval (encode A).length`.
+The encoding charges unary dimensions and framed signed binary entries.
+The global contract includes rectangular and empty inputs and five dense
+outputs, including both inverse maps.
+
+For a parallel prefix and an untouched target, write D for its minor with
+the current pivot row. An exact visit preserves D. At a mixed visit with
+target entry b and new pivot magnitude g, the checked coordinate estimate
+gives g |D'| ≤ |b| |D|. Since g is the gcd of the two incoming magnitudes,
+g divides |b|. Thus |D'| ≤ (|b|/g) |D|, with exact natural division.
+`mixedGain` multiplies these quotients along the controller's actual prefix.
+`sweep_parallel_minor_gain` bounds the minor by its opening magnitude times
+this product. `cross_scaledTail_gain` transfers the bound to a full two-row
+pass starting with a cleared top row and nonzero pivot. The empty prefix has
+product one. The open invariant is a polynomial bound in original input
+bits for the accumulated binary widths of these products through repeated
+passes and pivot changes. Uniform arithmetic, scanning, output and optimizer
+composition still require separate arguments.
+
+Both optional second-pivot candidates were retired by 4 December. The
+19 December weekly summary and the 26 December source check remain the
+latest thesis-specific handoff located. The full December review was
+unavailable. Ji v2 (1 August 2026), Theorem 2.1 and §6.2, assumes a
+nonsingular square input and counts arithmetic leaves. This increment uses
+the project's reducer identities. [Ji v2, accessed in the 26 December
+source check](https://arxiv.org/html/2607.22524v2).

@@ -5307,3 +5307,8 @@ Evidence: the 19 December projectless `work/`, including `target-build.log`,
 `DispatchExamples.lean`, `machine-executions.log`, `check_executions.py`,
 `oracle.log`, `execution-validation.json`, source/dependency audits and
 `validation-summary.json`.
+
+On 29 December 2026, `SmithOutsideMinor.cross_scaledTail_gain` sharpened the
+two-row cleared-pass estimate to a product of individual target-to-gcd
+quotients at actual mixed visits. The polynomial prefix-growth witness and
+the uniform encoded machine for `thm:max-polytime` remain open.

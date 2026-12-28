@@ -677,3 +677,8 @@ affine base-`p` logarithm identity included via `Nat.log`.
 
 The correspondence audit and completion status remain authoritative in
 [`THEOREM_STATUS.md`](THEOREM_STATUS.md).
+
+29 December 2026: `cross_scaledTail_gain` bounds a cleared two-row pass by
+individual mixed-visit quotients. Bound their accumulated binary widths
+across passes in terms of the original encoding; see the
+[proof note](docs/smith-complexity-plan.md#quotients-at-actual-mixed-visits-29-december-2026-sydney).
