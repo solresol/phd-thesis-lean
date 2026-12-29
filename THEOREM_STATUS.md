@@ -11,6 +11,14 @@ that no statement-faithful Lean theorem is currently present.
 
 ## Next algorithmic ingredient
 
+**30 December 2026 Sydney.** `thm:max-polytime` remains Partial.
+`MaxObjective.checkDual_sound` certifies both the rational value and global
+optimality of an accepted rational candidate against all p-adic competitors,
+including rectangular and empty cases. Constructing certificates and proving
+uniform polynomial encoded cost remain open. The tracked statement requires
+the optimizer and value. Smith decomposition is one sufficient route.
+
+
 On 28 December (Sydney), `SmithOutsideMinor.cross_scaledTail_mixedVisits`
 bounded one cleared two-row pass by the incoming scaled minor times
 `c ^ v`. Here `c` bounds the magnitudes of opening-nondivisible earlier

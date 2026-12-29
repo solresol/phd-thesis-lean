@@ -3622,3 +3622,56 @@ unavailable. Ji v2 (1 August 2026), Theorem 2.1 and §6.2, assumes a
 nonsingular square input and counts arithmetic leaves. This increment uses
 the project's reducer identities. [Ji v2, accessed in the 26 December
 source check](https://arxiv.org/html/2607.22524v2).
+
+## Certifying the max objective directly (30 December 2026 Sydney)
+
+The tracked statement in thesis-statements/complexity-regimes.tex at thesis
+2c6418b asks for the optimum and a rational optimizer for rational rectangular
+data, with fixed or input prime. No separate polynomial Smith assertion was
+found in the tracked extracts. Later thesis wording remains unverified.
+MaxObjective proves rational attainment. MaxObjectiveSmith gives a formula
+conditional on a weak decomposition. The missing result is a total uniform
+polynomial-time construction of both encoded outputs.
+
+The latest local weekly checkpoint is 13 November and the latest summary
+located is 19 December. The full December review was unavailable. Targeted
+primary-source abstract checks on 30 December inform this route comparison.
+
+* The integer trace preserves unimodularity and handles empty shapes. Its
+  global prefix growth and the machine producing five matrices remain open.
+  Preserve that stronger task separately. Both second-pivot candidates were
+  already retired.
+* [Ji v2, 1 August 2026](https://arxiv.org/abs/2607.22524v2) reports a Lean
+  proof for nonsingular square integer matrices. The earlier §6.2 review
+  identifies arithmetic bit charges. Neither arbitrary rank nor uniform
+  encoded runtime follows. Canonical divisibility is unnecessary here.
+* [Bodirsky–Fehm, MFCS 2025](https://doi.org/10.4230/LIPIcs.MFCS.2025.25)
+  prove polynomial feasibility for linear equations with lower valuation
+  bounds. A fixed threshold fits by introducing residual variables. This
+  alone supplies neither the optimal threshold nor a checked optimizer.
+
+Prefer testing direct rational elimination next. MaxObjective.checkDual_sound
+proves that acceptance of β,w implies global optimality over Q_p and value
+|w·b|_p. The checker tests wA = 0, each |w_i|_p ≤ 1 and each residual norm
+≤ |w·b|_p. The ultrametric triangle inequality supplies the reverse bound for
+every competitor. Zero w suffices for exact fit, including empty row sets.
+No rank condition enters. This proves soundness only.
+
+Candidate construction: choose a nonzero pivot of minimum valuation in an
+active column. Each elimination multiplier then has norm at most one, so the
+row shear and its inverse should preserve the sup norm. Recurse on remaining
+rows and columns, skipping zero columns. Lift a trailing witness by choosing
+its pivot coordinate to cancel that column, and back-substitute to fit the
+pivot row. Prove this lift first, including boundedness and unchanged pairing.
+At zero rank choose a coordinate of maximal right-hand-side norm or zero for
+empty data. This avoids constructing full transformation matrices.
+
+Proposed wire contract charges both unary dimensions, framed binary p when
+supplied, row-major A then b, and output value then β. Use Fraction.ofRat
+and Fraction.encode (2 times numerator magnitude width plus 2 times denominator
+width plus 3 bits per field), also charging w if emitted. The checker operates
+on typed values. Still prove normalized intermediate and output bit bounds
+(e.g. via ratios of minors for the augmented system and lifted witnesses),
+valuation and rational operation costs, pivot scans, termination, serialization
+and composition in the dependency's uniform machine model. No machine or
+polynomial bound is inferred from Lean evaluation.

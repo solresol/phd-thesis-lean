@@ -11789,3 +11789,16 @@ handoff and source limitations are recorded in the proof plan. In-module
 theorems. The changed Lean source passed the prohibited-token scan.
 The guarded pinned `lake build PhdThesisLean.SmithOutsideMinor PhdThesisLean`
 completed successfully for the changed module and full library.
+
+## 30 December 2026 Sydney — can a rational pair certify max loss?
+
+The tracked statement needs both outputs. Compared the integer trace, Ji
+and direct elimination in the Smith plan. Used a pointwise upper bound to
+avoid a nonempty maximum assumption. After correcting the implicit prime
+argument to padicNorm.nonneg, the new module built. MaxObjective.dual_lower
+and MaxObjective.checkDual_sound give a universal lower bound and accepted
+pair soundness. Both #print axioms lists contain only propext,
+Classical.choice and Quot.sound. No prohibited tokens in the new source.
+Shared check.py and guarded pinned lake build PhdThesisLean passed (9416 jobs).
+Next prove one minimum-valuation pivot lifts the certificate. Construction,
+global bit bounds and uniform runtime remain open.

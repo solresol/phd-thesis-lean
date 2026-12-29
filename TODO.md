@@ -23,7 +23,13 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-## Active target: polynomial-bit-complexity Smith decomposition
+## Active target: polynomial-time max-loss optimization
+
+30 December thesis priority — prove the one-pivot rational witness lift in
+[the direct plan](docs/smith-complexity-plan.md#certifying-the-max-objective-directly-30-december-2026-sydney).
+The checked certificate test leaves construction and encoded runtime open.
+Keep the stronger Smith target below separate.
+
 
 The 19 December Sydney weekly summary reported no change to the Smith plan.
 Its full source record was unavailable on 26 December. The latest standalone

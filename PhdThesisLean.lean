@@ -150,6 +150,7 @@ import PhdThesisLean.SudokuSpecialCase
 import PhdThesisLean.SudokuDiagnostics
 import PhdThesisLean.LargePrime
 import PhdThesisLean.MaxObjective
+import PhdThesisLean.MaxObjectiveDual
 import PhdThesisLean.RowSwapLocality
 import PhdThesisLean.PowersOfTwoLandscape
 import PhdThesisLean.RegularisedCandidates
