@@ -11,6 +11,12 @@ that no statement-faithful Lean theorem is currently present.
 
 ## Next algorithmic ingredient
 
+**31 December 2026 Sydney.** `thm:max-polytime` remains Partial.
+`MaxObjective.Pivot.checkDual_lift` constructs an accepted pair from a
+trailing pair when the top-left pivot is nonzero and has maximal norm in
+its column. Pivot selection, zero columns, base cases, recursion, global
+bit bounds and uniform machine runtime remain open.
+
 **30 December 2026 Sydney.** `thm:max-polytime` remains Partial.
 `MaxObjective.checkDual_sound` certifies both the rational value and global
 optimality of an accepted rational candidate against all p-adic competitors,

@@ -25,9 +25,10 @@ does not enable or modify any schedule.
 
 ## Active target: polynomial-time max-loss optimization
 
-30 December thesis priority — prove the one-pivot rational witness lift in
+31 December thesis priority — select a maximal-norm pivot, transport the
+certificate through row exchange and handle a zero column. See
 [the direct plan](docs/smith-complexity-plan.md#certifying-the-max-objective-directly-30-december-2026-sydney).
-The checked certificate test leaves construction and encoded runtime open.
+The checked one-pivot lift leaves total construction and encoded runtime open.
 Keep the stronger Smith target below separate.
 
 

@@ -11802,3 +11802,16 @@ Classical.choice and Quot.sound. No prohibited tokens in the new source.
 Shared check.py and guarded pinned lake build PhdThesisLean passed (9416 jobs).
 Next prove one minimum-valuation pivot lifts the certificate. Construction,
 global bit bounds and uniform runtime remain open.
+
+## 31 December 2026 Sydney — does one rational pivot lift both witnesses?
+
+Used the trailing pairing on each column and right-hand side, avoiding
+a separate isometry proof. Back substitution keeps all trailing residuals
+and fits the first row. MaxObjective.Pivot.pairing, residual and
+checkDual_lift passed #print axioms with propext, Classical.choice and
+Quot.sound only. Removed two sequencing warnings. Shared check.py and
+guarded pinned lake build PhdThesisLean.MaxObjectivePivot and lake build
+PhdThesisLean passed (9417 jobs for the library). No prohibited tokens
+in changed Lean files. Full 26 December review unavailable. Next select
+and permute the pivot or skip a zero column. Total construction and
+uniform polynomial bit cost remain open.

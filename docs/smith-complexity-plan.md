@@ -3675,3 +3675,39 @@ on typed values. Still prove normalized intermediate and output bit bounds
 valuation and rational operation costs, pivot scans, termination, serialization
 and composition in the dependency's uniform machine model. No machine or
 polynomial bound is inferred from Lean evaluation.
+
+## One rational pivot (31 December 2026 Sydney)
+
+The tracked thm:max-polytime (complexity-regimes.tex, thesis 2c6418b)
+requires a rational optimizer and the optimum in polynomial time for fixed
+or supplied prime. No later wording or independent polynomial Smith claim
+was available in the extracts. MaxObjective.max_objective_rational_optimum_rhoMax
+gives existence, MaxObjectiveSmith.rhoMax_rational_smith a conditional formula, and
+checkDual_sound verifies both outputs given an accepted pair.
+
+The full 26 December weekly review is absent here. Retain the 30 December
+comparison and its dated source links above. The weak integer trace still
+needs global growth control. Ji v2's square nonsingular arithmetic result
+does not cover rectangular singular data or machine time. Bodirsky–Fehm's
+feasibility result motivates the direct route but is no premise of this
+proof. Continue direct elimination for the tracked objective and preserve
+the independent integer unimodularity target.
+
+MaxObjective.Pivot.checkDual_lift assumes a nonzero top-left entry a of
+maximal p-adic norm in column zero (minimum valuation among nonzeros).
+Subtract r_i = A[i,0]/a times row zero from each remaining augmented row,
+then delete row and column zero. Given any accepted trailing pair x,w,
+back solves row zero for the first coefficient and liftW prepends −w·r.
+Each ratio has norm at most one, so the new witness coordinate does too.
+The pairing identity applied to each column proves annihilation and applied
+to b preserves the certified value. The residual identity preserves every
+remaining error. This includes exact fits and arbitrary trailing dimensions
+and ranks. No general row-isometry theorem is required.
+
+Next implement the column scan and verified row permutation, with a zero
+column branch. Still need the zero-rank base case, total recursion and
+output composition. Keep the 30 December unary dimensions, framed binary
+prime and normalized Fraction encoding for input, value and coefficients.
+The typed functions give no encoded cost. In particular prove polynomial
+widths for augmented entries, back substitution and lifted weights across
+all pivots, then bound actual binary operations and uniform machine time.
