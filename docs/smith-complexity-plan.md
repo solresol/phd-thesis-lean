@@ -3711,3 +3711,32 @@ prime and normalized Fraction encoding for input, value and coefficients.
 The typed functions give no encoded cost. In particular prove polynomial
 widths for augmented entries, back substitution and lifted weights across
 all pivots, then bound actual binary operations and uniform machine time.
+
+## Selecting the pivot (1 January 2027 Sydney)
+
+The tracked thm:max-polytime at 2c6418b still maps to rational attainment
+and checkDual_sound, with construction and encoded time open. No independent
+Smith runtime statement found in the extracts. Later wording unverified.
+Used the 19 December summary and 13 November checkpoint. Full 26 December
+review unavailable. Retain the [Ji v2](https://arxiv.org/abs/2607.22524v2)
+and [Bodirsky–Fehm](https://doi.org/10.4230/LIPIcs.MFCS.2025.25)
+abstract checks of 30 December above. Square nonsingular arithmetic and
+threshold feasibility respectively leave gaps. The rectangular integer
+trace still needs global growth bounds. Preserve its unimodularity goal
+separately and continue the direct construction.
+
+For positive dimensions exchange scans column zero by rational p-adic
+norm, keeping the incumbent on ties. exchange_max bounds every entry by
+the chosen norm. If the selected entry vanishes, exchange_zero proves the
+whole column zero and checkDual_skip extends the reduced solution by zero.
+Otherwise checkDual_selected applies the pivot lift after swapping rows
+and pulls the witness back by the inverse permutation. No rank or nonzero
+residual assumption is needed. Both branches decrease column count.
+
+Next construct base pairs for empty rows and empty columns, recurse, and
+compose with soundness. Retain unary dimensions, framed binary prime and
+normalized Fraction inputs and outputs. A typed scan gives no TM2 cost.
+Still bound intermediate bit lengths across elimination and both witness
+lifts, then charge comparisons, arithmetic, traversal and serialization
+on a uniform machine. The dependency's BinaryEquality kernel alone starts
+with words already loaded and does not implement norm comparison.

@@ -11,6 +11,12 @@ that no statement-faithful Lean theorem is currently present.
 
 ## Next algorithmic ingredient
 
+**1 January 2027 Sydney.** `thm:max-polytime` remains Partial.
+`MaxObjective.Pivot.exchange_max` verifies the scan. `checkDual_selected`
+transports the certificate through row exchange and elimination, while
+`exchange_zero` and `checkDual_skip` handle a vanishing column. Base cases,
+recursion, output composition and polynomial encoded runtime remain open.
+
 **31 December 2026 Sydney.** `thm:max-polytime` remains Partial.
 `MaxObjective.Pivot.checkDual_lift` constructs an accepted pair from a
 trailing pair when the top-left pivot is nonzero and has maximal norm in

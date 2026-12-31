@@ -152,6 +152,7 @@ import PhdThesisLean.LargePrime
 import PhdThesisLean.MaxObjective
 import PhdThesisLean.MaxObjectiveDual
 import PhdThesisLean.MaxObjectivePivot
+import PhdThesisLean.MaxObjectiveScan
 import PhdThesisLean.RowSwapLocality
 import PhdThesisLean.PowersOfTwoLandscape
 import PhdThesisLean.RegularisedCandidates

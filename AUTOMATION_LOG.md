@@ -11815,3 +11815,15 @@ PhdThesisLean passed (9417 jobs for the library). No prohibited tokens
 in changed Lean files. Full 26 December review unavailable. Next select
 and permute the pivot or skip a zero column. Total construction and
 uniform polynomial bit cost remain open.
+
+## 1 January 2027 Sydney — can every nonempty first column be processed?
+
+Scanned by norm and transported the dual pairing by reindexing the sum.
+A zero maximum allows dropping the column and prepending coefficient zero.
+MaxObjective.Pivot.exchange_max, exchange_zero, checkDual_rows,
+checkDual_skip and checkDual_selected passed #print axioms with only
+propext, Classical.choice and Quot.sound. Shared check.py passed. Guarded
+pinned lake build PhdThesisLean.MaxObjectiveScan PhdThesisLean passed
+(9418 jobs). No prohibited tokens in changed Lean files. Full 26 December
+review unavailable. Next handle empty shapes and recurse on column count.
+Global binary growth and uniform machine time remain open.
