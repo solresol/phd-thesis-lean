@@ -11827,3 +11827,14 @@ pinned lake build PhdThesisLean.MaxObjectiveScan PhdThesisLean passed
 (9418 jobs). No prohibited tokens in changed Lean files. Full 26 December
 review unavailable. Next handle empty shapes and recurse on column count.
 Global binary growth and uniform machine time remain open.
+
+## 2 January 2027 Sydney — can the reductions return both outputs?
+
+Used a largest observation for zero columns and zero weights for zero rows.
+Recursed on columns with the certificate proof carried in a subtype.
+MaxObjective.Pivot.noColumns, certified and solve_spec passed #print axioms
+with only propext, Classical.choice and Quot.sound. Shared check.py and
+guarded pinned lake build PhdThesisLean.MaxObjectiveSolve PhdThesisLean
+passed (9419 jobs). No prohibited tokens in changed Lean files. Full
+26 December review unavailable. Next bound augmented entries by minors,
+then handle lifts and uniform encoded cost. thm:max-polytime stays Partial.

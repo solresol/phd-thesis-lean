@@ -25,10 +25,10 @@ does not enable or modify any schedule.
 
 ## Active target: polynomial-time max-loss optimization
 
-1 January thesis priority — construct base certificates for empty rows and
-empty columns, then recurse on column count. See
-[the direct plan](docs/smith-complexity-plan.md#certifying-the-max-objective-directly-30-december-2026-sydney).
-The checked column reduction leaves total construction and encoded runtime open.
+2 January thesis priority — bound normalized rational widths throughout
+direct elimination, starting with an augmented minor invariant. Include
+back substitution and dual weights, then implement and cost the encoded
+machine. [Plan](docs/smith-complexity-plan.md#total-rational-solver-2-january-2027-sydney).
 Keep the stronger Smith target below separate.
 
 

@@ -3740,3 +3740,31 @@ Still bound intermediate bit lengths across elimination and both witness
 lifts, then charge comparisons, arithmetic, traversal and serialization
 on a uniform machine. The dependency's BinaryEquality kernel alone starts
 with words already loaded and does not implement norm comparison.
+
+## Total rational solver (2 January 2027 Sydney)
+
+At thesis snapshot 2c6418b, complexity-regimes.tex asks for the value
+and a rational optimizer for fixed or supplied prime. No separate Smith
+runtime claim was found in the extracts. Later wording is unverified.
+Use the 19 December summary and 13 November checkpoint. The full 26 December
+review was unavailable. The 30 December source checks linked above still
+apply. Ji v2 covers nonsingular square arithmetic, Bodirsky–Fehm (MFCS 2025)
+threshold feasibility. Neither supplies this general optimizer with checked
+machine costs. Keep the rectangular unimodular trace separate since its
+global growth remains open. This proof uses only local checked results.
+
+Pivot.certified returns coefficients and weights passing checkDual. With no
+rows both are zero. With no columns a unit vector selects a largest observation
+by p-adic norm. Otherwise both reduction branches remove one column.
+Pivot.solve_spec proves the coefficients minimize supResidual over all p-adic
+competitors and the rational norm of the weighted response equals rhoMax,
+including exact fits.
+
+Next express each surviving augmented entry as a bordered minor divided by
+the selected minor after clearing denominators. Track row swaps and skipped
+columns. Also bound back substitution and witness lifting. Unary dimensions,
+framed binary prime and normalized Fraction data and outputs still require a
+uniform implementation charging traversal, arithmetic and serialization.
+Function-valued matrices can recompute entries. Use stored tables with a
+proved correspondence before counting operations. The dependency's
+BinaryEqualityMachine compares loaded words only.
